@@ -5,7 +5,7 @@ Every step writes a cache file; scripts/build_phytomedicine.py reads only those 
 site build needs no network. Run one step or all of them:
 
   python3 scripts/harvest_phytomedicine.py all
-  python3 scripts/harvest_phytomedicine.py coconut chembl ctgov livertox rhea genomes abs ethnopharm
+  python3 scripts/harvest_phytomedicine.py coconut chembl chembl_targets ctgov livertox rhea genomes abs ethnopharm
 
 Steps and sources
   coconut   COCONUT 10-2025 full CSV (CC BY 4.0; local copy, path in $COCONUT_CSV) -> every
@@ -13,6 +13,8 @@ Steps and sources
             synonym), plus congeners in the same genera (for the substitution screen).
   chembl    ChEMBL REST API (CC BY-SA 3.0): molecule record by InChIKey -> max_phase, and the
             number of distinct targets with a pChEMBL value >= 6.
+  chembl_targets  ChEMBL REST API: names, organisms and gene symbols of those targets, and the best
+            pChEMBL per molecule-target pair (inputs of the lead-sourcing dossier).
   ctgov     ClinicalTrials.gov API v2: studies whose intervention names the accepted name.
   livertox  NCBI E-utilities, Bookshelf (LiverTox, NBK547852): does a LiverTox chapter name the taxon.
   rhea      Rhea release TSV (CC BY 4.0) rhea-chebi-smiles.tsv -> InChIKeys of every compound
@@ -210,6 +212,83 @@ def step_chembl() -> None:
     save_cache("chembl.json", cache)
 
 
+def step_chembl_targets() -> None:
+    """Target names and best potencies for the lead-sourcing dossier (scripts/build_dossier.py).
+
+    chembl_targets.json: target_chembl_id -> pref_name, organism, target_type, gene symbols, UniProt.
+    chembl_potency.json: molecule_chembl_id -> target_chembl_id -> [best pChEMBL, n measurements,
+    activity type of the best, document of the best], for pChEMBL >= 6 only.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    base = "https://www.ebi.ac.uk/chembl/api/data"
+    chembl = load_cache("chembl.json")
+    mols = sorted({v["chembl_id"] for v in chembl.values() if v.get("potent_targets")})
+    target_ids = sorted({t for v in chembl.values() for t in (v.get("potent_targets") or [])})
+
+    tcache = load_cache("chembl_targets.json")
+    todo = [t for t in target_ids if t not in tcache]
+    print(f"chembl_targets: {len(todo):,} targets to describe ({len(tcache):,} cached)", flush=True)
+
+    def targets(chunk: list[str]) -> dict:
+        url = (f"{base}/target.json?target_chembl_id__in={','.join(chunk)}"
+               f"&only=target_chembl_id,pref_name,organism,target_type,target_components&limit=100")
+        out = {}
+        for t in get_json(url, timeout=120).get("targets", []):
+            genes, accs = [], []
+            for c in t.get("target_components") or []:
+                if c.get("accession"):
+                    accs.append(c["accession"])
+                for s in c.get("target_component_synonyms") or []:
+                    if s.get("syn_type") == "GENE_SYMBOL" and s["component_synonym"] not in genes:
+                        genes.append(s["component_synonym"])
+            out[t["target_chembl_id"]] = {"name": t.get("pref_name"), "organism": t.get("organism"),
+                                          "type": t.get("target_type"), "genes": genes, "uniprot": accs}
+        return {k: out.get(k, {"name": None, "organism": None, "type": None, "genes": [], "uniprot": []})
+                for k in chunk}
+
+    chunks = [todo[i:i + 40] for i in range(0, len(todo), 40)]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for res in pool.map(targets, chunks):
+            tcache.update(res)
+    save_cache("chembl_targets.json", tcache)
+
+    pcache = load_cache("chembl_potency.json")
+    todo = [m for m in mols if m not in pcache]
+    print(f"chembl_targets: {len(todo):,} molecules need potencies ({len(pcache):,} cached)", flush=True)
+
+    def potencies(chunk: list[str]) -> dict:
+        best: dict[str, dict] = {m: {} for m in chunk}
+        url = (f"{base}/activity.json?molecule_chembl_id__in={','.join(chunk)}&pchembl_value__gte=6"
+               f"&only=molecule_chembl_id,target_chembl_id,pchembl_value,standard_type,document_chembl_id"
+               f"&limit=1000")
+        while url:
+            page = get_json(url, timeout=180)
+            for a in page.get("activities", []):
+                m, t = a.get("molecule_chembl_id"), a.get("target_chembl_id")
+                if m not in best or not t or a.get("pchembl_value") is None:
+                    continue
+                p = float(a["pchembl_value"])
+                cur = best[m].get(t)
+                if cur is None:
+                    best[m][t] = [p, 1, a.get("standard_type"), a.get("document_chembl_id")]
+                else:
+                    cur[1] += 1
+                    if p > cur[0]:
+                        cur[0], cur[2], cur[3] = p, a.get("standard_type"), a.get("document_chembl_id")
+            nxt = (page.get("page_meta") or {}).get("next")
+            url = ("https://www.ebi.ac.uk" + nxt) if nxt else None
+        return best
+
+    chunks = [todo[i:i + 20] for i in range(0, len(todo), 20)]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for j, res in enumerate(pool.map(potencies, chunks)):
+            pcache.update(res)
+            if j % 10 == 0:
+                save_cache("chembl_potency.json", pcache)
+                print(f"  potencies {min((j + 1) * 20, len(todo)):,}/{len(todo):,}", flush=True)
+    save_cache("chembl_potency.json", pcache)
+
+
 def step_ctgov() -> None:
     cache = load_cache("ctgov.json")
     for t in taxa():
@@ -347,7 +426,7 @@ def step_ethnopharm() -> None:
     print(f"ethnopharm: {len(cache)} taxa; {sum(1 for v in cache.values() if v['ethno'])} with an ethnopharmacology mention")
 
 
-STEPS = {"coconut": step_coconut, "chembl": step_chembl, "ctgov": step_ctgov, "livertox": step_livertox,
+STEPS = {"coconut": step_coconut, "chembl": step_chembl, "chembl_targets": step_chembl_targets, "ctgov": step_ctgov, "livertox": step_livertox,
          "rhea": step_rhea, "genomes": step_genomes, "abs": step_abs,
          "ethnopharm": step_ethnopharm}
 
