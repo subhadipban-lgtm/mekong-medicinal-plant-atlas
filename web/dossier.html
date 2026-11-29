@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Lead-sourcing dossier — Mekong Medicinal Plant Atlas</title>
+<meta name="description" content="Rank Mekong medicinal plants as sources of compounds active on a drug target, with evidence, safety, ABS and supply risk.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="assets/css/atlas.css" rel="stylesheet">
+
+</head>
+<body data-page="dossier">
+<nav class="navbar navbar-expand-md navbar-atlas navbar-dark">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand" href="index.html">🌿 Mekong Medicinal Plant Atlas</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#atlasNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="atlasNav"><ul class="navbar-nav ms-auto"><a class="nav-link" data-page="index" href="index.html">Atlas</a><a class="nav-link" data-page="explore" href="explore.html">Explore</a><a class="nav-link" data-page="species" href="species/index.html">Species</a><a class="nav-link" data-page="phytomedicine" href="phytomedicine.html">Phytomedicine</a><a class="nav-link active" data-page="dossier" href="dossier.html">Lead sourcing</a><a class="nav-link" data-page="sustainability" href="sustainability.html">Sustainability</a><a class="nav-link" data-page="methods" href="methods.html">Methods</a><a class="nav-link" data-page="data" href="data.html">Data</a><a class="nav-link" data-page="about" href="about.html">About</a></ul></div>
+  </div>
+</nav>
+
+<main class="container-fluid px-3 px-lg-4 pb-5 dossier">
+  <header class="py-3">
+    <h1 class="h2 mb-1">Lead-sourcing dossier</h1>
+    <p class="lead mb-2" style="max-width:62rem">Name a target, a compound or a traditional-use area. The dossier ranks the
+      basin's medicinal plants that make compounds active on it (ChEMBL pChEMBL ≥ 6, i.e. ≤ 1 µM), then sets out for each one
+      how distinctive the chemistry is, the supporting evidence, safety signals, Nagoya Protocol (ABS) status in each range country,
+      and conservation and supply risk.</p>
+    <p class="small muted mb-0">Screening aid only. A high score is not evidence of efficacy or safety, and ABS status is a starting
+      point for legal review, not clearance. Compound–taxon links come from COCONUT, activities from ChEMBL.</p>
+  </header>
+
+  <section class="card mb-3 no-print"><div class="card-body">
+    <label for="dq" class="form-label fw-semibold mb-1">Search a target (name, gene symbol or ChEMBL ID), a compound, or a use category</label>
+    <div class="position-relative">
+      <input id="dq" class="form-control form-control-lg" autocomplete="off" placeholder="e.g. PTPN1, acetylcholinesterase, berberine, gastrointestinal" disabled>
+      <div id="dsuggest" class="list-group dossier-suggest d-none" role="listbox"></div>
+    </div>
+    <div id="dchips" class="d-flex flex-wrap gap-2 mt-2"></div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-2"><span class="small muted">Example target sets:</span><button type="button" class="btn btn-sm btn-outline-secondary" data-preset="PTPN1 DPP4 AKR1B1 PPARG SLC5A2 GCK MGAM">Type 2 diabetes</button><button type="button" class="btn btn-sm btn-outline-secondary" data-preset="ACHE BCHE BACE1 GSK3B MAPT MAOB">Alzheimer's disease</button><button type="button" class="btn btn-sm btn-outline-secondary" data-preset="PTGS2 PTGS1 ALOX5 NOS2 TNF NFKB1 PDE4B">Inflammation</button><button type="button" class="btn btn-sm btn-outline-secondary" data-preset="EGFR ERBB2 VEGFR2 KDR CDK2 AURKA PIK3CA MTOR">Oncology kinases</button><button type="button" class="btn btn-sm btn-outline-secondary" data-preset="Plasmodium falciparum">Malaria (whole organism)</button><button type="button" class="btn btn-sm btn-outline-secondary" data-preset="CYP19A1 ESR1 AR HSD17B1 SRD5A1">Hormone-dependent cancer</button></div>
+    <details class="mt-3">
+      <summary class="fw-semibold">Filters and score weights</summary>
+      <div class="row g-3 mt-1">
+        <div class="col-md-6 col-xl-3">
+          <label class="form-label small mb-0" for="fmin">Minimum pChEMBL <output id="fminv">6.0</output></label>
+          <input type="range" class="form-range" id="fmin" min="6" max="9" step="0.5" value="6">
+          <label class="form-label small mb-0" for="fwide">Ignore compounds reported from more than <output id="fwidev">50</output> organisms</label>
+          <input type="range" class="form-range" id="fwide" min="5" max="500" step="5" value="50">
+          <label class="form-label small mb-0" for="fmw">Minimum molecular weight <output id="fmwv">150</output> Da</label>
+          <input type="range" class="form-range" id="fmw" min="0" max="400" step="25" value="150">
+        </div>
+        <div class="col-md-6 col-xl-3 small">
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="fhuman"><label class="form-check-label" for="fhuman">Human targets only in suggestions</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="frep"><label class="form-check-label" for="frep">Require at least 2 measurements per compound–target pair</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="fendo"><label class="form-check-label" for="fendo" title="Hormones, neurotransmitters, vitamins, nucleosides and amino acids that the human body makes itself">Include endogenous human metabolites (hormones, vitamins…)</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="fsuspect"><label class="form-check-label" for="fsuspect" title="Clinical-phase drugs with low NP-likeness reported from few organisms, and documented synthetic or microbial drugs">Include compounds with doubtful plant attribution</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="falert"><label class="form-check-label" for="falert">Exclude taxa with a structural alert</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="fthreat"><label class="form-check-label" for="fthreat">Exclude threatened taxa (IUCN CR, EN, VU) and CITES I</label></div>
+          <label class="form-label mt-2 mb-0" for="fcountry">Must occur in</label>
+          <select id="fcountry" class="form-select form-select-sm"><option value="">any basin country</option></select>
+        </div>
+        <div class="col-xl-6 small" id="weights"></div>
+      </div>
+    </details>
+  </div></section>
+
+  <div id="dstatus" class="muted small mb-2" role="status">Loading the dossier data…</div>
+  <section id="dresults" class="mb-4"></section>
+  <section id="ddossier"></section>
+
+  <details class="card mt-4"><summary class="card-header">How the score is built</summary><div class="card-body small">
+    <p>Each taxon gets five components between 0 and 1, combined with the weights above (defaults 35/15/20/15/15) into a score out of 100.
+      Components are always shown separately; read them, not only the total.</p>
+    <ul>
+      <li><strong>Activity</strong>: best pChEMBL of any of the taxon's compounds on the queried targets, scaled from 6 (0) to 9 (1). For a use-category query, the best pChEMBL on any human protein target.</li>
+      <li><strong>Doubtful attributions</strong> are left out by default: COCONUT names some synthetic or microbial drugs from plants
+        (for example rosiglitazone from <i>Murraya koenigii</i>). A ChEMBL clinical-phase compound is flagged when its NP-likeness is below 0 and it is
+        reported from 10 or fewer organisms, or below 1 from 3 or fewer; so is a short documented list (acarbose, aspirin, irinotecan, artemether,
+        ajulemic acid, dihydrotachysterol, leupeptin, lavendustin C, MG-132).</li>
+      <li><strong>Endogenous human metabolites</strong> (steroid hormones, catecholamines, serotonin, vitamins, nucleosides, amino
+        acids) are left out by default. Plants contain many of them and ChEMBL records them as potent on their own human receptors,
+        but that does not make a plant a lead source.</li>
+      <li><strong>Low NP-likeness</strong>: compounds with NP-likeness below 0 reported from 3 or fewer organisms, and approved drugs
+        with NP-likeness below 0.5, are also treated as doubtful attributions (for example alprenolol, indomethacin, aspirin).</li>
+      <li><strong>Small molecules</strong> under 150 Da are left out by default: ChEMBL carries implausible sub-micromolar values for
+        solvents and fragments (m-xylene, pyridine, hydrogen cyanide), and such compounds are rarely leads. Adjust the threshold under Filters.</li>
+      <li><strong>Distinctiveness</strong>: how few organisms COCONUT reports the most distinctive active compound from (1 organism → 1; 200 or more → 0). A compound found in hundreds of plants can be sourced anywhere, so the taxon adds little.</li>
+      <li><strong>Evidence</strong>: number of distinct active compounds (up to 5), registered clinical studies, atlas pharmacology records, recorded traditional uses (matching the queried use category where there is one), and the source-provenance grade A.</li>
+      <li><strong>Safety</strong>: starts at 1; structural alerts (aristolochic acid, unsaturated pyrrolizidine alkaloid, cardiac glycoside) on the taxon subtract 0.5, a LiverTox chapter 0.3, and an alert on the active compound itself sets it to 0.</li>
+      <li><strong>Supply and access</strong>: starts at 1; IUCN CR/EN −0.6, VU/NT −0.3, CITES I −0.5, CITES II −0.25, destructive harvest of the part used −0.2, high harvest pressure −0.2; a genome assembly +0.1 (biosynthetic production route); scaled by the number of basin countries with records (more sourcing options). Unknown inputs are listed, not scored.</li>
+    </ul>
+    <p class="mb-0">ABS: five of the six basin countries are Parties to the Nagoya Protocol, so prior informed consent and mutually agreed terms are normally needed there; Thailand is not a Party but has its own access rules. Check each country's ABS Clearing-House profile before collecting or exporting material.</p>
+  </div></details>
+</main>
+<footer class="atlas">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="row g-3">
+      <div class="col-md-5">
+        <strong>Mekong Medicinal Plant Atlas</strong> · version 0.9.0 · data as of 2026-11-24<br>
+        Occurrence records from <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>; names from the GBIF backbone and
+        <a href="https://www.worldfloraonline.org" target="_blank" rel="noopener">World Flora Online</a>; basin boundary
+        <a href="https://doi.org/10.5281/zenodo.7622998" target="_blank" rel="noopener">Tiwari et al. (Zenodo, CC-BY 4.0)</a>;
+        photos © iNaturalist contributors under their own licences.<br>
+        <strong>Dataset DOI: <a href="https://doi.org/10.5281/zenodo.24525569" target="_blank" rel="noopener">10.5281/zenodo.24525569</a></strong> (concept DOI 10.5281/zenodo.24525568).
+      </div>
+      <div class="col-md-4">
+        <a href="https://github.com/subhadipban-lgtm/mekong-medicinal-plant-atlas" target="_blank" rel="noopener">Source code and documentation</a><br>
+        <a href="https://github.com/subhadipban-lgtm/mekong-medicinal-plant-atlas/blob/main/docs/QA_REPORT.md" target="_blank" rel="noopener">QA report</a> ·
+        <a href="https://github.com/subhadipban-lgtm/mekong-medicinal-plant-atlas/blob/main/docs/CONFLICT_REPORT.md" target="_blank" rel="noopener">Conflict report</a> ·
+        <a href="https://github.com/subhadipban-lgtm/mekong-medicinal-plant-atlas/blob/main/docs/data_dictionary.md" target="_blank" rel="noopener">Data dictionary</a>
+      </div>
+      <div class="col-md-3 text-md-end">Research resource; not medical advice.<br><a href="about.html">Contact</a></div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="assets/js/common.js"></script><script src="assets/js/dossier.js"></script>
+</body>
+</html>

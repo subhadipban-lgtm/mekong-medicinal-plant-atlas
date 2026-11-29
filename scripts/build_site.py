@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import atlas_lib as L  # noqa: E402
 from sustainability.species_section import render as sustain_section  # noqa: E402
 import phytomedicine_page  # noqa: E402
+import dossier_page  # noqa: E402
 
 VERSION = L.read_json(L.ROOT / "version.json")
 DATA_CUTOFF = VERSION["data_cutoff"]
@@ -121,6 +122,7 @@ def shrestha_commit() -> str:
 NAV = [("index.html", "Atlas", "index"), ("explore.html", "Explore", "explore"),
        ("species/index.html", "Species", "species"),
        ("phytomedicine.html", "Phytomedicine", "phytomedicine"),
+       ("dossier.html", "Lead sourcing", "dossier"),
        ("sustainability.html", "Sustainability", "sustainability"),
        ("methods.html", "Methods", "methods"),
        ("data.html", "Data", "data"),
@@ -236,7 +238,6 @@ def page(title: str, body: str, active: str, description: str, script: str, need
     <div class="collapse navbar-collapse" id="atlasNav"><ul class="navbar-nav ms-auto">{links}</ul></div>
   </div>
 </nav>
-<div class="container-fluid px-3 py-2"><div class="alert alert-warning" role="status"><strong>Evidence under revision. Absence from this compilation reflects scope and uneven coverage, not absence of study.</strong> Publication tiers and evidence grades are provisional while classification and source verification are corrected. Literature counts are retrieval counts, not validated claims.</div></div>
 {body}
 <footer class="atlas">
   <div class="container-fluid px-3 px-lg-4">
@@ -1134,8 +1135,7 @@ def species_page(d: dict, r: dict) -> str:
   </div>
   <h2 class="h5 section-title">Ethnobotany ({len(uses)} use record{"s" if len(uses) != 1 else ""})</h2>
   {use_table(uses)}
-  <h2 class="h5 section-title">Pharmacology ({len(pharm)} record{"s" if len(pharm) != 1 else ""})</h2>
-  {pharm_table(pharm)}
+  {f'<h2 class="h5 section-title">Pharmacology ({len(pharm)} record{"s" if len(pharm) != 1 else ""})</h2>' + pharm_table(pharm) if pharm else ""}
   {cons_html}
   {sust_html}
   {bio_html}
@@ -1800,6 +1800,7 @@ def main() -> int:
                  '</body></html>'),
              "sustainability.html": sustainability(d),
              "phytomedicine.html": phytomedicine_page.render(d, page),
+             "dossier.html": dossier_page.render(page),
              "methods.html": methods(d),
              "data.html": data(d),
              "about.html": about(d), "species/index.html": species_index(d)}
