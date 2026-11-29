@@ -58,20 +58,23 @@ def load() -> dict:
             "summary": L.read_json(L.PROCESSED / "phytomedicine_summary.json")}
 
 
+DISCOVERY_URL = "https://discovery.phytospectra.com/"
+
+
 def industry_note(where: str) -> str:
-    """Shop-window note for industry visitors. Hidden until version.json sets "industry_contact"."""
+    """Link to the PhytoSpectra Drug Discovery Engine (the commercial lead-sourcing service built on this atlas)."""
     contact = (L.read_json(L.ROOT / "version.json").get("industry_contact") or "").strip()
-    if not contact:
-        return ""
-    link = f'<a href="mailto:{e(contact)}">{e(contact)}</a>'
+    mail = f' Enquiries: <a href="mailto:{e(contact)}">{e(contact)}</a>.' if contact else ""
+    link = f'<a href="{DISCOVERY_URL}" target="_blank" rel="noopener">PhytoSpectra Drug Discovery Engine</a>'
     if where == "about":
-        return (f'<h2 class="h5 section-title">Sourcing reports for industry</h2>'
-                f'<p class="small">Curated lead-sourcing reports are available to drug discovery and natural-product companies: '
-                f'for a target, compound or therapeutic area, a ranked shortlist of basin plants with verified compounds, '
-                f'Nagoya Protocol access routes per country, and conservation and supply risk. Enquiries: {link}.</p>')
-    return (f'<div class="alert alert-light border small" role="note"><strong>For industry:</strong> curated lead-sourcing reports '
-            f'for a target, compound or therapeutic area (ranked species, verified compounds, ABS route per country, supply risk) '
-            f'are available on request: {link}.</div>')
+        return (f'<h2 class="h5 section-title">Drug discovery</h2>'
+                f'<p class="small">The {link} builds on this atlas for drug discovery and natural-product companies: for a target, '
+                f'compound or therapeutic area it ranks plant sources with their active compounds, evidence, safety, Nagoya Protocol '
+                f'access routes per country and supply risk. It is a separate subscription service; the atlas itself stays open.{mail}</p>')
+    return (f'<div class="alert alert-light border small d-flex flex-wrap align-items-center gap-2" role="note">'
+            f'<span><strong>Looking for lead compounds?</strong> The {link} ranks plant sources for a target, compound or therapeutic area, '
+            f'with access-and-benefit-sharing routes and supply risk.{mail}</span>'
+            f'<a class="btn btn-sm btn-success ms-auto" href="{DISCOVERY_URL}" target="_blank" rel="noopener">discovery.phytospectra.com →</a></div>')
 
 
 def tier_badge(tier: str) -> str:
@@ -259,7 +262,7 @@ def render(d: dict, page) -> str:
     coco = src["coconut"]
     body = f'''
 <main class="container-fluid px-3 px-lg-4 py-3">
-  <h1 class="h4 mb-1">Phytomedicine <span class="text-muted fw-normal">— discovery potential, development security and sustainability</span></h1>
+  <h1 class="h4 mb-1">Discovery <span class="text-muted fw-normal">— lead potential, development security and sustainability</span></h1>
   <div class="alert alert-warning small" role="note"><strong>Screening layer, not therapeutic claims.</strong>
   Every number here is a database retrieval for the {n(s["taxa_screened"])} species-level atlas taxa. Nothing on this page states that a plant
   or compound is effective or safe. “Not found” means not found in that source, not absent in nature. The 50-paper evidence audit has not passed.</div>
@@ -369,7 +372,7 @@ def render(d: dict, page) -> str:
   </section>
 </main>
 '''
-    return page("Phytomedicine — Mekong Medicinal Plant Atlas", body, "phytomedicine",
+    return page("Discovery — Mekong Medicinal Plant Atlas", body, "phytomedicine",
                 "Drug discovery potential, development security and supply sustainability of Mekong medicinal plant taxa (screening layer).",
                 "none.js", need=())
 
@@ -435,7 +438,7 @@ def species_section(d: dict, sid: str) -> str:
     r = d["phyto"]["by"].get(sid)
     if not r:
         return ""
-    head = '<details class="mt-3" open><summary class="h5 section-title" style="display:list-item">Phytomedicine</summary>'
+    head = '<details class="mt-3" open><summary class="h5 section-title" style="display:list-item">Discovery</summary>'
     if r["taxon_rank"] != "species":
         return head + '<p class="small text-muted mb-0">Not screened: the atlas entry names only a genus.</p></details>'
     alerts = "; ".join(ALERT_LABEL[a] for a in r["structural_alerts"].split(";") if a) or "none found"
@@ -488,6 +491,6 @@ def species_section(d: dict, sid: str) -> str:
     lit_note = (' Literature counts are retrieval candidates with machine-assigned tiers, not assessed claim support; '
                 'full records are available from the authors on request.') if ev else ""
     return (head + '<p class="small text-muted">Database and literature retrieval for screening, not a claim of efficacy or safety.'
-            f'{lit_note} See the <a href="phytomedicine.html">Phytomedicine</a> page for the rules'
+            f'{lit_note} See the <a href="phytomedicine.html">Discovery</a> page for the rules'
             + (' and the <a href="phytomedicine.html#literature">literature table</a>' if ev else "") + '.</p>'
             f'<div class="table-responsive"><table class="table table-sm table-atlas"><tbody>{trs}</tbody></table></div></details>')

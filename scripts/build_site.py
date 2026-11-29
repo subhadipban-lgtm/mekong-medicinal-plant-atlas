@@ -120,7 +120,7 @@ def shrestha_commit() -> str:
     return p.read_text(encoding="utf-8").strip()[:10] if p.exists() else "not cached"
 NAV = [("index.html", "Atlas", "index"), ("explore.html", "Explore", "explore"),
        ("species/index.html", "Species", "species"),
-       ("phytomedicine.html", "Phytomedicine", "phytomedicine"),
+       ("phytomedicine.html", "Discovery", "phytomedicine"),
        ("sustainability.html", "Sustainability", "sustainability"),
        ("methods.html", "Methods", "methods"),
        ("data.html", "Data", "data"),
@@ -1770,7 +1770,7 @@ def main() -> int:
              "evidence.html": ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                  '<meta http-equiv="refresh" content="0;url=phytomedicine.html#literature">'
                  '<title>Evidence — Phytomedicine</title></head><body>'
-                 '<p><a href="phytomedicine.html#literature">The evidence-pipeline literature summary is now part of Phytomedicine.</a></p>'
+                 '<p><a href="phytomedicine.html#literature">The evidence-pipeline literature summary is now part of the Discovery page.</a></p>'
                  '</body></html>'),
              "macroecology.html": ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                  '<meta http-equiv="refresh" content="0;url=sustainability.html#macroecology">'
