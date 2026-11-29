@@ -5,6 +5,9 @@
 #   ./build.sh --with-harvest  also re-run the network harvests (GBIF, references, photos, WFO)
 #   ./build.sh --site-only     only regenerate the site pages from the current processed tables
 #
+# Record-level tables come from the private evidence engine (ENGINE_DIR, default
+# ../mekong-evidence-engine); scripts/link_detail.py links them into data/processed first.
+#
 # Steps, in order (each is a script under scripts/):
 #   harvest (optional)  harvest_gbif_backbone.py, harvest_gbif_occurrences.py, fetch_baselayers.py,
 #                       fetch_photos.py, resolve_references_crossref.py, harvest_phytomedicine.py, fetch_wfo.R
@@ -28,6 +31,7 @@ for arg in "$@"; do
   esac
 done
 
+run "$PYTHON" scripts/link_detail.py
 if [[ $SITE_ONLY -eq 0 ]]; then
   if [[ $WITH_HARVEST -eq 1 ]]; then
     run "$PYTHON" scripts/harvest_gbif_backbone.py

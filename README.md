@@ -35,22 +35,22 @@ The old `evidence.html` now redirects to the literature section of `phytomedicin
 | Table | Rows | Grain |
 |---|---|---|
 | `data/processed/species_master.csv` | 333 | one row per accepted taxon |
-| `data/processed/uses.csv` | 207 | one ethnobotanical use record |
-| `data/processed/pharmacology.csv` | 690 | one extract assay or isolated compound |
 | `data/processed/conservation_trade.csv` | 16 | one conservation or trade statement |
-| `data/processed/bioeconomy_profiles.csv` | 333 | one bioeconomy screening profile per taxon (all `unknown` in this release) |
 | `data/processed/bioeconomy_priority_summary.csv` | 4 | priority-tier counts and species lists |
-| `data/processed/phytomedicine_profiles.csv` | 333 | one phytomedicine screening profile per taxon |
-| `data/processed/phytomedicine_compounds.csv` | about 44,000 | one atlas taxon × COCONUT compound link |
-| `data/processed/phytomedicine_abs_countries.csv` | 6 | Nagoya Protocol status per basin country |
 | `data/processed/zenodo_registry.csv` | 16 | one catalogued dataset with licence, version and Zenodo DOI or deposit plan |
-| `data/processed/references.csv` | 19 | one source |
 | `data/processed/occurrences.csv` | about 154,000 | one harvested GBIF record (published records marked) |
 | `data/processed/occurrence_summary_by_species.csv` | 333 | occurrence counts per taxon |
 | `data/dwc/dwca.zip` | — | Darwin Core Archive of the published occurrence records |
 | `data/geo/*.geojson` | — | basin boundary, river, country outlines, occurrence layers |
 
-Every field is defined in [`docs/data_dictionary.md`](docs/data_dictionary.md). The schema in `scripts/schema.py` both generates that document and validates the data against it.
+**Record-level tables are restricted.** The public atlas publishes headlines: names, status, maps,
+counts and grades. The record-level tables (ethnobotanical uses, pharmacology, references,
+phytomedicine profiles and taxon–compound links, ABS country records, bioeconomy profiles, grading
+provenance and review files) are held in the private Mekong Evidence Engine repository and are
+available from the authors on request. Version 0.9.0 of the use and pharmacology tables remains on
+Zenodo (doi:10.5281/zenodo.24525569).
+
+Every field, including those of the restricted tables, is defined in [`docs/data_dictionary.md`](docs/data_dictionary.md). The schema in `scripts/schema.py` both generates that document and validates the data against it.
 
 ## How to rebuild it
 
@@ -59,6 +59,9 @@ Every field is defined in [`docs/data_dictionary.md`](docs/data_dictionary.md). 
 ./build.sh --with-harvest  # also re-run the GBIF, reference and photo harvests
 python3 -m http.server -d web 8000   # then open http://127.0.0.1:8000/
 ```
+
+A full rebuild needs a checkout of the private evidence engine next to this folder (or `ENGINE_DIR`
+pointing at it): `scripts/link_detail.py` links its record-level tables into `data/processed/`.
 
 `build.sh` runs: table build → data dictionary → evidence grading → Darwin Core archive → map layers → site pages → QA gates. Every step is a script in `scripts/`; no step is a manual edit.
 

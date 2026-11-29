@@ -17,3 +17,16 @@ data/evidence/*
 !data/evidence/contract/
 web/data/evidence/
 occurrences_published.csv
+
+# Record-level detail tables live in the private evidence engine (scripts/link_detail.py)
+data/processed/uses.csv
+data/processed/pharmacology.csv
+data/processed/references.csv
+data/processed/phytomedicine_compounds.csv
+data/processed/phytomedicine_profiles.csv
+data/processed/phytomedicine_abs_countries.csv
+data/processed/evidence_grade_provenance.csv
+data/processed/evidence_source_assessment.csv
+data/processed/bioeconomy_profiles.csv
+data/processed/conflicts.csv
+data/processed/review
