@@ -61,6 +61,43 @@ Where COCONUT names no compound but the atlas pharmacology table has records for
 e.g. *Aquilaria crassna*), the compound count is marked † and the species page points to the atlas
 records. The stage label for those taxa reads "No COCONUT compounds", not "no chemistry".
 
+## Traditional-knowledge signals
+
+Two scores, kept separate because they rest on different evidence. Neither states that a use works.
+
+### Ethnobotanical convergence (0–3)
+
+From `uses.csv` and `pharmacology.csv`. A record's use categories are its `ailment_category` (except
+`other`) plus categories recognised by keywords in `specific_use` (`USE_KEYWORDS` in
+`build_phytomedicine.py`, e.g. "fever", "malaria" → infectious; "snakebite" → envenomation).
+
+| Point | Rule |
+|---|---|
+| +1 | ≥ 3 basin countries report the same use category (`convergence_countries`) |
+| +1 | ≥ 5 basin countries do |
+| +1 | a reported activity in the atlas pharmacology table addresses one of the taxon's use categories (`ACTIVITY_KEYWORDS`; e.g. a diarrhoea remedy with an antidiarrhoeal or antimicrobial assay) |
+
+`unknown` when the taxon has no use record. **Caveat:** every use record cites the same compilation
+(`n_use_sources` = 1), so the countries are not independent informants. The score marks breadth of
+reported use, not independent confirmation. Keyword matching can miss or over-match; check
+`use_activity_matches` against the records.
+
+### Ethnopharmacology literature (0–4)
+
+Europe PMC REST search (public API; only hit counts are stored), title and abstract, quoted accepted name only (synonyms are not searched):
+
+- `epmc_mentions`: the name alone;
+- `ethnopharm_mentions`: with an ethnopharmacology term (ethnopharmacolog\*, ethnobotan\*, ethnomedic\*,
+  "traditional medicine", "traditional use(s)", "folk medicine", "indigenous medicine",
+  "medicinal plants used");
+- `ethnopharm_basin_mentions`: those that also name a basin country or people (Thailand, Thai, Laos, Lao,
+  Cambodia, Khmer, Vietnam, Vietnamese, Myanmar, Burma, Yunnan, Mekong);
+- `j_ethnopharmacol_papers`: papers in the Journal of Ethnopharmacology (reported, not scored).
+
++1 each at ≥ 1, ≥ 10 and ≥ 50 ethnopharmacology mentions, +1 at ≥ 3 basin mentions. These are retrieval
+counts; papers are not read. Well-known plants collect mentions in reviews, so a high count marks
+attention, not a distinct traditional use.
+
 ## Pillar 2 — development security
 
 - **Structural alerts** (RDKit, `build_phytomedicine.alert_matcher`):
@@ -104,6 +141,27 @@ Unknown inputs are listed in `supply_risk_unknown_inputs` and never counted as r
 Same-genus species outside the atlas that COCONUT reports with at least one of the taxon's
 bioactive compounds. Their threat status is not checked; they are candidates for substitution or
 comparative study, not equivalents.
+
+## Pillar 4 — bioeconomy potential (0–6)
+
+One opportunity point each, derived only from fields already in the atlas:
+
+| Point | Rule | Unknown when |
+|---|---|---|
+| research or market interest | ≥ 10 ethnopharmacology mentions, or ≥ 1 registered study | literature not searched |
+| discovery signal | discovery stage `clinical-study` or `distinctive-bioactive` | — |
+| convergent traditional use | `convergence_countries` ≥ 3 | no use record |
+| recorded trade | a `trade_status` note in species_master, or CITES Appendix II | no trade note (absence is not evidence of no trade) |
+| cultivation feasible | cultivation feasibility class high or moderate | taxon not in the cultivation screen |
+| genome available | ≥ 1 NCBI genome assembly | — |
+
+Unknown inputs score 0 and are listed in `bioeconomy_unknown_inputs`, so the score is a lower bound.
+Constraints (structural alert, threatened, CITES-listed, destructive harvest) are listed in
+`bioeconomy_constraints`, not subtracted. Class: **high** ≥ 4 points with no structural alert and not
+threatened; **moderate** 2–3 points, or ≥ 4 with one of those two constraints; **low** 0–1.
+
+This screen is **not** the human-coded `bioeconomy_priority_tier` (Data catalog), which stays
+`unknown` until value-chain, trade and livelihood evidence is coded per taxon.
 
 ## Readiness matrix
 

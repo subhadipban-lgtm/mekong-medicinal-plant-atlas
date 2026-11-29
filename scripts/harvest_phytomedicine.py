@@ -5,7 +5,7 @@ Every step writes a cache file; scripts/build_phytomedicine.py reads only those 
 site build needs no network. Run one step or all of them:
 
   python3 scripts/harvest_phytomedicine.py all
-  python3 scripts/harvest_phytomedicine.py coconut chembl ctgov livertox rhea genomes abs
+  python3 scripts/harvest_phytomedicine.py coconut chembl ctgov livertox rhea genomes abs ethnopharm
 
 Steps and sources
   coconut   COCONUT 10-2025 full CSV (CC BY 4.0; local copy, path in $COCONUT_CSV) -> every
@@ -20,6 +20,9 @@ Steps and sources
   genomes   NCBI Datasets API v2: genome assemblies for the taxon.
   abs       ABS Clearing-House (CBD) country profiles: Nagoya Protocol party status for the six
             basin countries.
+  ethnopharm Europe PMC REST: title/abstract hit counts for the quoted accepted name, alone, with
+            ethnopharmacology terms, with those terms and a basin-country term, and in the
+            Journal of Ethnopharmacology.
 
 Nothing here is a claim of efficacy or safety; it is a retrieval for screening.
 """
@@ -307,9 +310,46 @@ def step_abs() -> None:
     save_cache("abs.json", {"harvested": time.strftime("%Y-%m-%d"), "countries": out})
     print("abs:", {k: bool(v["nagoya_party"]) for k, v in out.items()})
 
+EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
+ETHNO_TERMS = ('(ethnopharmacolog* OR ethnobotan* OR ethnomedic* OR "traditional medicine" OR "traditional use" '
+               'OR "traditional uses" OR "folk medicine" OR "indigenous medicine" OR "medicinal plants used")')
+BASIN_TERMS = "(Thailand OR Thai OR Laos OR Lao OR Cambodia OR Khmer OR Vietnam OR Vietnamese OR Myanmar OR Burma OR Yunnan OR Mekong)"
+
+
+def epmc_count(query: str) -> int:
+    return int(get_json(EPMC + urllib.parse.urlencode(
+        {"query": query, "format": "json", "pageSize": 1, "resultType": "lite"}))["hitCount"])
+
+
+def step_ethnopharm() -> None:
+    """Europe PMC hit counts per species-level taxon (title and abstract, accepted name only)."""
+    from concurrent.futures import ThreadPoolExecutor
+    cache = load_cache("ethnopharm.json").get("taxa", {})
+    todo = [t for t in taxa() if t["taxon_rank"] == "species" and t["species_id"] not in cache]
+
+    def one(t):
+        q = f'TITLE_ABS:"{t["accepted_name"]}"'
+        return t["species_id"], {
+            "name": t["accepted_name"],
+            "all": epmc_count(q),
+            "ethno": epmc_count(f"({q}) AND (TITLE_ABS:{ETHNO_TERMS})"),
+            "ethno_basin": epmc_count(f"({q}) AND (TITLE_ABS:{ETHNO_TERMS}) AND (TITLE_ABS:{BASIN_TERMS})"),
+            "j_ethnopharmacol": epmc_count(f'({q}) AND JOURNAL:"J Ethnopharmacol"'),
+        }
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for i, (sid, rec) in enumerate(pool.map(one, todo), 1):
+            cache[sid] = rec
+            if i % 50 == 0:
+                print(f"ethnopharm: {i}/{len(todo)}")
+    save_cache("ethnopharm.json", {"harvested": time.strftime("%Y-%m-%d"), "ethno_terms": ETHNO_TERMS,
+                                   "basin_terms": BASIN_TERMS, "taxa": cache})
+    print(f"ethnopharm: {len(cache)} taxa; {sum(1 for v in cache.values() if v['ethno'])} with an ethnopharmacology mention")
+
 
 STEPS = {"coconut": step_coconut, "chembl": step_chembl, "ctgov": step_ctgov, "livertox": step_livertox,
-         "rhea": step_rhea, "genomes": step_genomes, "abs": step_abs}
+         "rhea": step_rhea, "genomes": step_genomes, "abs": step_abs,
+         "ethnopharm": step_ethnopharm}
 
 
 def main(argv: list[str]) -> int:

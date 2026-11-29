@@ -74,6 +74,30 @@ def compounds_cell(r: dict) -> str:
     return n(r["n_compounds"])
 
 
+def score_badge(v: str, top: int) -> str:
+    if v in ("", "unknown"):
+        return '<span class="badge text-bg-light border text-muted" title="No input to score">unknown</span>'
+    k = int(v)
+    cls = "text-bg-success" if k == top else "text-bg-primary" if k >= top - 1 and k > 0 else \
+        "text-bg-info" if k > 0 else "text-bg-light border"
+    return f'<span class="badge {cls}">{k}/{top}</span>'
+
+
+CLASS_BADGE = {"high": "text-bg-success", "moderate": "text-bg-primary", "low": "text-bg-light border",
+               "unknown": "text-bg-light border text-muted"}
+
+
+def class_badge(c: str) -> str:
+    return f'<span class="badge {CLASS_BADGE.get(c, "text-bg-light border")}">{e(c)}</span>'
+
+
+def ivalue(v) -> int:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return -1
+
+
 def taxon_link(r: dict) -> str:
     return f'<a class="taxon" href="species/{e(r["species_id"][3:])}.html">{e(r["accepted_name"])}</a>'
 
@@ -197,6 +221,43 @@ def render(d: dict, page) -> str:
 
     lit_html = literature_section(d)
 
+    # ---- traditional-knowledge signals
+    def tk_row(r):
+        ep = r["ethnopharm_mentions"]
+        return (f'<tr><td>{taxon_link(r)}</td><td>{score_badge(r["ethnobotanical_convergence_score"], 3)}</td>'
+                f'<td class="text-end">{e(r["convergence_countries"])}</td><td class="small">{e(r["convergent_use_category"]) or "–"}</td>'
+                f'<td class="small">{e(r["use_activity_matches"]) or "–"}</td>'
+                f'<td>{score_badge(r["ethnopharmacology_score"], 4)}</td>'
+                f'<td class="text-end">{n(ep) if ep != "" else "–"}</td>'
+                f'<td class="text-end">{n(r["ethnopharm_basin_mentions"]) if ep != "" else "–"}</td>'
+                f'<td>{stage_badge(r["discovery_stage"])}</td></tr>')
+    tk_head = ('<thead><tr><th>Taxon</th><th>Convergence</th><th class="text-end">Countries</th><th>Shared use</th>'
+               '<th>Use matched by an activity</th><th>Ethnopharmacology</th><th class="text-end">Mentions</th>'
+               '<th class="text-end" title="Mentions that also name a basin country or people">…in the basin</th><th>Discovery stage</th></tr></thead>')
+    tk_key = lambda r: (-(ivalue(r["ethnobotanical_convergence_score"]) + ivalue(r["ethnopharmacology_score"])),
+                        -ivalue(r["ethnopharm_mentions"]), r["accepted_name"])
+    tk_ranked = sorted(prof, key=tk_key)
+    tk_top = [r for r in tk_ranked if ivalue(r["ethnobotanical_convergence_score"]) == 3 or ivalue(r["ethnopharmacology_score"]) == 4]
+    tk_rows = "".join(tk_row(r) for r in tk_top)
+    tk_all = "".join(tk_row(r) for r in tk_ranked)
+    cc, ec = s.get("convergence_score_counts", {}), s.get("ethnopharmacology_score_counts", {})
+    dist = lambda c, top: " · ".join(f"{k}{'' if k == 'unknown' else '/' + str(top)}: {n(v)}" for k, v in c.items())
+
+    # ---- bioeconomy potential
+    def bio_row(r):
+        return (f'<tr><td>{taxon_link(r)}</td><td>{class_badge(r["bioeconomy_potential_class"])}</td>'
+                f'<td>{score_badge(r["bioeconomy_potential_score"], 6)}</td><td class="small">{e(r["bioeconomy_potential_basis"]) or "–"}</td>'
+                f'<td class="small">{e(r["bioeconomy_constraints"]) or "–"}</td>'
+                f'<td class="small text-muted">{e(r["bioeconomy_unknown_inputs"]) or "–"}</td></tr>')
+    bio_head = ('<thead><tr><th>Taxon</th><th>Class</th><th>Score</th><th>Opportunity points</th><th>Constraints</th>'
+                '<th>Unknown inputs (scored 0)</th></tr></thead>')
+    bio_key = lambda r: (["high", "moderate", "low", "unknown"].index(r["bioeconomy_potential_class"]),
+                         -ivalue(r["bioeconomy_potential_score"]), r["accepted_name"])
+    bio_ranked = sorted(prof, key=bio_key)
+    bio_high = "".join(bio_row(r) for r in bio_ranked if r["bioeconomy_potential_class"] == "high")
+    bio_mod = [r for r in bio_ranked if r["bioeconomy_potential_class"] == "moderate"]
+    bc = s.get("bioeconomy_class_counts", {})
+
     src = s["sources"]
     coco = src["coconut"]
     body = f'''
@@ -229,6 +290,24 @@ def render(d: dict, page) -> str:
   </section>
 
   {lit_html}
+
+  <section id="traditional-knowledge" class="mb-4">
+    <h2 class="h5 section-title">Traditional-knowledge signals</h2>
+    <p class="small">Two scores, kept apart because they come from different evidence. Neither says a use works.</p>
+    <ul class="small">
+      <li><strong>Ethnobotanical convergence (0–3)</strong>, from the atlas ethnobotany table: +1 when at least 3 basin countries report the same
+      use category, +1 at 5 or more, and +1 when a reported activity in the atlas pharmacology table addresses a traditional use (for example
+      a diarrhoea remedy with an antidiarrhoeal or antimicrobial assay). <em>Caveat:</em> every use record comes from one compilation, so the
+      countries are not independent informants; the score marks breadth of reported use, not independent confirmation. Distribution: {dist(cc, 3)}.</li>
+      <li><strong>Ethnopharmacology literature (0–4)</strong>, from Europe PMC titles and abstracts naming the accepted name with an ethnopharmacology
+      term (ethnobotany, ethnomedicine, traditional or folk medicine, traditional use): +1 each at 1, 10 and 50 such papers, +1 when at least 3 of them also
+      name a basin country or people. A retrieval count; papers are not read or screened. Distribution: {dist(ec, 4)}.</li>
+    </ul>
+    <p class="small">Taxa at the top of either score ({n(len(tk_top))}):</p>
+    <div class="table-responsive"><table class="table table-sm table-atlas">{tk_head}<tbody>{tk_rows or '<tr><td colspan="9" class="text-muted">None.</td></tr>'}</tbody></table></div>
+    <details class="my-2"><summary>All {n(len(tk_ranked))} species-level taxa</summary>
+    <div class="table-responsive"><table class="table table-sm table-atlas">{tk_head}<tbody>{tk_all}</tbody></table></div></details>
+  </section>
 
   <section id="security" class="mb-4">
     <h2 class="h5 section-title">2 · Development security</h2>
@@ -268,6 +347,20 @@ def render(d: dict, page) -> str:
     <th class="text-end">Substitute congeners</th><th>Examples</th></tr></thead><tbody>{risk_rows or '<tr><td colspan="6" class="text-muted">None.</td></tr>'}</tbody></table></div>
   </section>
 
+  <section id="bioeconomy-potential" class="mb-4">
+    <h2 class="h5 section-title">4 · Bioeconomy potential</h2>
+    <p class="small">A screening score of six opportunity points, one each for: <em>research or market interest</em> (10 or more ethnopharmacology papers,
+    or a registered study); a <em>discovery signal</em> (registered study or distinctive bioactive compound); <em>convergent traditional use</em> (3 or more
+    countries); <em>recorded trade</em> (a trade note in the workbook or CITES Appendix II); <em>cultivation feasible</em> (high or moderate in the
+    cultivation screen); and a <em>genome available</em> for biotechnological production. Unknown inputs score 0, so the score is a lower bound.
+    Constraints are listed, not subtracted: a structural alert or threatened status keeps a taxon out of the <em>high</em> class.</p>
+    <p class="small">This is not the human-coded bioeconomy priority tier in the Data catalog, which stays <em>unknown</em> until value-chain,
+    trade and livelihood evidence is coded. Classes: {" · ".join(f"{k} {n(v)}" for k, v in bc.items())}.</p>
+    <div class="table-responsive"><table class="table table-sm table-atlas">{bio_head}<tbody>{bio_high or '<tr><td colspan="6" class="text-muted">No taxon in the high class.</td></tr>'}</tbody></table></div>
+    <details class="my-2"><summary>Moderate class ({n(len(bio_mod))} taxa)</summary>
+    <div class="table-responsive"><table class="table table-sm table-atlas">{bio_head}<tbody>{"".join(bio_row(r) for r in bio_mod)}</tbody></table></div></details>
+  </section>
+
   <section id="sources" class="mb-4">
     <details><summary class="h6" style="display:list-item">Sources, versions and licences</summary>
     <ul class="small mt-2">
@@ -279,7 +372,8 @@ def render(d: dict, page) -> str:
       <li><a href="https://www.rhea-db.org" target="_blank" rel="noopener">Rhea</a> (CC BY 4.0), {e(src["rhea_release"].replace(chr(10), " "))}.</li>
       <li><a href="https://www.ncbi.nlm.nih.gov/datasets/" target="_blank" rel="noopener">NCBI Datasets</a> genome reports, exact species name.</li>
       <li>CBD country treaty records and the <a href="https://absch.cbd.int" target="_blank" rel="noopener">ABS Clearing-House</a>, retrieved {e(src["abs_harvested"])}.</li>
-      <li>IUCN, CITES, parts used and harvest pressure come from the atlas tables (species_master.csv and the Sustainability layer).</li>
+      <li><a href="https://europepmc.org" target="_blank" rel="noopener">Europe PMC</a> REST search, title and abstract hit counts{(", retrieved " + e(src["ethnopharm_harvested"])) if src.get("ethnopharm_harvested") else ""}.</li>
+      <li>IUCN, CITES, parts used, trade notes, harvest pressure, cultivation feasibility, traditional uses and pharmacology come from the atlas tables.</li>
     </ul>
     <p class="small">Rules and field definitions: <a href="{REPO}/blob/main/docs/phytomedicine_methods.md" target="_blank" rel="noopener">docs/phytomedicine_methods.md</a>.
     The tables (phytomedicine_profiles.csv, phytomedicine_compounds.csv, phytomedicine_abs_countries.csv) are listed in the <a href="data.html">Data catalog</a>.</p>
@@ -384,7 +478,26 @@ def species_section(d: dict, sid: str) -> str:
             ("Seeded compounds", f'{n(ev["n_compounds"])} from the atlas pharmacology records '
                                  f'<span class="text-muted small">({n(ev["n_resolved"])} with a PubChem structure)</span>'),
         ]
+    ep = r["ethnopharm_mentions"]
+    cc = r["convergence_countries"]
+    if cc == "unknown":
+        conv_txt = ' <span class="small text-muted">no atlas use record</span>'
+    elif cc == "0":
+        conv_txt = ' <span class="small text-muted">use records name no basin country for a comparable category</span>'
+    else:
+        conv_txt = (f' <span class="small">{e(cc)} countries share “{e(r["convergent_use_category"])}”'
+                    + (f'; matched by a reported activity: {e(r["use_activity_matches"])}' if r["use_activity_matches"] else "")
+                    + '</span>')
     rows += [
+        ("Ethnobotanical convergence", score_badge(r["ethnobotanical_convergence_score"], 3) + conv_txt),
+        ("Ethnopharmacology literature", score_badge(r["ethnopharmacology_score"], 4) + (
+            f' <span class="small">{n(ep)} Europe PMC papers with an ethnopharmacology term ({n(r["ethnopharm_basin_mentions"])} naming a basin country) · '
+            f'{n(r["j_ethnopharmacol_papers"])} in J. Ethnopharmacol. · {n(r["epmc_mentions"])} papers in all</span>' if ep != "" else "")),
+        ("Bioeconomy potential", class_badge(r["bioeconomy_potential_class"]) + " " + score_badge(r["bioeconomy_potential_score"], 6)
+         + f' <span class="small">{e(r["bioeconomy_potential_basis"]) or "no opportunity point"}'
+         + (f'; constraints: {e(r["bioeconomy_constraints"])}' if r["bioeconomy_constraints"] else "")
+         + (f' <span class="text-muted">(unknown: {e(r["bioeconomy_unknown_inputs"])})</span>' if r["bioeconomy_unknown_inputs"] else "")
+         + '</span>'),
         ("Structural alerts", e(alerts)),
         ("LiverTox sections", n(r["livertox_sections"])),
         ("Genome / Rhea compounds", f'{n(r["genome_assemblies"])} assemblies {e(r["best_assembly_level"])} · {n(r["n_rhea_compounds"])} Rhea compounds'),
