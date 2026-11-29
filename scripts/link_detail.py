@@ -1,4 +1,4 @@
-"""Link the record-level detail tables from the private evidence engine into data/processed.
+"""Link the record-level detail tables from the private evidence pipeline into data/processed.
 
 The public atlas publishes headlines only: names, status, maps, counts and grades. Record-level
 tables (ethnobotany uses, pharmacology, references, phytomedicine profiles and compound links,
@@ -33,7 +33,7 @@ DETAIL = ENGINE / "atlas_detail" / "processed"
 
 def main() -> int:
     if not DETAIL.is_dir():
-        sys.exit(f"link_detail: {DETAIL} not found. Clone the private evidence engine next to this "
+        sys.exit(f"link_detail: {DETAIL} not found. Clone the private evidence pipeline next to this "
                  "repository or set ENGINE_DIR; the record-level tables are not part of the public atlas.")
     for name in DETAIL_FILES:
         src, dst = DETAIL / name, L.PROCESSED / name

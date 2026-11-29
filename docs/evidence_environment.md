@@ -1,6 +1,6 @@
-# Evidence-engine environment
+# Evidence-pipeline environment
 
-The evidence-engine layer (publication search, compound resolution, contract JSONs) runs in a
+The evidence-pipeline layer (publication search, compound resolution, contract JSONs) runs in a
 separate private repository (`mekong-evidence-engine`) and on a GCP schedule. This document pins
 what the atlas needs to know about that environment; it does not expose engine code or inputs.
 

@@ -11,7 +11,7 @@ lead) — *author list, order, affiliations to be confirmed.*
 **Abstract.** We present the Mekong Medicinal Plant Atlas, a versioned,
 source-cited regional data product covering 333 medicinal plant taxa of the
 six Mekong basin countries, with (1) evidence-graded ethnobotanical and
-pharmacological records, (2) a pilot evidence engine mapping 2,317
+pharmacological records, (2) a pilot evidence pipeline mapping 2,317
 publications (20 taxa), 119 compounds (103 with PubChem structures) and a
 living-review pipeline, and (3) a macroecological layer that reproduces the
 Shrestha et al. 2025 global residual analysis of medicinal plant diversity
@@ -74,7 +74,7 @@ Crossref, DOAJ. Pending: Semantic Scholar (keyless 429), ThaiJo (per-journal
 OAI), CNKI, Vietnam Journals Online (credentials). Every query logged
 (query string, database, date, hits).
 
-### 2.5 Evidence engine
+### 2.5 Evidence pipeline
 Compounds: PubChem PUG REST (CID/InChIKey/SMILES), InChIKey join key,
 `structure_status` flags. Target promotion (M2): two independent lines
 (prediction in ≥2 engines, or prediction + literature support); every edge
@@ -122,7 +122,7 @@ data_dictionary.md; DOIs to be minted at the first archived release.]
 ## 5. Usage Notes
 
 [How to cite individual species pages; how to reproduce the macroecological
-analysis. The evidence-engine registers (publication corpus, compounds,
+analysis. The evidence-pipeline registers (publication corpus, compounds,
 search logs, GMS deep-search) are restricted: aggregate summaries are
 published on the atlas Evidence page, and the granular tables are shared
 with reviewers on request. The atlas's own tables and occurrences remain
@@ -131,14 +131,14 @@ public via the Zenodo record.]
 ## 6. Code Availability
 
 - Atlas: https://github.com/subhadipban-lgtm/mekong-medicinal-plant-atlas
-- Evidence engine: **private repository** (restricted access); reviewers and
+- Evidence pipeline: **private repository** (restricted access); reviewers and
   collaborators receive read access from the authors on request. A
   restricted-access Zenodo DOI will be minted at the first engine release.
 - Shrestha et al.: https://github.com/nawalshrestha/med_plants + Zenodo
   10.5281/zenodo.14765689
 - Atlas Zenodo DOIs: version 10.5281/zenodo.24525569, concept
   10.5281/zenodo.24525568 (the atlas's own tables and occurrences; the
-  evidence-engine registers are NOT included in the public deposit).
+  evidence-pipeline registers are NOT included in the public deposit).
 
 ## 9. Limitations
 
@@ -153,6 +153,6 @@ public via the Zenodo record.]
 - Human occupancy is country-level (as published); province-level
   cross-reference inherits the country value.
 - Coordinates of threatened taxa are generalized.
-- **Access**: the evidence-engine code and registers are restricted (private
+- **Access**: the evidence-pipeline code and registers are restricted (private
   repository; granular tables available from the authors on request); only
   build-time aggregate summaries are published on the atlas site.

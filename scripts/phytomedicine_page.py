@@ -1,7 +1,7 @@
 """Phytomedicine page and per-species section for build_site.py.
 
 Reads data/processed/phytomedicine_profiles.csv, phytomedicine_abs_countries.csv and
-phytomedicine_summary.json (written by scripts/build_phytomedicine.py). The evidence-engine
+phytomedicine_summary.json (written by scripts/build_phytomedicine.py). The evidence-pipeline
 literature retrieval (d["ev"], from build_site.load_evidence) is shown here too: the former
 Evidence page was merged into this one so that literature counts, registered studies and
 compound counts for a taxon sit side by side.
@@ -282,7 +282,7 @@ def render(d: dict, page) -> str:
     {s["parameters"]["distinctive_max_organisms"]} or fewer species is called <em>distinctive</em>. Widespread metabolites such as quercetin or
     ursolic acid are potent on many targets but say little about a particular plant, so they count as “bioactive” but never “distinctive”.</p>
     <div class="table-responsive"><table class="table table-sm table-atlas">{disc_head}<tbody>{top_disc}</tbody></table></div>
-    <p class="small text-muted">Top 25 of {n(len(ranked))} species-level taxa. Compound lists, targets and pathways per taxon are held in the restricted evidence engine.</p>
+    <p class="small text-muted">Top 25 of {n(len(ranked))} species-level taxa. Compound lists, targets and pathways per taxon are held in the restricted evidence pipeline.</p>
     {gap_note}
   </section>
 
@@ -362,7 +362,7 @@ def render(d: dict, page) -> str:
     </ul>
     <p class="small">Rules and field definitions: <a href="{REPO}/blob/main/docs/phytomedicine_methods.md" target="_blank" rel="noopener">docs/phytomedicine_methods.md</a>.
     The underlying record-level tables (phytomedicine profiles, taxon–compound links, ABS country records) are held in the restricted
-    Mekong Evidence Engine; only the headline figures above are published.</p>
+    Mekong Evidence Pipeline; only the headline figures above are published.</p>
     <p class="small text-muted">Planned additions: TCM databases (HERB 2.0, SymMap, ETCM) once their licences are checked; CITES Trade Database volumes;
     UN Comtrade HS 1211 trade; WHO and national pharmacopoeia monographs; DNA barcode availability (BOLD); patent landscape (SureChEMBL, Lens.org).</p>
     </details>
@@ -375,7 +375,7 @@ def render(d: dict, page) -> str:
 
 
 def literature_section(d: dict) -> str:
-    """Evidence-engine literature retrieval for the pilot taxa, next to the database screen."""
+    """Evidence-pipeline literature retrieval for the pilot taxa, next to the database screen."""
     ev = d.get("ev") or {}
     if not ev.get("order"):
         return ""
@@ -409,7 +409,7 @@ def literature_section(d: dict) -> str:
         '<strong>It already contains the pilot rows, so the two columns must never be added together.</strong>')
     return f'''
   <section id="literature" class="mb-4">
-    <h2 class="h5 section-title">Literature retrieval <span class="text-muted fw-normal">— evidence-engine pilot, {n(len(ev["order"]))} taxa</span></h2>
+    <h2 class="h5 section-title">Literature retrieval <span class="text-muted fw-normal">— evidence-pipeline pilot, {n(len(ev["order"]))} taxa</span></h2>
     <div class="alert alert-warning small" role="note">These are retrieval candidates. Species-specific claim support has not been assessed
     and the 50-paper stratified audit is incomplete. Tiers are machine-assigned by a keyword rubric (auto-rubric-v3-audit, provisional) and are never
     a measure of evidence strength.</div>
@@ -427,7 +427,7 @@ def literature_section(d: dict) -> str:
     <th class="text-end">COCONUT compounds</th><th>Discovery stage</th></tr></thead><tbody>{rows}</tbody></table></div>
     {gms_html}
     <p class="small text-muted">Full publication and compound records (with abstracts and classification details) are held in the restricted
-    evidence-engine repository and are available from the authors on request; only these aggregate counts are published here.</p>
+    evidence-pipeline repository and are available from the authors on request; only these aggregate counts are published here.</p>
   </section>'''
 
 

@@ -1,6 +1,6 @@
 # Claims correction — 2026-11-26
 
-The external historical natural-products report was archived in the private evidence engine before editing. Its original numeric summaries are explicitly provisional. No new absence or novelty search is asserted.
+The external historical natural-products report was archived in the private evidence pipeline before editing. Its original numeric summaries are explicitly provisional. No new absence or novelty search is asserted.
 
 - That is the central result, and it is not a database defect — it is the shape of the field. → These are historical workbook coverage counts, not a finding about the field. The tiers used different selection criteria: ethnomedical inventory in Tier 1, assay-focused selection in Tier 2, and compound isolation in Tier 3.
 - Of those 150 untested species → Of those 150 species without matched assay or compound entries in the historical compilation

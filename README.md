@@ -21,7 +21,7 @@ The atlas covers Cambodia, China (Yunnan and Guangxi), Laos, Myanmar, Thailand a
 | `index.html` | Overview with the basin map and headline statistics |
 | `explore.html` | Full occurrence map with clustering and filters, and a searchable species table |
 | `species/index.html`, `species/<name>.html` | One page per taxon: distribution map, ethnobotany, pharmacology, conservation, external links, citation |
-| `phytomedicine.html` | Phytomedicine screening: drug discovery potential (COCONUT, ChEMBL, ClinicalTrials.gov), development security (structural toxicity alerts, LiverTox, Nagoya status, genome and Rhea readiness) and supply sustainability, with a readiness matrix, and the evidence-engine literature retrieval for the pilot taxa |
+| `phytomedicine.html` | Phytomedicine screening: drug discovery potential (COCONUT, ChEMBL, ClinicalTrials.gov), development security (structural toxicity alerts, LiverTox, Nagoya status, genome and Rhea readiness) and supply sustainability, with a readiness matrix, and the evidence-pipeline literature retrieval for the pilot taxa |
 | `harvest_pressure.html` → `sustainability.html` | Harvest-pressure and hydrological-fragmentation indices, with the summary map |
 | `methods.html` | Sources, the grading rubric, the coordinate generalisation policy, software versions, limitations |
 | `data.html` | The data catalog: every dataset with schema, licence, version and Zenodo DOI; the live contract manifest |
@@ -46,7 +46,7 @@ The old `evidence.html` now redirects to the literature section of `phytomedicin
 **Record-level tables are restricted.** The public atlas publishes headlines: names, status, maps,
 counts and grades. The record-level tables (ethnobotanical uses, pharmacology, references,
 phytomedicine profiles and taxon–compound links, ABS country records, bioeconomy profiles, grading
-provenance and review files) are held in the private Mekong Evidence Engine repository and are
+provenance and review files) are held in the private Mekong Evidence Pipeline repository and are
 available from the authors on request. Version 0.9.0 of the use and pharmacology tables remains on
 Zenodo (doi:10.5281/zenodo.24525569).
 
@@ -60,7 +60,7 @@ Every field, including those of the restricted tables, is defined in [`docs/data
 python3 -m http.server -d web 8000   # then open http://127.0.0.1:8000/
 ```
 
-A full rebuild needs a checkout of the private evidence engine next to this folder (or `ENGINE_DIR`
+A full rebuild needs a checkout of the private evidence pipeline next to this folder (or `ENGINE_DIR`
 pointing at it): `scripts/link_detail.py` links its record-level tables into `data/processed/`.
 
 `build.sh` runs: table build → data dictionary → evidence grading → Darwin Core archive → map layers → site pages → QA gates. Every step is a script in `scripts/`; no step is a manual edit.

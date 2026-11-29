@@ -5,7 +5,7 @@
 #   ./build.sh --with-harvest  also re-run the network harvests (GBIF, references, photos, WFO)
 #   ./build.sh --site-only     only regenerate the site pages from the current processed tables
 #
-# Record-level tables come from the private evidence engine (ENGINE_DIR, default
+# Record-level tables come from the private evidence pipeline (ENGINE_DIR, default
 # ../mekong-evidence-engine); scripts/link_detail.py links them into data/processed first.
 #
 # Steps, in order (each is a script under scripts/):
