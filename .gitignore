@@ -7,7 +7,7 @@ __pycache__/
 node_modules/
 site/
 
-# Evidence-engine: the engine's inputs and intermediates (publications.csv,
+# Evidence-pipeline: the engine's inputs and intermediates (publications.csv,
 # compounds, search log, abstracts) are restricted local build material and are
 # never committed. The public artefacts are the numbers-only manifest
 # data/processed/evidence_manifest.json and the AGGREGATE contract files under
@@ -18,7 +18,7 @@ data/evidence/*
 web/data/evidence/
 occurrences_published.csv
 
-# Record-level detail tables live in the private evidence engine (scripts/link_detail.py)
+# Record-level detail tables live in the private evidence pipeline (scripts/link_detail.py)
 data/processed/uses.csv
 data/processed/pharmacology.csv
 data/processed/references.csv

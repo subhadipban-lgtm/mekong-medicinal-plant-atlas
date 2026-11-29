@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/evidence_manifest.json — the provenance manifest for the evidence-engine
+"""Build data/evidence_manifest.json — the provenance manifest for the evidence-pipeline
 contract endpoints.
 
 The contract JSON under data/evidence/contract/ is RESTRICTED and is never published
@@ -155,7 +155,7 @@ def main() -> int:
             "https://storage.googleapis.com/mekong-evidence-engine-public/contract/",
         ],
         "note": ("Structure, row counts, byte sizes, SHA-256 hashes, licence and access status for "
-                 "each evidence-engine contract endpoint. The endpoints themselves are restricted "
+                 "each evidence-pipeline contract endpoint. The endpoints themselves are restricted "
                  "and are not published. This manifest contains no publication identifiers, DOIs, "
                  "titles, author names or abstract text."),
         "contact": ("Access requests: open an issue at "

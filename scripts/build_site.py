@@ -288,7 +288,7 @@ def check_contract_schema() -> None:
 
 
 def load_evidence() -> dict:
-    """Evidence-engine pilot data (Milestone 1), built from the committed
+    """Evidence-pipeline pilot data (Milestone 1), built from the committed
     contract aggregates so the page reproduces on a clean checkout:
 
       contract/species_publications.json        per-taxon publication IDs (2,317 total)
@@ -296,7 +296,7 @@ def load_evidence() -> dict:
       contract/species_network_summary.json
       pilot_species.csv, species_compound.csv, prisma_flow.json
 
-    The full publications.csv / search_log.csv (the restricted evidence-engine
+    The full publications.csv / search_log.csv (the restricted evidence-pipeline
     tables) are NOT read: they are gitignored and withheld from publication, and
     the aggregate per-taxon publication counts here are identical to what those
     tables would yield after the tier assignment.
@@ -953,7 +953,7 @@ document.addEventListener('DOMContentLoaded', () => {{
 
 
 DETAIL_NOTE = ('<p class="small text-muted mb-0">Headline summary only. Record-level detail (uses, assays, potencies and '
-               'sources) is held in the restricted Mekong Evidence Engine and is available from the authors on request.</p>')
+               'sources) is held in the restricted Mekong Evidence Pipeline and is available from the authors on request.</p>')
 
 
 def _grade_mix(rows: list[dict]) -> str:
@@ -993,7 +993,7 @@ def bioeconomy_section(d: dict, sid: str) -> str:
     return ('<details class="mt-3"><summary class="h5 section-title" style="display:list-item">Bioeconomy</summary>'
             f'<p class="mb-1">Bioeconomy priority tier: <strong>{e(tier)}</strong> <span class="text-muted small">(derived; see Methods)</span></p>'
             '<p class="small text-muted mb-0">Value-chain, trade, certification and livelihood codings with their sources are held in the '
-            'restricted Mekong Evidence Engine and are available from the authors on request.</p></details>')
+            'restricted Mekong Evidence Pipeline and are available from the authors on request.</p></details>')
 
 
 def species_page(d: dict, r: dict) -> str:
@@ -1177,7 +1177,7 @@ def methods(d: dict) -> str:
         members = [p for p in prov.values() if p["grade"] == grade]
         singles = sum(int(p.get("n_verified_sources", 0)) == 1 for p in members)
         prov_html += f'<p class="small">Grade {grade}: {singles}/{len(members)} taxa have exactly one verified source ({100*singles/len(members) if members else 0:.1f}%).</p>'
-    # Per-taxon source lists are record-level detail and stay in the evidence engine.
+    # Per-taxon source lists are record-level detail and stay in the evidence pipeline.
     rubric = "".join(
         f'<tr><td>{badge_grade(g)}</td><td>{e(GRADE_TEXT[g])}</td><td class="text-end">{n(ev.get("species_by_grade", {}).get(g, 0))}</td>'
         f'<td class="text-end">{n(ev.get("rows_by_grade", {}).get("uses.csv", {}).get(g, 0))}</td>'
@@ -1258,7 +1258,7 @@ def methods(d: dict) -> str:
   (Glottolog points aggregated to admin-1) is mapped as context only, since the global model found only indirect climate-mediated effects.</p>
   <p class="small text-muted">¹ {SHRESTHA_REF}</p>
 
-  <h2 class="h5 section-title">Evidence engine <span class="text-muted fw-normal">(pilot)</span></h2>
+  <h2 class="h5 section-title">Evidence pipeline <span class="text-muted fw-normal">(pilot)</span></h2>
   <p class="small">A parallel evidence layer maps publications, compounds and — from its Milestone 2 — compound–target–pathway networks for atlas taxa.
   Pilot scope: the {n(len(d["ev"]["order"]))} taxa with the most pharmacology records. Publications come from Europe PMC (primary) and OpenAlex
   (secondary), searched by accepted name and synonyms with a fixed query template; every query is recorded in the PRISMA search log
@@ -1450,7 +1450,7 @@ def data(d: dict) -> str:
   <h1 class="h4">Data catalog</h1><p class="small">Passing QA means the build is traceable, schema-compliant, and behaves as expected. It does not mean individual scientific claims have been verified.</p>
 
   <h2 class="h5 section-title">1 · Overview</h2>
-  <p class="small">All static datasets are archived on Zenodo with DOIs. The evidence-engine contract JSON
+  <p class="small">All static datasets are archived on Zenodo with DOIs. The evidence-pipeline contract JSON
   is committed in the repository under <code>data/evidence/contract/</code> (aggregate metadata only;
   the website serves no <code>/data/evidence/</code> endpoint). This page is the catalog: it describes
   each dataset, its schema, its licence, its version, and how to cite it.
@@ -1468,7 +1468,7 @@ def data(d: dict) -> str:
   <code>unknown</code> is the documented result, not a gap to be filled.</p>
 
   <h2 class="h5 section-title">3 · Live contract (the living layer)</h2>
-  <p class="small">The evidence engine publishes its integration contract from two live, public bases —
+  <p class="small">The evidence pipeline publishes its integration contract from two live, public bases —
   the <a href="https://api-service-dyzfz7h7lq-uc.a.run.app/contract/manifest.json" target="_blank" rel="noopener">api-service</a>
   and the <a href="https://storage.googleapis.com/mekong-evidence-engine-public/contract/manifest.json" target="_blank" rel="noopener">public GCS bucket</a>
   — and the same files are committed in the repository under <code>data/evidence/contract/</code>. The
@@ -1506,7 +1506,7 @@ def data(d: dict) -> str:
 
   <h2 class="h5 section-title">6 · Provenance and reproducibility</h2>
   <ul class="small">
-    <li>Evidence-engine environment: <a href="{REPO}/blob/main/docs/evidence_environment.md" target="_blank" rel="noopener">docs/evidence_environment.md</a></li>
+    <li>Evidence-pipeline environment: <a href="{REPO}/blob/main/docs/evidence_environment.md" target="_blank" rel="noopener">docs/evidence_environment.md</a></li>
     <li>Harvest-pressure and hydrological layer environment: <a href="{REPO}/blob/main/docs/sustainability_environment.md" target="_blank" rel="noopener">docs/sustainability_environment.md</a></li>
     <li>Bioeconomy sources, retrieval dates and licences: <a href="{REPO}/blob/main/docs/bioeconomy_sources.csv" target="_blank" rel="noopener">docs/bioeconomy_sources.csv</a></li>
     <li>Zenodo deposit order and metadata: <a href="{REPO}/blob/main/docs/zenodo_deposit_plan.md" target="_blank" rel="noopener">docs/zenodo_deposit_plan.md</a></li>
@@ -1770,7 +1770,7 @@ def main() -> int:
              "evidence.html": ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                  '<meta http-equiv="refresh" content="0;url=phytomedicine.html#literature">'
                  '<title>Evidence — Phytomedicine</title></head><body>'
-                 '<p><a href="phytomedicine.html#literature">The evidence-engine literature summary is now part of Phytomedicine.</a></p>'
+                 '<p><a href="phytomedicine.html#literature">The evidence-pipeline literature summary is now part of Phytomedicine.</a></p>'
                  '</body></html>'),
              "macroecology.html": ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                  '<meta http-equiv="refresh" content="0;url=sustainability.html#macroecology">'

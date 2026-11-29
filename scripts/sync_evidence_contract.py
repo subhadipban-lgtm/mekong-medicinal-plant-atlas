@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror the evidence-engine integration contract from api-service.
+"""Mirror the evidence-pipeline integration contract from api-service.
 
 Fetches /contract/manifest.json, validates each contract file (valid JSON and
 schema_version == EXPECTED), and writes them to data/evidence/contract/.

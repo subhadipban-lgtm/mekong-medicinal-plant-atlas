@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the committed PUBLIC evidence-engine manifest.
+"""Build the committed PUBLIC evidence-pipeline manifest.
 
-The evidence-engine inputs (publications, compounds, tier counts, PRISMA log)
+The evidence-pipeline inputs (publications, compounds, tier counts, PRISMA log)
 are restricted local build material and are NOT committed. The Evidence page
 needs only aggregate per-taxon counts and tier breakdowns, so those are derived
 here into data/processed/evidence_manifest.json, which IS committed, and which

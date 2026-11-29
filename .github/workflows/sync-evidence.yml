@@ -1,7 +1,7 @@
 name: Sync evidence contract
 
 # Manual only (scheduled sync disabled 2026-11-26): the contract mirror must not
-# commit evidence-engine outputs into the public repository without an explicit
+# commit evidence-pipeline outputs into the public repository without an explicit
 # owner decision. Fetch the integration contract from api-service, validate it
 # (JSON + schema_version), and commit the aggregate contract files into
 # data/evidence/contract/. The atlas build fails loudly on a schema-version

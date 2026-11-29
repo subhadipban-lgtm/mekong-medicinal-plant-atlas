@@ -93,7 +93,7 @@ a future coding pass once the coding scope is widened by the authors.
 - Equity flags are only recorded where a value-chain study or a documented benefit-sharing
   assessment exists; none exists for an atlas taxon, and no flag was inferred from trade status.
 - Field validation of value-chain and livelihood data is required before any policy use.
-- The evidence-engine contract committed in the repository is aggregate metadata only
+- The evidence-pipeline contract committed in the repository is aggregate metadata only
   (publication identifiers, counts, status stubs — no titles, abstracts or full text); the
   restricted inputs behind it are not published and its structure is described by
   `data/evidence_manifest.json`.
