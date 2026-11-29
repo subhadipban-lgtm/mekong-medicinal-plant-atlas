@@ -37,6 +37,30 @@ Applied in order; the first rule that holds wins.
 | `chemistry-only` | ≥ 1 compound, none bioactive. |
 | `no-compound-data` | No COCONUT compound. |
 
+### Literature retrieval (evidence-engine pilot)
+
+The former Evidence page is merged into this layer (`#literature` on the Phytomedicine page and a
+row on each pilot species page), so that literature counts, registered studies and compound counts
+for a taxon are read side by side. Counts come from `data/processed/evidence_manifest.json`
+(aggregates only; the publication records stay in the restricted evidence-engine repository).
+
+- **Pilot records** are tier-mapped retrieval candidates for 20 taxa; tiers are assigned by a keyword
+  rubric (auto-rubric-v3-audit, provisional) and are not a measure of evidence strength.
+- **Expanded retrieval** is a later, larger search that *contains* the pilot rows. The two are shown
+  in separate columns and must never be summed.
+- Why the columns disagree: a *clinical* paper is a rubric tag on a publication; a *registered study*
+  is a ClinicalTrials.gov record naming the plant (often in a multi-ingredient product); *seeded*
+  compounds are the few named in the atlas pharmacology records; COCONUT compounds are every structure
+  the natural-product databases attribute to the taxon.
+- The evidence engine's Milestone-2 network summary (targets, pathways, diseases) is empty for every
+  pilot taxon and is not shown.
+
+### COCONUT coverage gaps
+
+Where COCONUT names no compound but the atlas pharmacology table has records for the taxon (6 taxa,
+e.g. *Aquilaria crassna*), the compound count is marked † and the species page points to the atlas
+records. The stage label for those taxa reads "No COCONUT compounds", not "no chemistry".
+
 ## Pillar 2 — development security
 
 - **Structural alerts** (RDKit, `build_phytomedicine.alert_matcher`):

@@ -21,13 +21,13 @@ The atlas covers Cambodia, China (Yunnan and Guangxi), Laos, Myanmar, Thailand a
 | `index.html` | Overview with the basin map and headline statistics |
 | `explore.html` | Full occurrence map with clustering and filters, and a searchable species table |
 | `species/index.html`, `species/<name>.html` | One page per taxon: distribution map, ethnobotany, pharmacology, conservation, external links, citation |
-| `phytomedicine.html` | Phytomedicine screening: drug discovery potential (COCONUT, ChEMBL, ClinicalTrials.gov), development security (structural toxicity alerts, LiverTox, Nagoya status, genome and Rhea readiness) and supply sustainability, with a readiness matrix |
+| `phytomedicine.html` | Phytomedicine screening: drug discovery potential (COCONUT, ChEMBL, ClinicalTrials.gov), development security (structural toxicity alerts, LiverTox, Nagoya status, genome and Rhea readiness) and supply sustainability, with a readiness matrix, and the evidence-engine literature retrieval for the pilot taxa |
 | `harvest_pressure.html` → `sustainability.html` | Harvest-pressure and hydrological-fragmentation indices, with the summary map |
 | `methods.html` | Sources, the grading rubric, the coordinate generalisation policy, software versions, limitations |
 | `data.html` | The data catalog: every dataset with schema, licence, version and Zenodo DOI; the live contract manifest |
 | `about.html` | Authorship, funding and contact |
 
-The old `download.html` now redirects to `data.html`; datasets are archived on Zenodo
+The old `evidence.html` now redirects to the literature section of `phytomedicine.html`. The old `download.html` now redirects to `data.html`; datasets are archived on Zenodo
 (concept DOI 10.5281/zenodo.24525568), not served from the site.
 
 ## The data

@@ -1,7 +1,10 @@
 """Phytomedicine page and per-species section for build_site.py.
 
 Reads data/processed/phytomedicine_profiles.csv, phytomedicine_abs_countries.csv and
-phytomedicine_summary.json (written by scripts/build_phytomedicine.py).
+phytomedicine_summary.json (written by scripts/build_phytomedicine.py). The evidence-engine
+literature retrieval (d["ev"], from build_site.load_evidence) is shown here too: the former
+Evidence page was merged into this one so that literature counts, registered studies and
+compound counts for a taxon sit side by side.
 """
 from __future__ import annotations
 
@@ -16,7 +19,7 @@ STAGE_LABEL = {
     "distinctive-bioactive": "Distinctive bioactive compound",
     "bioactive": "Bioactive compound (common)",
     "chemistry-only": "Chemistry only",
-    "no-compound-data": "No compound data",
+    "no-compound-data": "No COCONUT compounds",
     "not-assessed": "Not assessed (genus-level)",
 }
 STAGE_NOTE = {
@@ -26,6 +29,9 @@ STAGE_NOTE = {
     "chemistry-only": "Compounds are reported, none with a potent ChEMBL measurement.",
     "no-compound-data": "COCONUT names no compound for the taxon.",
 }
+EVIDENCE_TIERS = ("traditional", "in vitro", "in vivo", "clinical", "review", "other")
+TIER_BADGES = {"traditional": "warning", "in vitro": "info", "in vivo": "primary",
+               "review": "secondary", "clinical": "success", "other": "dark"}
 ALERT_LABEL = {"aristolochic_acid": "aristolochic acid",
                "unsaturated_pyrrolizidine": "1,2-unsaturated pyrrolizidine alkaloid",
                "cardiac_glycoside": "cardiac glycoside"}
@@ -50,6 +56,22 @@ def load() -> dict:
     return {"by": {r["species_id"]: r for r in profiles}, "profiles": profiles,
             "abs": L.read_csv(L.PROCESSED / "phytomedicine_abs_countries.csv"),
             "summary": L.read_json(L.PROCESSED / "phytomedicine_summary.json")}
+
+
+def tier_badge(tier: str) -> str:
+    return f'<span class="badge text-bg-{TIER_BADGES.get(tier, "dark")}">{e(tier)}</span>'
+
+
+def compound_gap(r: dict) -> bool:
+    """COCONUT names no compound, but the atlas pharmacology table has records for the taxon."""
+    return int(r["n_compounds"] or 0) == 0 and int(r["n_atlas_pharmacology_records"] or 0) > 0
+
+
+def compounds_cell(r: dict) -> str:
+    if compound_gap(r):
+        return (f'<span title="COCONUT names no compound; the atlas pharmacology table has '
+                f'{n(r["n_atlas_pharmacology_records"])} records">0<sup>†</sup></span>')
+    return n(r["n_compounds"])
 
 
 def taxon_link(r: dict) -> str:
@@ -120,7 +142,7 @@ def render(d: dict, page) -> str:
     def disc_row(r):
         trials = n(r["n_registered_studies"]) if int(r["n_registered_studies"] or 0) else "–"
         return (f'<tr><td>{taxon_link(r)}</td><td>{stage_badge(r["discovery_stage"])}</td>'
-                f'<td class="text-end">{n(r["n_compounds"])}</td><td class="text-end">{n(r["n_distinctive_bioactive"])}</td>'
+                f'<td class="text-end">{compounds_cell(r)}</td><td class="text-end">{n(r["n_distinctive_bioactive"])}</td>'
                 f'<td class="text-end">{n(r["n_bioactive"])}</td><td class="text-end">{n(r["n_potent_targets"])}</td>'
                 f'<td class="text-end">{trials}</td><td class="small">{e(r["top_pathways"])}</td></tr>')
 
@@ -167,6 +189,14 @@ def render(d: dict, page) -> str:
         f'<td class="text-end">{n(r["n_substitute_congeners"]) if int(r["n_substitute_congeners"] or 0) else "–"}</td>'
         f'<td class="small"><i>{e(r["substitute_congeners"])}</i></td></tr>' for r in risky)
 
+    gaps = [r for r in prof if compound_gap(r)]
+    gap_note = ("" if not gaps else
+                f'<p class="small text-muted"><sup>†</sup> COCONUT names no compound for {len(gaps)} taxa that do have atlas pharmacology records: '
+                + ", ".join(f'{taxon_link(r)} ({n(r["n_atlas_pharmacology_records"])})' for r in gaps)
+                + '. This is a coverage or naming gap in COCONUT, not an absence of chemistry; see the species pages for the atlas records.</p>')
+
+    lit_html = literature_section(d)
+
     src = s["sources"]
     coco = src["coconut"]
     body = f'''
@@ -195,7 +225,10 @@ def render(d: dict, page) -> str:
     <div class="table-responsive"><table class="table table-sm table-atlas">{disc_head}<tbody>{top_disc}</tbody></table></div>
     <details class="my-2"><summary>All {n(len(ranked))} species-level taxa</summary>
     <div class="table-responsive"><table class="table table-sm table-atlas">{disc_head}<tbody>{all_disc}</tbody></table></div></details>
+    {gap_note}
   </section>
+
+  {lit_html}
 
   <section id="security" class="mb-4">
     <h2 class="h5 section-title">2 · Development security</h2>
@@ -261,23 +294,97 @@ def render(d: dict, page) -> str:
                 "none.js", need=())
 
 
+def literature_section(d: dict) -> str:
+    """Evidence-engine literature retrieval for the pilot taxa, next to the database screen."""
+    ev = d.get("ev") or {}
+    if not ev.get("order"):
+        return ""
+    tot = ev["totals"]
+    prof = d["phyto"]["by"]
+    expanded = {t["species_id"]: t for t in (ev.get("expanded_retrieval") or {}).get("taxa", [])}
+    ex_tot = (ev.get("expanded_retrieval") or {}).get("totals", {})
+    rows = ""
+    for sid in sorted(ev["order"], key=lambda x: -ev["summary"][x]["n_pubs"]):
+        t = ev["summary"][sid]
+        r = prof.get(sid, {})
+        tiers = "".join(f'<td class="text-end">{n(t["tiers"].get(k, 0))}</td>' for k in EVIDENCE_TIERS)
+        ex = expanded.get(sid)
+        trials = int(r.get("n_registered_studies") or 0)
+        rows += (f'<tr><td><a class="taxon" href="species/{e(sid[3:])}.html">{e(t["name"])}</a></td>'
+                 f'<td class="text-end">{n(t["n_pubs"])}</td>{tiers}'
+                 f'<td class="text-end">{n(ex["n_pubs"]) if ex else "–"}</td>'
+                 f'<td class="text-end">{n(trials) if trials else "–"}</td>'
+                 f'<td class="text-end">{n(t["n_compounds"])} <span class="text-muted small">({n(t["n_resolved"])})</span></td>'
+                 f'<td class="text-end">{compounds_cell(r) if r else "–"}</td>'
+                 f'<td>{stage_badge(r["discovery_stage"]) if r else "–"}</td></tr>')
+    tier_heads = "".join(f'<th class="text-end">{tier_badge(k)}</th>' for k in EVIDENCE_TIERS)
+    gms = ev.get("gms")
+    gms_html = "" if not gms else (
+        f'<p class="small"><strong>GMS deep-search register</strong> (Semantic Scholar retrieval and screening; kept separate from the pilot corpus): '
+        f'{n(gms["papers"])} included papers, {n(gms["plants"])} plants extracted ({n(gms["wcvp"])} matched in WCVP), '
+        f'{n(gms["molecule_rows"])} plant–molecule rows. Molecule and activity content is LLM-extracted from abstracts and treated as leads, not curated facts.</p>')
+    ex_note = "" if not ex_tot else (
+        f' A later <strong>expanded retrieval</strong> found {n(ex_tot.get("pubs"))} candidate species–publication rows '
+        f'({n(ex_tot.get("unique_pubs"))} distinct publications; {n(ex_tot.get("needs_review"))} need classification review). '
+        '<strong>It already contains the pilot rows, so the two columns must never be added together.</strong>')
+    return f'''
+  <section id="literature" class="mb-4">
+    <h2 class="h5 section-title">Literature retrieval <span class="text-muted fw-normal">— evidence-engine pilot, {n(len(ev["order"]))} taxa</span></h2>
+    <div class="alert alert-warning small" role="note">These are retrieval candidates. Species-specific claim support has not been assessed
+    and the 50-paper stratified audit is incomplete. Tiers are machine-assigned by a keyword rubric (auto-rubric-v3-audit, provisional) and are never
+    a measure of evidence strength.</div>
+    <p class="small">For the {n(len(ev["order"]))} taxa with the most compiled pharmacology records, candidate publications were retrieved from Europe PMC,
+    OpenAlex, Crossref and DOAJ (generated {e(ev.get("generated") or "n/a")}). The <strong>pilot</strong> holds {n(tot["pubs"])} tier-mapped records
+    ({n(tot.get("unique_pubs"))} unique publications after deduplication by DOI, then PMID, then normalised title).{ex_note}</p>
+    <p class="small">The columns answer different questions, which is why they disagree. A <em>clinical</em> paper is one whose title or abstract the rubric
+    tags as clinical. A <em>registered study</em> is a ClinicalTrials.gov record whose intervention names the plant, often a multi-ingredient product.
+    <em>Seeded</em> compounds are the few named in the atlas pharmacology records (in brackets: with a PubChem structure). <em>COCONUT</em> compounds
+    are every structure the natural-product databases attribute to the taxon.</p>
+    <div class="table-responsive"><table class="table table-sm table-atlas"><thead><tr><th>Taxon</th>
+    <th class="text-end">Pilot records</th>{tier_heads}
+    <th class="text-end" title="Superset of the pilot records">Expanded retrieval</th>
+    <th class="text-end">Registered studies</th><th class="text-end">Seeded compounds</th>
+    <th class="text-end">COCONUT compounds</th><th>Discovery stage</th></tr></thead><tbody>{rows}</tbody></table></div>
+    {gms_html}
+    <p class="small text-muted">Full publication and compound records (with abstracts and classification details) are held in the restricted
+    evidence-engine repository and are available from the authors on request; only these aggregate counts are published here.</p>
+  </section>'''
+
+
 def species_section(d: dict, sid: str) -> str:
     r = d["phyto"]["by"].get(sid)
     if not r:
         return ""
+    head = '<details class="mt-3" open><summary class="h5 section-title" style="display:list-item">Phytomedicine</summary>'
     if r["taxon_rank"] != "species":
-        return ('<details class="mt-3"><summary class="h5 section-title" style="display:list-item">Phytomedicine screening</summary>'
-                '<p class="small text-muted mb-0">Not screened: the atlas entry names only a genus.</p></details>')
+        return head + '<p class="small text-muted mb-0">Not screened: the atlas entry names only a genus.</p></details>'
     alerts = "; ".join(ALERT_LABEL[a] for a in r["structural_alerts"].split(";") if a) or "none found"
+    compounds = f'{n(r["n_compounds"])} <span class="text-muted small">{e(r["top_pathways"])}</span>'
+    if compound_gap(r):
+        compounds = (f'0 <span class="small">COCONUT names none, but the atlas pharmacology table above has '
+                     f'{n(r["n_atlas_pharmacology_records"])} records: a database coverage or naming gap, not an absence of chemistry.</span>')
     rows = [
         ("Discovery stage", stage_badge(r["discovery_stage"])),
-        ("Compounds (COCONUT)", f'{n(r["n_compounds"])} <span class="text-muted small">{e(r["top_pathways"])}</span>'),
+        ("Compounds (COCONUT)", compounds),
         ("Bioactive / distinctive bioactive", f'{n(r["n_bioactive"])} / {n(r["n_distinctive_bioactive"])} '
                                               f'<span class="text-muted small">({n(r["n_potent_targets"])} potent ChEMBL targets)</span>'),
         ("Clinical-phase compounds", f'{n(r["n_clinical_compounds"])} <span class="small">{e(r["clinical_compound_names"])}</span>'),
         ("Registered studies", n(r["n_registered_studies"]) + (" · " + " ".join(
             f'<a href="https://clinicaltrials.gov/study/{e(x.strip())}" target="_blank" rel="noopener">{e(x.strip())}</a>'
             for x in r["registered_study_ids"].split(";") if x.strip()) if r["registered_study_ids"] else "")),
+    ]
+    ev = (d.get("ev") or {}).get("summary", {}).get(sid)
+    if ev:
+        chips = " ".join(f'{tier_badge(t)} {n(ev["tiers"].get(t, 0))}' for t in EVIDENCE_TIERS if ev["tiers"].get(t))
+        ex = next((t for t in ((d["ev"].get("expanded_retrieval") or {}).get("taxa", [])) if t["species_id"] == sid), None)
+        ex_txt = (f'<br><span class="text-muted small">Expanded retrieval: {n(ex["n_pubs"])} candidate rows '
+                  '(includes the pilot records; do not add the two).</span>') if ex else ""
+        rows += [
+            ("Literature retrieval (pilot)", f'{n(ev["n_pubs"])} records, machine-tiered: {chips}{ex_txt}'),
+            ("Seeded compounds", f'{n(ev["n_compounds"])} from the atlas pharmacology records '
+                                 f'<span class="text-muted small">({n(ev["n_resolved"])} with a PubChem structure)</span>'),
+        ]
+    rows += [
         ("Structural alerts", e(alerts)),
         ("LiverTox sections", n(r["livertox_sections"])),
         ("Genome / Rhea compounds", f'{n(r["genome_assemblies"])} assemblies {e(r["best_assembly_level"])} · {n(r["n_rhea_compounds"])} Rhea compounds'),
@@ -287,7 +394,9 @@ def species_section(d: dict, sid: str) -> str:
         ("Substitute congeners", f'{n(r["n_substitute_congeners"])} <i class="small">{e(r["substitute_congeners"])}</i>'),
     ]
     trs = "".join(f'<tr><th scope="row" class="text-nowrap">{k}</th><td>{v}</td></tr>' for k, v in rows)
-    return ('<details class="mt-3"><summary class="h5 section-title" style="display:list-item">Phytomedicine screening</summary>'
-            '<p class="small text-muted">Database retrieval for screening, not a claim of efficacy or safety. '
-            'See the <a href="phytomedicine.html">Phytomedicine</a> page for the rules.</p>'
+    lit_note = (' Literature counts are retrieval candidates with machine-assigned tiers, not assessed claim support; '
+                'full records are available from the authors on request.') if ev else ""
+    return (head + '<p class="small text-muted">Database and literature retrieval for screening, not a claim of efficacy or safety.'
+            f'{lit_note} See the <a href="phytomedicine.html">Phytomedicine</a> page for the rules'
+            + (' and the <a href="phytomedicine.html#literature">literature table</a>' if ev else "") + '.</p>'
             f'<div class="table-responsive"><table class="table table-sm table-atlas"><tbody>{trs}</tbody></table></div></details>')
