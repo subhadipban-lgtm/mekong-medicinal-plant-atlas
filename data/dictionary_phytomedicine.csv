@@ -1,0 +1,64 @@
+table,field,type,units,allowed_values,definition,source
+phytomedicine_profiles,species_id,string,n/a,re:sp_[a-z0-9_]+,Join key to species_master.csv.,n/a
+phytomedicine_profiles,accepted_name,string,n/a,*,"Accepted name, copied from species_master.csv.",species_master.csv
+phytomedicine_profiles,taxon_rank,string,n/a,species / genus,Genus-level taxa are not screened.,species_master.csv
+phytomedicine_profiles,n_compounds,int,compounds,0..,"Distinct InChIKeys whose COCONUT organism list names the taxon (accepted name, WFO name or a GBIF synonym).",COCONUT 10-2025
+phytomedicine_profiles,n_compound_superclasses,int,classes,0..,Distinct NP-Classifier superclasses among those compounds.,COCONUT 10-2025
+phytomedicine_profiles,top_pathways,string,n/a,*,"Up to three NP-Classifier pathways with compound counts, most frequent first.",COCONUT 10-2025
+phytomedicine_profiles,n_druglike,int,compounds,0..,Compounds with at most one Lipinski violation and QED >= 0.5.,COCONUT 10-2025 (computed descriptors)
+phytomedicine_profiles,n_distinctive,int,compounds,0..,Compounds that COCONUT reports from at most 5 species.,COCONUT 10-2025
+phytomedicine_profiles,n_in_chembl,int,compounds,0..,Compounds with a ChEMBL molecule record (InChIKey match).,ChEMBL REST API
+phytomedicine_profiles,n_bioactive,int,compounds,0..,Compounds with pChEMBL >= 6 on at least one target.,ChEMBL REST API
+phytomedicine_profiles,n_distinctive_bioactive,int,compounds,0..,Compounds that are both distinctive and bioactive.,COCONUT + ChEMBL
+phytomedicine_profiles,n_potent_targets,int,targets,0..,Distinct ChEMBL targets hit at pChEMBL >= 6 by any compound of the taxon.,ChEMBL REST API
+phytomedicine_profiles,n_clinical_compounds,int,compounds,0..,Compounds with ChEMBL max_phase >= 1 (any indication; often ubiquitous metabolites).,ChEMBL REST API
+phytomedicine_profiles,clinical_compound_names,string,n/a,*,"Up to five ChEMBL preferred names of those compounds, highest phase first.",ChEMBL REST API
+phytomedicine_profiles,n_registered_studies,int,studies,0..,"ClinicalTrials.gov studies whose intervention field names the accepted name (retrieval count, not validated).",ClinicalTrials.gov API v2
+phytomedicine_profiles,registered_study_ids,string,n/a,*,Up to five NCT identifiers.,ClinicalTrials.gov API v2
+phytomedicine_profiles,n_atlas_pharmacology_records,int,records,0..,Rows for the taxon in the atlas pharmacology table.,pharmacology.csv
+phytomedicine_profiles,discovery_stage,string,n/a,clinical-study / distinctive-bioactive / bioactive / chemistry-only / no-compound-data / not-assessed,"Derived rule, docs/phytomedicine_methods.md.",derived
+phytomedicine_profiles,structural_alerts,string,n/a,*,Semicolon-separated structural alert classes among compounds matched on the accepted name (synonym-only links are excluded because they are the noisiest).,COCONUT structures + RDKit
+phytomedicine_profiles,n_alert_compounds,int,compounds,0..,Accepted-name compounds matching any structural alert.,COCONUT structures + RDKit
+phytomedicine_profiles,n_synonym_only_compounds,int,compounds,0..,Compounds linked to the taxon only through a GBIF synonym.,COCONUT 10-2025
+phytomedicine_profiles,livertox_sections,int,sections,0..,LiverTox (NCBI Bookshelf) sections that name the taxon.,NCBI E-utilities
+phytomedicine_profiles,livertox_titles,string,n/a,*,Titles of up to three of those sections.,NCBI E-utilities
+phytomedicine_profiles,n_rhea_compounds,int,compounds,0..,Compounds that take part in at least one curated Rhea enzymatic reaction.,Rhea
+phytomedicine_profiles,genome_assemblies,int,assemblies,0..,NCBI genome assemblies for the species (exact name).,NCBI Datasets API v2
+phytomedicine_profiles,best_assembly_level,string,n/a,Complete Genome / Chromosome / Scaffold / Contig / ,Most contiguous assembly level available.,NCBI Datasets API v2
+phytomedicine_profiles,range_countries,string,n/a,*,"Basin countries the taxon is recorded in (workbook list, else GBIF occurrence countries).",species_master.csv
+phytomedicine_profiles,nagoya_party_countries,string,n/a,*,Range countries that are Parties to the Nagoya Protocol.,CBD country API / ABS Clearing-House
+phytomedicine_profiles,non_party_countries,string,n/a,*,Range countries that are not Parties to the Nagoya Protocol.,CBD country API / ABS Clearing-House
+phytomedicine_profiles,iucn_category,string,n/a,*,IUCN category as recorded in species_master.csv (blank = not recorded).,species_master.csv
+phytomedicine_profiles,cites_appendix,string,n/a,*,CITES appendix as recorded in species_master.csv.,species_master.csv
+phytomedicine_profiles,destructive_part_used,string,n/a,yes / no / unknown,"Recorded parts used include roots, bark, rhizomes, tubers, wood, stems or the whole plant.",species_master.csv parts_used
+phytomedicine_profiles,harvest_pressure_class,string,n/a,*,Harvest-pressure proxy class from the Sustainability layer (blank = not assessed).,harvest_pressure_summary.csv
+phytomedicine_profiles,n_substitute_congeners,int,species,0..,Same-genus species outside the atlas that COCONUT reports with at least one of the taxon's bioactive compounds. Threat status not checked.,COCONUT + ChEMBL
+phytomedicine_profiles,substitute_congeners,string,n/a,*,Up to five of those congeners.,COCONUT + ChEMBL
+phytomedicine_profiles,supply_risk_flags,string,n/a,*,"Semicolon-separated flags: threatened, CITES-listed, destructive-harvest, high-harvest-pressure.",derived
+phytomedicine_profiles,n_supply_risk_flags,int,flags,0..4,Number of supply_risk_flags.,derived
+phytomedicine_profiles,supply_risk_unknown_inputs,string,n/a,*,"Risk inputs that are unknown for the taxon, so n_supply_risk_flags is a lower bound.",derived
+phytomedicine_compounds,species_id,string,n/a,re:sp_[a-z0-9_]+,Atlas taxon.,n/a
+phytomedicine_compounds,coconut_id,string,n/a,*,COCONUT identifier.,COCONUT 10-2025
+phytomedicine_compounds,inchikey,string,n/a,*,Standard InChIKey.,COCONUT 10-2025
+phytomedicine_compounds,name,string,n/a,*,COCONUT compound name.,COCONUT 10-2025
+phytomedicine_compounds,organism_verbatim,string,n/a,*,"Organism strings in COCONUT that matched the taxon, '|'-separated.",COCONUT 10-2025
+phytomedicine_compounds,name_match,string,n/a,accepted / synonym,accepted when a matching organism string is the accepted (GBIF or WFO) name; synonym when only a GBIF synonym matched.,derived
+phytomedicine_compounds,n_organisms,int,species,0..,Species COCONUT reports the compound from.,COCONUT 10-2025
+phytomedicine_compounds,np_pathway,string,n/a,*,NP-Classifier pathway.,COCONUT 10-2025
+phytomedicine_compounds,np_superclass,string,n/a,*,NP-Classifier superclass.,COCONUT 10-2025
+phytomedicine_compounds,molecular_weight,float,g/mol,*,Molecular weight.,COCONUT 10-2025
+phytomedicine_compounds,qed,float,n/a,*,QED drug-likeness (0-1).,COCONUT 10-2025
+phytomedicine_compounds,np_likeness,float,n/a,*,NP-likeness score.,COCONUT 10-2025
+phytomedicine_compounds,lipinski_violations,int,n/a,*,Rule-of-five violations.,COCONUT 10-2025
+phytomedicine_compounds,chembl_id,string,n/a,*,ChEMBL molecule id (blank = not in ChEMBL).,ChEMBL
+phytomedicine_compounds,chembl_max_phase,string,n/a,*,ChEMBL max_phase (blank = none recorded).,ChEMBL
+phytomedicine_compounds,n_potent_targets,int,targets,0..,Distinct targets with pChEMBL >= 6.,ChEMBL
+phytomedicine_compounds,in_rhea,bool,n/a,True / False,Takes part in a curated Rhea reaction.,Rhea
+phytomedicine_compounds,structural_alerts,string,n/a,*,Structural alert classes matched.,RDKit SMARTS
+phytomedicine_abs_countries,country_code,string,n/a,CN / TH / VN / LA / KH / MM,ISO 3166-1 alpha-2.,n/a
+phytomedicine_abs_countries,country,string,n/a,*,Country name.,n/a
+phytomedicine_abs_countries,nagoya_party,bool,n/a,True / False,Party to the Nagoya Protocol on Access and Benefit-sharing.,CBD country API
+phytomedicine_abs_countries,party_since,date,n/a,*,Date the Protocol entered into force for the country.,CBD country API
+phytomedicine_abs_countries,instrument,string,n/a,*,"Ratification, accession or approval.",CBD country API
+phytomedicine_abs_countries,absch_profile,string,n/a,*,"ABS Clearing-House country profile (permits, checkpoints, national focal point).",ABS Clearing-House
+phytomedicine_abs_countries,n_atlas_taxa,int,taxa,0..,Atlas taxa whose range includes the country.,species_master.csv

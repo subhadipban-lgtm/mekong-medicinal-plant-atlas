@@ -1,0 +1,89 @@
+{
+  "taxa": 333,
+  "taxa_screened": 329,
+  "taxa_with_compounds": 318,
+  "taxon_compound_links": 43995,
+  "distinct_compounds": 25181,
+  "taxa_bioactive": 307,
+  "taxa_distinctive_bioactive": 131,
+  "taxa_with_registered_studies": 117,
+  "taxa_with_alerts": 25,
+  "taxa_in_livertox": 33,
+  "taxa_with_genome": 103,
+  "taxa_with_rhea_compound": 282,
+  "taxa_with_substitutes": 228,
+  "stage_counts": {
+    "clinical-study": 117,
+    "distinctive-bioactive": 71,
+    "bioactive": 121,
+    "chemistry-only": 10,
+    "no-compound-data": 10,
+    "not-assessed": 4
+  },
+  "alert_counts": {
+    "aristolochic_acid": 4,
+    "unsaturated_pyrrolizidine": 7,
+    "cardiac_glycoside": 16
+  },
+  "matrix": {
+    "clinical-study|0": 46,
+    "clinical-study|1": 61,
+    "clinical-study|2": 8,
+    "clinical-study|3": 2,
+    "distinctive-bioactive|0": 34,
+    "distinctive-bioactive|1": 25,
+    "distinctive-bioactive|2": 11,
+    "distinctive-bioactive|3": 1,
+    "bioactive|0": 52,
+    "bioactive|1": 49,
+    "bioactive|2": 17,
+    "bioactive|3": 3,
+    "chemistry-only|0": 5,
+    "chemistry-only|1": 4,
+    "chemistry-only|2": 1,
+    "chemistry-only|3": 0,
+    "no-compound-data|0": 6,
+    "no-compound-data|1": 1,
+    "no-compound-data|2": 3,
+    "no-compound-data|3": 0
+  },
+  "sources": {
+    "coconut": {
+      "atlas_links": 44067,
+      "bytes": 682731956,
+      "congener_links": 133112,
+      "file": "coconut_csv-10-2025.csv",
+      "harvested": "2026-11-28",
+      "rows_scanned": 696707
+    },
+    "rhea_release": "rhea.release.number=143\nrhea.release.date=2026-11-04",
+    "rhea_harvested": "2026-11-28",
+    "abs_harvested": "2026-11-28",
+    "chembl_molecules_cached": 25181,
+    "ctgov_taxa_cached": 329,
+    "livertox_taxa_cached": 329,
+    "genome_taxa_cached": 329
+  },
+  "parameters": {
+    "distinctive_max_organisms": 5,
+    "potent_pchembl": 6,
+    "destructive_parts": [
+      "root",
+      "bark",
+      "whole plant",
+      "rhizome",
+      "tuber",
+      "heartwood",
+      "wood",
+      "bulb",
+      "resin-wood",
+      "stem"
+    ],
+    "threatened": [
+      "CR",
+      "CR/EN",
+      "EN",
+      "VU"
+    ]
+  }
+}
