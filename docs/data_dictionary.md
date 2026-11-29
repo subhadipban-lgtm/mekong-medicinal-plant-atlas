@@ -262,6 +262,84 @@ Conventions: UTF-8; ISO 8601 dates; country codes ISO 3166-1 alpha-2 (CN China, 
 | `source_ids` | string |  | any text | Resolved DOI keys used in the category counts. |
 | `notes` | string |  | any text | Verification scope and limitations. |
 
+## phytomedicine_profiles.csv
+
+| Field | Type | Unit | Allowed values / range | Definition |
+|---|---|---|---|---|
+| `species_id` | string |  | regular expression `sp_[a-z0-9_]+` | Join key to species_master.csv. |
+| `accepted_name` | string |  | any text | Accepted name, copied from species_master.csv. |
+| `taxon_rank` | string |  | **species**, **genus** | Genus-level taxa are not screened. |
+| `n_compounds` | int | compounds | **0..** | Distinct InChIKeys whose COCONUT organism list names the taxon (accepted name, WFO name or a GBIF synonym). |
+| `n_compound_superclasses` | int | classes | **0..** | Distinct NP-Classifier superclasses among those compounds. |
+| `top_pathways` | string |  | any text | Up to three NP-Classifier pathways with compound counts, most frequent first. |
+| `n_druglike` | int | compounds | **0..** | Compounds with at most one Lipinski violation and QED >= 0.5. |
+| `n_distinctive` | int | compounds | **0..** | Compounds that COCONUT reports from at most 5 species. |
+| `n_in_chembl` | int | compounds | **0..** | Compounds with a ChEMBL molecule record (InChIKey match). |
+| `n_bioactive` | int | compounds | **0..** | Compounds with pChEMBL >= 6 on at least one target. |
+| `n_distinctive_bioactive` | int | compounds | **0..** | Compounds that are both distinctive and bioactive. |
+| `n_potent_targets` | int | targets | **0..** | Distinct ChEMBL targets hit at pChEMBL >= 6 by any compound of the taxon. |
+| `n_clinical_compounds` | int | compounds | **0..** | Compounds with ChEMBL max_phase >= 1 (any indication; often ubiquitous metabolites). |
+| `clinical_compound_names` | string |  | any text | Up to five ChEMBL preferred names of those compounds, highest phase first. |
+| `n_registered_studies` | int | studies | **0..** | ClinicalTrials.gov studies whose intervention field names the accepted name (retrieval count, not validated). |
+| `registered_study_ids` | string |  | any text | Up to five NCT identifiers. |
+| `n_atlas_pharmacology_records` | int | records | **0..** | Rows for the taxon in the atlas pharmacology table. |
+| `discovery_stage` | string |  | **clinical-study**, **distinctive-bioactive**, **bioactive**, **chemistry-only**, **no-compound-data**, **not-assessed** | Derived rule, docs/phytomedicine_methods.md. |
+| `structural_alerts` | string |  | any text | Semicolon-separated structural alert classes among compounds matched on the accepted name (synonym-only links are excluded because they are the noisiest). |
+| `n_alert_compounds` | int | compounds | **0..** | Accepted-name compounds matching any structural alert. |
+| `n_synonym_only_compounds` | int | compounds | **0..** | Compounds linked to the taxon only through a GBIF synonym. |
+| `livertox_sections` | int | sections | **0..** | LiverTox (NCBI Bookshelf) sections that name the taxon. |
+| `livertox_titles` | string |  | any text | Titles of up to three of those sections. |
+| `n_rhea_compounds` | int | compounds | **0..** | Compounds that take part in at least one curated Rhea enzymatic reaction. |
+| `genome_assemblies` | int | assemblies | **0..** | NCBI genome assemblies for the species (exact name). |
+| `best_assembly_level` | string |  | **Complete Genome**, **Chromosome**, **Scaffold**, **Contig**, (blank) | Most contiguous assembly level available. |
+| `range_countries` | string |  | any text | Basin countries the taxon is recorded in (workbook list, else GBIF occurrence countries). |
+| `nagoya_party_countries` | string |  | any text | Range countries that are Parties to the Nagoya Protocol. |
+| `non_party_countries` | string |  | any text | Range countries that are not Parties to the Nagoya Protocol. |
+| `iucn_category` | string |  | any text | IUCN category as recorded in species_master.csv (blank = not recorded). |
+| `cites_appendix` | string |  | any text | CITES appendix as recorded in species_master.csv. |
+| `destructive_part_used` | string |  | **yes**, **no**, **unknown** | Recorded parts used include roots, bark, rhizomes, tubers, wood, stems or the whole plant. |
+| `harvest_pressure_class` | string |  | any text | Harvest-pressure proxy class from the Sustainability layer (blank = not assessed). |
+| `n_substitute_congeners` | int | species | **0..** | Same-genus species outside the atlas that COCONUT reports with at least one of the taxon's bioactive compounds. Threat status not checked. |
+| `substitute_congeners` | string |  | any text | Up to five of those congeners. |
+| `supply_risk_flags` | string |  | any text | Semicolon-separated flags: threatened, CITES-listed, destructive-harvest, high-harvest-pressure. |
+| `n_supply_risk_flags` | int | flags | **0..4** | Number of supply_risk_flags. |
+| `supply_risk_unknown_inputs` | string |  | any text | Risk inputs that are unknown for the taxon, so n_supply_risk_flags is a lower bound. |
+
+## phytomedicine_compounds.csv
+
+| Field | Type | Unit | Allowed values / range | Definition |
+|---|---|---|---|---|
+| `species_id` | string |  | regular expression `sp_[a-z0-9_]+` | Atlas taxon. |
+| `coconut_id` | string |  | any text | COCONUT identifier. |
+| `inchikey` | string |  | any text | Standard InChIKey. |
+| `name` | string |  | any text | COCONUT compound name. |
+| `organism_verbatim` | string |  | any text | Organism strings in COCONUT that matched the taxon, '|'-separated. |
+| `name_match` | string |  | **accepted**, **synonym** | accepted when a matching organism string is the accepted (GBIF or WFO) name; synonym when only a GBIF synonym matched. |
+| `n_organisms` | int | species | **0..** | Species COCONUT reports the compound from. |
+| `np_pathway` | string |  | any text | NP-Classifier pathway. |
+| `np_superclass` | string |  | any text | NP-Classifier superclass. |
+| `molecular_weight` | float | g/mol | any text | Molecular weight. |
+| `qed` | float |  | any text | QED drug-likeness (0-1). |
+| `np_likeness` | float |  | any text | NP-likeness score. |
+| `lipinski_violations` | int |  | any text | Rule-of-five violations. |
+| `chembl_id` | string |  | any text | ChEMBL molecule id (blank = not in ChEMBL). |
+| `chembl_max_phase` | string |  | any text | ChEMBL max_phase (blank = none recorded). |
+| `n_potent_targets` | int | targets | **0..** | Distinct targets with pChEMBL >= 6. |
+| `in_rhea` | bool |  | **True**, **False** | Takes part in a curated Rhea reaction. |
+| `structural_alerts` | string |  | any text | Structural alert classes matched. |
+
+## phytomedicine_abs_countries.csv
+
+| Field | Type | Unit | Allowed values / range | Definition |
+|---|---|---|---|---|
+| `country_code` | string |  | **CN**, **TH**, **VN**, **LA**, **KH**, **MM** | ISO 3166-1 alpha-2. |
+| `country` | string |  | any text | Country name. |
+| `nagoya_party` | bool |  | **True**, **False** | Party to the Nagoya Protocol on Access and Benefit-sharing. |
+| `party_since` | date |  | any text | Date the Protocol entered into force for the country. |
+| `instrument` | string |  | any text | Ratification, accession or approval. |
+| `absch_profile` | string |  | any text | ABS Clearing-House country profile (permits, checkpoints, national focal point). |
+| `n_atlas_taxa` | int | taxa | **0..** | Atlas taxa whose range includes the country. |
+
 ## Geospatial layers and per-species files (`data/geo/`)
 
 | File | Content | Feature properties |

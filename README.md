@@ -21,6 +21,7 @@ The atlas covers Cambodia, China (Yunnan and Guangxi), Laos, Myanmar, Thailand a
 | `index.html` | Overview with the basin map and headline statistics |
 | `explore.html` | Full occurrence map with clustering and filters, and a searchable species table |
 | `species/index.html`, `species/<name>.html` | One page per taxon: distribution map, ethnobotany, pharmacology, conservation, external links, citation |
+| `phytomedicine.html` | Phytomedicine screening: drug discovery potential (COCONUT, ChEMBL, ClinicalTrials.gov), development security (structural toxicity alerts, LiverTox, Nagoya status, genome and Rhea readiness) and supply sustainability, with a readiness matrix |
 | `harvest_pressure.html` → `sustainability.html` | Harvest-pressure and hydrological-fragmentation indices, with the summary map |
 | `methods.html` | Sources, the grading rubric, the coordinate generalisation policy, software versions, limitations |
 | `data.html` | The data catalog: every dataset with schema, licence, version and Zenodo DOI; the live contract manifest |
@@ -39,6 +40,9 @@ The old `download.html` now redirects to `data.html`; datasets are archived on Z
 | `data/processed/conservation_trade.csv` | 16 | one conservation or trade statement |
 | `data/processed/bioeconomy_profiles.csv` | 333 | one bioeconomy screening profile per taxon (all `unknown` in this release) |
 | `data/processed/bioeconomy_priority_summary.csv` | 4 | priority-tier counts and species lists |
+| `data/processed/phytomedicine_profiles.csv` | 333 | one phytomedicine screening profile per taxon |
+| `data/processed/phytomedicine_compounds.csv` | about 44,000 | one atlas taxon × COCONUT compound link |
+| `data/processed/phytomedicine_abs_countries.csv` | 6 | Nagoya Protocol status per basin country |
 | `data/processed/zenodo_registry.csv` | 16 | one catalogued dataset with licence, version and Zenodo DOI or deposit plan |
 | `data/processed/references.csv` | 19 | one source |
 | `data/processed/occurrences.csv` | about 154,000 | one harvested GBIF record (published records marked) |
@@ -68,6 +72,8 @@ python3 -m http.server -d web 8000   # then open http://127.0.0.1:8000/
 | `fetch_wfo.R` | Match names against the World Flora Online backbone with `WorldFlora` |
 | `fetch_photos.py` | CC-licensed iNaturalist photos, name-verified, with attribution |
 | `resolve_references_crossref.py` | Confirm each citation through Crossref and NCBI E-utilities |
+| `harvest_phytomedicine.py` | COCONUT join, ChEMBL, ClinicalTrials.gov, LiverTox, Rhea, NCBI genomes and Nagoya status caches for the phytomedicine layer |
+| `build_phytomedicine.py` | Build the phytomedicine screening tables and readiness matrix (docs/phytomedicine_methods.md) |
 | `build_tables.py` | Build the five core tables from the workbook and the backbones |
 | `grade_evidence.py` | Apply the A–D evidence rubric to every record |
 | `build_dwc.py` | Generalise sensitive coordinates, test each point against the basin, write the Darwin Core Archive |

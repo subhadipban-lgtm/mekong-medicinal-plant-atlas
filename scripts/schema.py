@@ -284,6 +284,19 @@ TABLES["evidence_grade_provenance.csv"] = [
         ("source_ids", "Resolved DOI keys used in the category counts."),
         ("notes", "Verification scope and limitations.")]]
 
+# Phytomedicine screening layer: field lists live in build_phytomedicine.py (one source of truth).
+def _phyto_tables() -> dict:
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    import build_phytomedicine as _bp
+    return {f"{name}.csv": [f[:5] for f in fields] for name, fields in (
+        ("phytomedicine_profiles", _bp.PROFILE_FIELDS), ("phytomedicine_compounds", _bp.COMPOUND_FIELDS),
+        ("phytomedicine_abs_countries", _bp.ABS_FIELDS))}
+
+
+TABLES.update(_phyto_tables())
+
 GEO_LAYERS = [
     ("occurrences.geojson", "One point per published record inside the basin boundary.",
      [("id", "species_id of the species"), ("g", "evidence grade of the record"), ("s", "1 specimen-based, 0 observation"),

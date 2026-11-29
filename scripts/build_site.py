@@ -35,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import atlas_lib as L  # noqa: E402
 from sustainability.species_section import render as sustain_section  # noqa: E402
+import phytomedicine_page  # noqa: E402
 
 VERSION = L.read_json(L.ROOT / "version.json")
 DATA_CUTOFF = VERSION["data_cutoff"]
@@ -128,6 +129,7 @@ def shrestha_commit() -> str:
     return p.read_text(encoding="utf-8").strip()[:10] if p.exists() else "not cached"
 NAV = [("index.html", "Atlas", "index"), ("explore.html", "Explore", "explore"),
        ("species/index.html", "Species", "species"), ("evidence.html", "Evidence", "evidence"),
+       ("phytomedicine.html", "Phytomedicine", "phytomedicine"),
        ("sustainability.html", "Sustainability", "sustainability"),
        ("methods.html", "Methods", "methods"),
        ("data.html", "Data", "data"),
@@ -423,6 +425,7 @@ def load() -> dict:
     d["sust_sdm_by"] = {r["species_id"]: r for r in d["sust_sdm"]}
     d["bioeconomy_by"] = {r["species_id"]: r for r in L.read_csv(L.PROCESSED / "bioeconomy_profiles.csv")}
     d["sust_cult_by"] = {r["species_id"]: r for r in d["sust_cult"]}
+    d["phyto"] = phytomedicine_page.load()
     return d
 
 
@@ -1183,7 +1186,7 @@ auto-classified into evidence tiers; <strong>{n(ev_pilot["n_compounds"])}</stron
     if r["gbif_taxon_key"]:
         gbif_link = '<a href="https://www.gbif.org/species/' + e(r["gbif_taxon_key"]) + '" target="_blank" rel="noopener">GBIF</a> · '
     sust_html = sustain_section(d, sid)
-    bio_html = bioeconomy_section(d, sid)
+    bio_html = bioeconomy_section(d, sid) + phytomedicine_page.species_section(d, sid)
     return page(f"{name} — Mekong Medicinal Plant Atlas", f'''
 <main class="container-fluid px-3 px-lg-4 py-3">
   <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="index.html">Atlas</a></li>
@@ -1884,6 +1887,7 @@ def main() -> int:
                  '<p><a href="sustainability.html#macroecology">Macroecology is now part of Sustainability.</a></p>'
                  '</body></html>'),
              "sustainability.html": sustainability(d),
+             "phytomedicine.html": phytomedicine_page.render(d, page),
              "methods.html": methods(d),
              "data.html": data(d),
              "about.html": about(d), "species/index.html": species_index(d)}
