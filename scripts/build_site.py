@@ -52,15 +52,6 @@ GRADE_TEXT = {
     "D": "insufficient verified sources; web or no citation",
 }
 EVIDENCE = L.ROOT / "data" / "evidence"
-EVIDENCE_TIERS = ("traditional", "in vitro", "in vivo", "clinical", "review", "other")
-TIER_BADGES = {"traditional": "warning", "in vitro": "info", "in vivo": "primary",
-               "review": "secondary", "clinical": "success", "other": "dark"}
-
-
-def tier_badge(tier: str) -> str:
-    return f'<span class="badge text-bg-{TIER_BADGES.get(tier, "dark")}">{e(tier)}</span>'
-
-
 # ---- macroecology (Shrestha et al. 2025 framework) ------------------------
 ISO2L3 = {"CN": ("CHC", "CHS"), "KH": ("CBD",), "LA": ("LAO",), "MM": ("MYA",),
           "TH": ("THA",), "VN": ("VIE",)}
@@ -128,7 +119,7 @@ def shrestha_commit() -> str:
     p = L.ROOT / "data" / "raw" / "shrestha2025" / "commit.txt"
     return p.read_text(encoding="utf-8").strip()[:10] if p.exists() else "not cached"
 NAV = [("index.html", "Atlas", "index"), ("explore.html", "Explore", "explore"),
-       ("species/index.html", "Species", "species"), ("evidence.html", "Evidence", "evidence"),
+       ("species/index.html", "Species", "species"),
        ("phytomedicine.html", "Phytomedicine", "phytomedicine"),
        ("sustainability.html", "Sustainability", "sustainability"),
        ("methods.html", "Methods", "methods"),
@@ -537,7 +528,7 @@ def home(d: dict) -> str:
           records cite sources that could not be confirmed. {n(d_single)} of the {n(grades.get("D", 0))} D taxa have one verified source.
           <a class="text-light" href="methods.html">Grading rubric</a></p>
         <div class="atlas-status-strip mt-3" role="list" aria-label="Atlas layer summaries">
-          <a role="listitem" class="status-pill" href="evidence.html"><strong>Evidence engine (pilot):</strong>
+          <a role="listitem" class="status-pill" href="phytomedicine.html#literature"><strong>Literature retrieval (pilot):</strong>
             {n(ev_tot["pubs"])} records · {n(ev_tot.get("unique_pubs", 1880))} unique publications across {n(len(d["ev"]["order"]))} taxa</a>
           <a role="listitem" class="status-pill" href="sustainability.html"><strong>Sustainability:</strong>
             {e(sust_hp)} taxa with high / very high pressure proxies · {e(sust_hy)} with high dam proximity · climate SDM {e(sust_sdm_state)}</a>
@@ -962,76 +953,6 @@ document.addEventListener('DOMContentLoaded', () => {{
 '''
 
 
-def evidence(d: dict) -> str:
-    ev = d["ev"]
-    tot = ev["totals"]
-    tier_heads = "".join(f"<th>{t}</th>" for t in EVIDENCE_TIERS)
-    rows = ""
-    for sid in ev["order"]:
-        s = ev["summary"][sid]
-        tier_cells = "".join(f'<td class="text-end">{n(s["tiers"].get(t, 0))}</td>' for t in EVIDENCE_TIERS)
-        comp = (f'{n(s["n_compounds"])} <span class="text-muted small">({n(s["n_resolved"])} with structure)</span>'
-                if s["n_compounds"] else "–")
-        rows += (f'<tr><td><a class="taxon" href="species/{e(slug_of(sid))}.html">{e(s["name"])}</a></td>'
-                 f'<td>{e(s["family"])}</td><td class="text-end">{n(s["n_pubs"])}</td>{tier_cells}'
-                 f'<td class="text-end">{comp}</td></tr>')
-    pilot_note = (f'<p class="text-muted small">Historical pilot search: {n(len(ev["order"]))} taxa with the most compiled pharmacology records '
-                  f'(Milestone 1 of the evidence engine, generated {e(ev["generated"] or "n/a")}). '
-                  f'<strong>{n(tot["pubs"])} provisionally classified retrieval records representing {n(tot.get("unique_pubs", 1880))} unique publications</strong>, '
-                  f'deduplicated by DOI, then PMID, then normalized title; {n(tot.get("needs_review", 190))} rows flagged '
-                  '<span class="badge text-bg-warning">review</span> and await a human queue. Candidate publications were retrieved from '
-                  'Europe PMC, OpenAlex, Crossref and DOAJ and classified by an automated rubric; classification is machine-made '
-                  'and never presented as evidence strength.</p>')
-    pilot_note += '<p class="small alert alert-warning">These are retrieval candidates. Species-specific claim support has not been assessed. The 50-paper stratified audit is incomplete. The historical full-corpus file was also affected by a pagination defect; its size does not establish completeness. Expanded all-atlas retrieval is being reconciled separately.</p>'
-    expansion = ev.get("expanded_retrieval")
-    if expansion:
-        ex = expansion["totals"]
-        pilot_note += f'<p class="small"><strong>Expanded historical retrieval: {n(ex["pubs"])} candidate species–publication rows across {n(ex["pilot_taxa"])} taxa, representing {n(ex["unique_pubs"])} distinct publication keys.</strong> {n(ex["needs_review"])} rows require classification review. This corpus contains the pilot slice and must not be added to it. It remains incomplete and is not verified species-specific evidence.</p>'
-    gms_html = ""
-    gms = ev.get("gms")
-    if gms:
-        gms_html = f'''
-<h2 class="h5 section-title mt-4">GMS deep-search register <span class="text-muted fw-normal">(Semantic Scholar retrieval and screening)</span></h2>
-<p class="small mb-2">A separate register (<code>GMS_DEEP_SEARCH</code>, disjoint from the pilot corpus by register discipline) holding a separate screening pipeline over Semantic Scholar: <strong>{n(gms["papers"])}</strong> included papers,
-<strong>{n(gms["plants"])}</strong> plants extracted (<strong>{n(gms["wcvp"])}</strong> matched in WCVP),
-{n(gms["molecule_rows"])} plant–molecule rows. Molecule/activity content is LLM-extracted from abstracts and treated as leads, not curated facts.
-The register tables are available from the authors on request.</p>'''
-    return page("Evidence — Mekong Medicinal Plant Atlas", f'''
-<main class="container-fluid px-3 px-lg-4 py-3">
-  <h1 class="h4 mb-1">Evidence engine <span class="text-muted fw-normal">— pilot, {n(len(ev["order"]))} taxa</span></h1>
-  {pilot_note}
-  <div class="row g-3 mb-3">
-    <div class="col-6 col-md-3"><div class="stat"><div class="n" title="{n(tot["pubs"])} tier-mapped records = {n(tot.get("unique_pubs", 1880))} unique publications (deduplicated by DOI, then PMID, then normalized title); {n(tot.get("needs_review", 190))} flagged for human review">{n(tot["pubs"])}</div><div class="l">tier-mapped records · {n(tot.get("unique_pubs", 1880))} unique</div></div></div>
-    <div class="col-6 col-md-3"><div class="stat"><div class="n">{n(tot["compounds"])}</div><div class="l">compounds seeded</div></div></div>
-    <div class="col-6 col-md-3"><div class="stat"><div class="n">{n(tot["resolved"])}</div><div class="l">with PubChem structure</div></div></div>
-    <div class="col-6 col-md-3"><div class="stat"><div class="n">{n(len(ev["order"]))}</div><div class="l">pilot taxa</div></div></div>
-  </div>
-
-  <h2 class="h5 section-title">Pilot taxa and evidence tiers</h2>
-  <div class="table-responsive">
-    <table class="table table-striped table-hover table-atlas" id="summaryTable">
-      <thead><tr><th>Taxon</th><th>Family</th><th class="text-end">Publications</th>{tier_heads}<th class="text-end">Compounds</th></tr></thead>
-      <tbody>{rows}</tbody>
-    </table>
-  </div>
-
-  <div class="alert alert-light border small mt-4"><strong>Full records are restricted.</strong> The underlying publication and compound tables
-  (Europe PMC, OpenAlex, Crossref, DOAJ and the GMS deep-search registers, with abstracts and classification details) are held in the private
-  evidence-engine repository. They are available from the authors on request for reviewers and collaborators; only these aggregate,
-  build-time summaries are published on this site.</div>
-  <p class="small text-muted mt-3">Sources: Europe PMC REST (PubMed/MEDLINE, Agricola, patents), OpenAlex, Crossref and DOAJ.
-  Machine-assigned evidence tiers (auto-rubric-v3-audit (provisional)) are never presented as evidence strength; rows the rubric cannot place await human review.</p>
-  {gms_html}
-</main>
-<script>
-document.addEventListener('DOMContentLoaded', () => {{
-  const $ = window.jQuery;
-  $('#summaryTable').DataTable({{ pageLength: 25, order: [[2, 'desc']] }});
-}});
-</script>
-''', "evidence", "Evidence-engine pilot summaries for Mekong medicinal plants: per-taxon publication and compound counts with machine-assigned evidence tiers.", "none.js", need=("table",))
-
-
 def use_table(uses: list[dict]) -> str:
     if not uses:
         return '<p class="text-muted">No ethnobotanical use records in the atlas for this taxon.</p>'
@@ -1168,19 +1089,6 @@ def species_page(d: dict, r: dict) -> str:
   <dt class="col-sm-3">CITES</dt><dd class="col-sm-9">{e(cons["cites_status_verbatim"] or "not recorded")}</dd>
   <dt class="col-sm-3">Trade</dt><dd class="col-sm-9">{e(cons["trade_notes"])}</dd>
 </dl>'''
-    ev_html = ""
-    ev_pilot = d["ev"]["summary"].get(sid)
-    if ev_pilot:
-        tier_chips = " ".join(
-            f'{tier_badge(t)} {n(ev_pilot["tiers"].get(t, 0))}'
-            for t in EVIDENCE_TIERS if ev_pilot["tiers"].get(t))
-        ev_html = f'''
-<h2 class="h5 section-title">Evidence engine <span class="text-muted fw-normal">(pilot)</span></h2>
-<p class="small mb-2">Milestone-1 literature mapping: <strong>{n(ev_pilot["n_pubs"])}</strong> publications retrieved from Europe PMC and OpenAlex and
-auto-classified into evidence tiers; <strong>{n(ev_pilot["n_compounds"])}</strong> compounds seeded from the atlas pharmacology records
-(<strong>{n(ev_pilot["n_resolved"])}</strong> with a PubChem structure). Classification is machine-made; flagged rows await human review.</p>
-<div class="mb-2">{tier_chips}</div>
-<p class="small mb-0"><a href="evidence.html">See the evidence-engine summary page</a> · full publication records are available from the authors on request.</p>'''
     outside = int(r["n_occurrence_outside_basin"] or 0)
     gbif_link = ""
     if r["gbif_taxon_key"]:
@@ -1229,7 +1137,6 @@ auto-classified into evidence tiers; <strong>{n(ev_pilot["n_compounds"])}</stron
   <h2 class="h5 section-title">Pharmacology ({len(pharm)} record{"s" if len(pharm) != 1 else ""})</h2>
   {pharm_table(pharm)}
   {cons_html}
-  {ev_html}
   {sust_html}
   {bio_html}
   <h2 class="h5 section-title">How to cite this page</h2>
@@ -1248,7 +1155,7 @@ def species_index(d: dict) -> str:
     for genus in sorted(by_genus, key=str.lower):
         items = ""
         for r in by_genus[genus]:
-            ev_link = (f' · <a class="small" href="../evidence.html">evidence</a>'
+            ev_link = (f' · <a class="small" href="phytomedicine.html#literature">literature</a>'
                        if r["species_id"] in d["ev"]["summary"] else "")
             items += (f'<li class="mb-1"><a class="taxon" href="species/{slug_of(r["species_id"])}.html">{e(r["accepted_name"])}</a> '
                       f'{badge_grade(r["evidence_grade"])} {badge_iucn(r["iucn_category_code"])} '
@@ -1880,7 +1787,12 @@ def main() -> int:
     bio_cells = L.PROCESSED / "bioeconomy_priority_cells.geojson"
     if bio_cells.exists():
         shutil.copyfile(bio_cells, geo_dest / "bioeconomy_priority_cells.geojson")
-    pages = {"index.html": home(d), "explore.html": explore(d), "evidence.html": evidence(d),
+    pages = {"index.html": home(d), "explore.html": explore(d),
+             "evidence.html": ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                 '<meta http-equiv="refresh" content="0;url=phytomedicine.html#literature">'
+                 '<title>Evidence — Phytomedicine</title></head><body>'
+                 '<p><a href="phytomedicine.html#literature">The evidence-engine literature summary is now part of Phytomedicine.</a></p>'
+                 '</body></html>'),
              "macroecology.html": ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                  '<meta http-equiv="refresh" content="0;url=sustainability.html#macroecology">'
                  '<title>Macroecology — Sustainability</title></head><body>'
