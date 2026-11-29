@@ -238,7 +238,6 @@ def page(title: str, body: str, active: str, description: str, script: str, need
     <div class="collapse navbar-collapse" id="atlasNav"><ul class="navbar-nav ms-auto">{links}</ul></div>
   </div>
 </nav>
-<div class="container-fluid px-3 py-2"><div class="alert alert-warning" role="status"><strong>Evidence under revision. Absence from this compilation reflects scope and uneven coverage, not absence of study.</strong> Publication tiers and evidence grades are provisional while classification and source verification are corrected. Literature counts are retrieval counts, not validated claims.</div></div>
 {body}
 <footer class="atlas">
   <div class="container-fluid px-3 px-lg-4">
