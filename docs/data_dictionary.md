@@ -304,6 +304,23 @@ Conventions: UTF-8; ISO 8601 dates; country codes ISO 3166-1 alpha-2 (CN China, 
 | `supply_risk_flags` | string |  | any text | Semicolon-separated flags: threatened, CITES-listed, destructive-harvest, high-harvest-pressure. |
 | `n_supply_risk_flags` | int | flags | **0..4** | Number of supply_risk_flags. |
 | `supply_risk_unknown_inputs` | string |  | any text | Risk inputs that are unknown for the taxon, so n_supply_risk_flags is a lower bound. |
+| `n_use_records` | int | records | **0..** | Rows for the taxon in the atlas ethnobotany table. |
+| `use_categories` | string |  | any text | Traditional-use categories (ailment_category plus categories recognised in specific_use), semicolon-separated. |
+| `convergence_countries` | string | countries | **0**, **1**, **2**, **3**, **4**, **5**, **6**, **unknown** | Largest number of basin countries reporting the same use category (unknown = no use record). |
+| `convergent_use_category` | string |  | any text | The use category reported from that many countries (ties joined with ';'). |
+| `use_activity_matches` | string |  | any text | Use categories that a reported activity in the atlas pharmacology table addresses (keyword rule). |
+| `n_use_sources` | int | sources | **0..** | Distinct source citations behind the use records; 1 means a single compilation, so countries are not independent informants. |
+| `ethnobotanical_convergence_score` | string | points | **0**, **1**, **2**, **3**, **unknown** | +1 if >= 3 basin countries report the same use category, +1 if >= 5, +1 if a traditional use is matched by a reported pharmacological activity. unknown = no use record. |
+| `epmc_mentions` | string | papers | any text | Europe PMC records naming the accepted name in title or abstract (blank = not searched). |
+| `ethnopharm_mentions` | string | papers | any text | Of those, records whose title or abstract also uses an ethnopharmacology term (ethnobotany, ethnomedicine, traditional or folk medicine, traditional use...). |
+| `ethnopharm_basin_mentions` | string | papers | any text | Of those, records that also name a basin country or people (Thailand, Lao, Khmer, Vietnam, Myanmar, Yunnan, Mekong...). |
+| `j_ethnopharmacol_papers` | string | papers | any text | Records naming the taxon in the Journal of Ethnopharmacology. |
+| `ethnopharmacology_score` | string | points | **0**, **1**, **2**, **3**, **4**, **unknown** | +1 each at >= 1, >= 10 and >= 50 ethnopharmacology mentions, +1 at >= 3 mentions that also name a basin country. unknown = genus-level or not searched. |
+| `bioeconomy_potential_score` | string | points | **0**, **1**, **2**, **3**, **4**, **5**, **6**, **unknown** | Opportunity points (lower bound; unknown inputs score 0): research or market interest, discovery signal, convergent traditional use, recorded trade, cultivation feasibility, genome available. See bioeconomy_potential_basis. Distinct from the human-coded bioeconomy_priority_tier. |
+| `bioeconomy_potential_basis` | string |  | any text | The opportunity points the taxon earned, semicolon-separated. |
+| `bioeconomy_constraints` | string |  | any text | Factors that limit development: structural alert, threatened, CITES-listed, destructive harvest (semicolon-separated). |
+| `bioeconomy_potential_class` | string |  | **high**, **moderate**, **low**, **unknown** | high = >= 4 points and no structural alert or threatened status; moderate = 2-3 points, or >= 4 with such a constraint; low = 0-1 points; unknown = genus-level. |
+| `bioeconomy_unknown_inputs` | string |  | any text | Opportunity inputs that are unknown for the taxon, so the score is a lower bound. |
 
 ## phytomedicine_compounds.csv
 

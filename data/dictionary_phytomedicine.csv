@@ -37,6 +37,23 @@ phytomedicine_profiles,substitute_congeners,string,n/a,*,Up to five of those con
 phytomedicine_profiles,supply_risk_flags,string,n/a,*,"Semicolon-separated flags: threatened, CITES-listed, destructive-harvest, high-harvest-pressure.",derived
 phytomedicine_profiles,n_supply_risk_flags,int,flags,0..4,Number of supply_risk_flags.,derived
 phytomedicine_profiles,supply_risk_unknown_inputs,string,n/a,*,"Risk inputs that are unknown for the taxon, so n_supply_risk_flags is a lower bound.",derived
+phytomedicine_profiles,n_use_records,int,records,0..,Rows for the taxon in the atlas ethnobotany table.,uses.csv
+phytomedicine_profiles,use_categories,string,n/a,*,"Traditional-use categories (ailment_category plus categories recognised in specific_use), semicolon-separated.",uses.csv
+phytomedicine_profiles,convergence_countries,string,countries,0 / 1 / 2 / 3 / 4 / 5 / 6 / unknown,Largest number of basin countries reporting the same use category (unknown = no use record).,uses.csv
+phytomedicine_profiles,convergent_use_category,string,n/a,*,The use category reported from that many countries (ties joined with ';').,uses.csv
+phytomedicine_profiles,use_activity_matches,string,n/a,*,Use categories that a reported activity in the atlas pharmacology table addresses (keyword rule).,uses.csv + pharmacology.csv
+phytomedicine_profiles,n_use_sources,int,sources,0..,"Distinct source citations behind the use records; 1 means a single compilation, so countries are not independent informants.",uses.csv
+phytomedicine_profiles,ethnobotanical_convergence_score,string,points,0 / 1 / 2 / 3 / unknown,"+1 if >= 3 basin countries report the same use category, +1 if >= 5, +1 if a traditional use is matched by a reported pharmacological activity. unknown = no use record.",derived
+phytomedicine_profiles,epmc_mentions,string,papers,*,Europe PMC records naming the accepted name in title or abstract (blank = not searched).,Europe PMC REST
+phytomedicine_profiles,ethnopharm_mentions,string,papers,*,"Of those, records whose title or abstract also uses an ethnopharmacology term (ethnobotany, ethnomedicine, traditional or folk medicine, traditional use...).",Europe PMC REST
+phytomedicine_profiles,ethnopharm_basin_mentions,string,papers,*,"Of those, records that also name a basin country or people (Thailand, Lao, Khmer, Vietnam, Myanmar, Yunnan, Mekong...).",Europe PMC REST
+phytomedicine_profiles,j_ethnopharmacol_papers,string,papers,*,Records naming the taxon in the Journal of Ethnopharmacology.,Europe PMC REST
+phytomedicine_profiles,ethnopharmacology_score,string,points,0 / 1 / 2 / 3 / 4 / unknown,"+1 each at >= 1, >= 10 and >= 50 ethnopharmacology mentions, +1 at >= 3 mentions that also name a basin country. unknown = genus-level or not searched.",derived
+phytomedicine_profiles,bioeconomy_potential_score,string,points,0 / 1 / 2 / 3 / 4 / 5 / 6 / unknown,"Opportunity points (lower bound; unknown inputs score 0): research or market interest, discovery signal, convergent traditional use, recorded trade, cultivation feasibility, genome available. See bioeconomy_potential_basis. Distinct from the human-coded bioeconomy_priority_tier.",derived
+phytomedicine_profiles,bioeconomy_potential_basis,string,n/a,*,"The opportunity points the taxon earned, semicolon-separated.",derived
+phytomedicine_profiles,bioeconomy_constraints,string,n/a,*,"Factors that limit development: structural alert, threatened, CITES-listed, destructive harvest (semicolon-separated).",derived
+phytomedicine_profiles,bioeconomy_potential_class,string,n/a,high / moderate / low / unknown,"high = >= 4 points and no structural alert or threatened status; moderate = 2-3 points, or >= 4 with such a constraint; low = 0-1 points; unknown = genus-level.",derived
+phytomedicine_profiles,bioeconomy_unknown_inputs,string,n/a,*,"Opportunity inputs that are unknown for the taxon, so the score is a lower bound.",derived
 phytomedicine_compounds,species_id,string,n/a,re:sp_[a-z0-9_]+,Atlas taxon.,n/a
 phytomedicine_compounds,coconut_id,string,n/a,*,COCONUT identifier.,COCONUT 10-2025
 phytomedicine_compounds,inchikey,string,n/a,*,Standard InChIKey.,COCONUT 10-2025

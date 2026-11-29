@@ -47,6 +47,36 @@
     "no-compound-data|2": 3,
     "no-compound-data|3": 0
   },
+  "convergence_score_counts": {
+    "0": 13,
+    "1": 40,
+    "2": 122,
+    "3": 29,
+    "unknown": 125
+  },
+  "ethnopharmacology_score_counts": {
+    "0": 31,
+    "1": 132,
+    "2": 97,
+    "3": 42,
+    "4": 27
+  },
+  "bioeconomy_class_counts": {
+    "high": 49,
+    "low": 127,
+    "moderate": 153
+  },
+  "bioeconomy_score_counts": {
+    "0": 39,
+    "1": 88,
+    "2": 65,
+    "3": 76,
+    "4": 49,
+    "5": 11,
+    "6": 1
+  },
+  "taxa_with_use_activity_match": 38,
+  "taxa_with_ethnopharm_mention": 298,
   "sources": {
     "coconut": {
       "atlas_links": 44067,
@@ -62,7 +92,9 @@
     "chembl_molecules_cached": 25181,
     "ctgov_taxa_cached": 329,
     "livertox_taxa_cached": 329,
-    "genome_taxa_cached": 329
+    "genome_taxa_cached": 329,
+    "ethnopharm_taxa_cached": 329,
+    "ethnopharm_harvested": "2026-11-29"
   },
   "parameters": {
     "distinctive_max_organisms": 5,
@@ -84,6 +116,16 @@
       "CR/EN",
       "EN",
       "VU"
-    ]
+    ],
+    "convergence_countries": [
+      3,
+      5
+    ],
+    "ethno_bands": [
+      1,
+      10,
+      50
+    ],
+    "ethno_basin_min": 3
   }
 }

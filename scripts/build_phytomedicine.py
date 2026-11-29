@@ -52,6 +52,68 @@ ALERTS = {"aristolochic_acid": "nitro and carboxylic acid both on a phenanthrene
 ALERT_LABEL = {"aristolochic_acid": "aristolochic acid", "unsaturated_pyrrolizidine": "1,2-unsaturated pyrrolizidine alkaloid",
                "cardiac_glycoside": "cardiac glycoside (cardenolide/bufadienolide)"}
 
+# ---- ethnobotanical convergence -------------------------------------------------------------
+# Traditional-use categories are the workbook's ailment_category plus categories recognised in the
+# free-text specific_use ("other" alone is too vague to compare). A category is "matched" when the
+# atlas pharmacology table reports an activity that addresses it (keyword rule below).
+USE_KEYWORDS = {
+    "gastrointestinal": ("diarrh", "dysent", "stomach", "digest", "ulcer", "worm", "anthelmint", "constipat",
+                         "colic", "liver", "jaundice", "hepat", "carminative", "flatulen", "haemorrhoid", "hemorrhoid"),
+    "infectious": ("fever", "malaria", "infect", "tuberculo", "leprosy", "parasit", "antisept"),
+    "dermatological": ("skin", "wound", "itch", "eczema", "ringworm", "scabies", "boil", "burn", "abscess"),
+    "respiratory": ("cough", "asthma", "bronch", "cold", "sore throat", "phlegm"),
+    "musculoskeletal": ("rheumat", "arthrit", "bone", "fracture", "back pain", "muscle", "sprain"),
+    "neurological": ("epilep", "sedat", "headache", "insomnia", "cognitive", "convuls", "nerv"),
+    "metabolic": ("diabet", "obesity", "cholesterol"),
+    "reproductive": ("menstru", "postpartum", "aphrodis", "fertility", "childbirth"),
+    "genitourinary": ("urin", "kidney", "diuretic", "gonorr"),
+    "inflammatory": ("inflamm", "swelling", "pain", "analges"),
+    "cancer": ("cancer", "tumour", "tumor"),
+    "envenomation": ("snakebite", "snake bite", "venom", "insect bite", "scorpion"),
+}
+ACTIVITY_KEYWORDS = {
+    "gastrointestinal": ("antidiarr", "antiulcer", "gastroprotect", "anthelmint", "antispasmod", "hepatoprotect", "laxative"),
+    "infectious": ("antimicrob", "antibacter", "antifung", "antiviral", "antimalar", "antiplasmod", "antiparasit",
+                   "anti-mrsa", "antitubercul", "leishman", "trypano", "anti-hiv"),
+    "dermatological": ("wound", "antimicrob", "antibacter", "antifung", "anti-inflamm"),
+    "respiratory": ("antitussive", "bronchodilat", "antiasthm", "antimicrob", "antibacter"),
+    "musculoskeletal": ("anti-inflamm", "analges", "antinocicept", "antiarthrit"),
+    "neurological": ("neuroprotect", "sedative", "anticonvuls", "anxiolyt", "acetylcholinesterase", "antidepress"),
+    "metabolic": ("antidiabet", "glucosidase", "hypoglyc", "hypolipid", "antiobes", "amylase"),
+    "reproductive": ("estrogen", "oestrogen", "aphrodis", "uterotonic", "spermat"),
+    "genitourinary": ("diuretic", "antimicrob", "antibacter"),
+    "inflammatory": ("anti-inflamm", "analges", "antinocicept", "immunomodul"),
+    "cancer": ("cytotox", "antitumo", "anticancer", "antiprolif", "apoptos"),
+    "envenomation": ("antivenom", "antivenin", "anti-venom", "snake venom"),
+}
+CONVERGENCE_COUNTRIES = (3, 5)        # +1 each when this many basin countries share a use category
+ETHNO_BANDS = (1, 10, 50)             # +1 each at this many ethnopharmacology mentions
+ETHNO_BASIN_MIN = 3                   # +1 at this many mentions that also name a basin country
+
+SCORE_FIELDS = [
+    ("n_use_records", "int", "records", "0..", "Rows for the taxon in the atlas ethnobotany table.", "uses.csv"),
+    ("use_categories", "string", "n/a", "*", "Traditional-use categories (ailment_category plus categories recognised in specific_use), semicolon-separated.", "uses.csv"),
+    ("convergence_countries", "string", "countries", ["0", "1", "2", "3", "4", "5", "6", "unknown"], "Largest number of basin countries reporting the same use category (unknown = no use record).", "uses.csv"),
+    ("convergent_use_category", "string", "n/a", "*", "The use category reported from that many countries (ties joined with ';').", "uses.csv"),
+    ("use_activity_matches", "string", "n/a", "*", "Use categories that a reported activity in the atlas pharmacology table addresses (keyword rule).", "uses.csv + pharmacology.csv"),
+    ("n_use_sources", "int", "sources", "0..", "Distinct source citations behind the use records; 1 means a single compilation, so countries are not independent informants.", "uses.csv"),
+    ("ethnobotanical_convergence_score", "string", "points", ["0", "1", "2", "3", "unknown"],
+     f"+1 if >= {CONVERGENCE_COUNTRIES[0]} basin countries report the same use category, +1 if >= {CONVERGENCE_COUNTRIES[1]}, +1 if a traditional use is matched by a reported pharmacological activity. unknown = no use record.", "derived"),
+    ("epmc_mentions", "string", "papers", "*", "Europe PMC records naming the accepted name in title or abstract (blank = not searched).", "Europe PMC REST"),
+    ("ethnopharm_mentions", "string", "papers", "*", "Of those, records whose title or abstract also uses an ethnopharmacology term (ethnobotany, ethnomedicine, traditional or folk medicine, traditional use...).", "Europe PMC REST"),
+    ("ethnopharm_basin_mentions", "string", "papers", "*", "Of those, records that also name a basin country or people (Thailand, Lao, Khmer, Vietnam, Myanmar, Yunnan, Mekong...).", "Europe PMC REST"),
+    ("j_ethnopharmacol_papers", "string", "papers", "*", "Records naming the taxon in the Journal of Ethnopharmacology.", "Europe PMC REST"),
+    ("ethnopharmacology_score", "string", "points", ["0", "1", "2", "3", "4", "unknown"],
+     f"+1 each at >= {ETHNO_BANDS[0]}, >= {ETHNO_BANDS[1]} and >= {ETHNO_BANDS[2]} ethnopharmacology mentions, +1 at >= {ETHNO_BASIN_MIN} mentions that also name a basin country. unknown = genus-level or not searched.", "derived"),
+    ("bioeconomy_potential_score", "string", "points", ["0", "1", "2", "3", "4", "5", "6", "unknown"],
+     "Opportunity points (lower bound; unknown inputs score 0): research or market interest, discovery signal, convergent traditional use, recorded trade, cultivation feasibility, genome available. See bioeconomy_potential_basis. Distinct from the human-coded bioeconomy_priority_tier.", "derived"),
+    ("bioeconomy_potential_basis", "string", "n/a", "*", "The opportunity points the taxon earned, semicolon-separated.", "derived"),
+    ("bioeconomy_constraints", "string", "n/a", "*", "Factors that limit development: structural alert, threatened, CITES-listed, destructive harvest (semicolon-separated).", "derived"),
+    ("bioeconomy_potential_class", "string", "n/a", ["high", "moderate", "low", "unknown"],
+     "high = >= 4 points and no structural alert or threatened status; moderate = 2-3 points, or >= 4 with such a constraint; low = 0-1 points; unknown = genus-level.", "derived"),
+    ("bioeconomy_unknown_inputs", "string", "n/a", "*", "Opportunity inputs that are unknown for the taxon, so the score is a lower bound.", "derived"),
+]
+
 PROFILE_FIELDS = [
     # field, type, unit, allowed, definition, source
     ("species_id", "string", "n/a", "re:sp_[a-z0-9_]+", "Join key to species_master.csv.", "n/a"),
@@ -92,6 +154,7 @@ PROFILE_FIELDS = [
     ("supply_risk_flags", "string", "n/a", "*", "Semicolon-separated flags: threatened, CITES-listed, destructive-harvest, high-harvest-pressure.", "derived"),
     ("n_supply_risk_flags", "int", "flags", "0..4", "Number of supply_risk_flags.", "derived"),
     ("supply_risk_unknown_inputs", "string", "n/a", "*", "Risk inputs that are unknown for the taxon, so n_supply_risk_flags is a lower bound.", "derived"),
+    *SCORE_FIELDS,
 ]
 
 COMPOUND_FIELDS = [
@@ -180,6 +243,91 @@ def alert_matcher():
     return match
 
 
+def use_categories(u: dict) -> set[str]:
+    cats = {u["ailment_category"]} - {"other", ""}
+    text = (u.get("specific_use") or "").lower()
+    cats |= {c for c, kws in USE_KEYWORDS.items() if any(k in text for k in kws)}
+    return cats
+
+
+def activity_categories(rows: list[dict]) -> set[str]:
+    text = " ".join((r.get("reported_activity") or "") + " " + (r.get("assay_or_study_type") or "") for r in rows).lower()
+    return {c for c, kws in ACTIVITY_KEYWORDS.items() if any(k in text for k in kws)}
+
+
+def basin_codes(text: str) -> set[str]:
+    return {c.strip().split("-")[0] for c in (text or "").replace(";", ",").split(",") if c.strip()} & set(L.BASIN_COUNTRIES)
+
+
+def scores(t: dict, prof: dict, uses: list[dict], pharm_rows: list[dict], ep: dict | None, cult: str) -> dict:
+    """Ethnobotanical convergence, ethnopharmacology literature and bioeconomy potential for one taxon."""
+    is_species = t["taxon_rank"] == "species"
+    out = {"n_use_records": len(uses), "n_use_sources": len({u["source_id"] for u in uses})}
+    by_cat: dict[str, set[str]] = defaultdict(set)
+    for u in uses:
+        for c in use_categories(u):
+            by_cat[c] |= basin_codes(u["country"])
+    out["use_categories"] = "; ".join(sorted(by_cat))
+    matches = sorted(set(by_cat) & activity_categories(pharm_rows))
+    out["use_activity_matches"] = "; ".join(matches)
+    if not uses:
+        conv, conv_score, out["convergent_use_category"] = None, "unknown", ""
+    else:
+        conv = max((len(v) for v in by_cat.values()), default=0)
+        out["convergent_use_category"] = "; ".join(sorted(c for c, v in by_cat.items() if len(v) == conv and conv))
+        conv_score = str(sum(conv >= k for k in CONVERGENCE_COUNTRIES) + (1 if matches else 0))
+    out["convergence_countries"] = "unknown" if conv is None else str(conv)
+    out["ethnobotanical_convergence_score"] = conv_score
+
+    if is_species and ep:
+        out.update({"epmc_mentions": ep["all"], "ethnopharm_mentions": ep["ethno"],
+                    "ethnopharm_basin_mentions": ep["ethno_basin"], "j_ethnopharmacol_papers": ep["j_ethnopharmacol"]})
+        out["ethnopharmacology_score"] = str(sum(ep["ethno"] >= k for k in ETHNO_BANDS) + (ep["ethno_basin"] >= ETHNO_BASIN_MIN))
+    else:
+        out.update({"epmc_mentions": "", "ethnopharm_mentions": "", "ethnopharm_basin_mentions": "",
+                    "j_ethnopharmacol_papers": "", "ethnopharmacology_score": "unknown"})
+
+    if not is_species:
+        out.update({"bioeconomy_potential_score": "unknown", "bioeconomy_potential_basis": "",
+                    "bioeconomy_constraints": "", "bioeconomy_potential_class": "unknown",
+                    "bioeconomy_unknown_inputs": "genus-level entry"})
+        return out
+    basis, unknown = [], []
+    if (ep and ep["ethno"] >= ETHNO_BANDS[1]) or int(prof["n_registered_studies"] or 0) > 0:
+        basis.append("research or market interest")
+    elif not ep:
+        unknown.append("literature")
+    if prof["discovery_stage"] in ("clinical-study", "distinctive-bioactive"):
+        basis.append("discovery signal")
+    if conv is not None and conv >= CONVERGENCE_COUNTRIES[0]:
+        basis.append("convergent traditional use")
+    elif conv is None:
+        unknown.append("traditional use")
+    if (t.get("trade_status") or "").strip() or t["cites_appendix"] == "II":
+        basis.append("recorded trade")
+    else:
+        unknown.append("trade")       # absence of a trade note is not evidence of no trade
+    if cult in ("high", "moderate"):
+        basis.append("cultivation feasible")
+    elif not cult:
+        unknown.append("cultivation feasibility")
+    if int(prof["genome_assemblies"] or 0) > 0:
+        basis.append("genome available")
+    constraints = []
+    if prof["structural_alerts"]:
+        constraints.append("structural alert")
+    for flag in ("threatened", "CITES-listed", "destructive-harvest"):
+        if flag in prof["supply_risk_flags"].split(";"):
+            constraints.append(flag.replace("-", " "))
+    pts = len(basis)
+    hard = "structural alert" in constraints or "threatened" in constraints
+    cls = "high" if pts >= 4 and not hard else "moderate" if pts >= 2 else "low"
+    out.update({"bioeconomy_potential_score": str(pts), "bioeconomy_potential_basis": "; ".join(basis),
+                "bioeconomy_constraints": "; ".join(constraints), "bioeconomy_potential_class": cls,
+                "bioeconomy_unknown_inputs": "; ".join(unknown)})
+    return out
+
+
 def write_csv(path: Path, fields: list[tuple], rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=[f[0] for f in fields])
@@ -199,7 +347,18 @@ def main() -> int:
     abs_ = json.loads(require("abs.json").read_text())
     meta = json.loads(require("coconut_meta.json").read_text())
     rhea_keys = set(rhea["inchikeys"])
-    pharm = Counter(r["species_id"] for r in L.read_csv(L.PROCESSED / "pharmacology.csv"))
+    pharm_rows = defaultdict(list)
+    for r in L.read_csv(L.PROCESSED / "pharmacology.csv"):
+        pharm_rows[r["species_id"]].append(r)
+    pharm = Counter({k: len(v) for k, v in pharm_rows.items()})
+    uses_by = defaultdict(list)
+    for r in L.read_csv(L.PROCESSED / "uses.csv"):
+        uses_by[r["species_id"]].append(r)
+    ethno_path = RAW / "ethnopharm.json"
+    ethno = json.loads(ethno_path.read_text())["taxa"] if ethno_path.exists() else {}
+    if not ethno:
+        print("phytomedicine: ethnopharm.json missing; ethnopharmacology scores will read unknown")
+    cult = {r["species_id"]: r["cultivation_feasibility_class"] for r in L.read_csv(L.PROCESSED / "cultivation_summary.csv")}
     pressure = {r["species_id"]: r["harvest_pressure_class"] for r in L.read_csv(L.PROCESSED / "harvest_pressure_summary.csv")}
     match_alerts = alert_matcher()
 
@@ -323,6 +482,8 @@ def main() -> int:
             "n_substitute_congeners": len(subs), "substitute_congeners": "; ".join(s.capitalize() for s in subs[:5]),
             "supply_risk_flags": ";".join(flags), "n_supply_risk_flags": len(flags),
             "supply_risk_unknown_inputs": "; ".join(unknown)})
+        profiles[-1].update(scores(t, profiles[-1], uses_by.get(sid, []), pharm_rows.get(sid, []),
+                                   ethno.get(sid), cult.get(sid, "")))
         if is_species:
             matrix[(stage, min(len(flags), 3))] += 1
 
@@ -367,14 +528,24 @@ def main() -> int:
         "stage_counts": {s: sum(1 for p in profiles if p["discovery_stage"] == s) for s in STAGES},
         "alert_counts": {k: sum(1 for p in screened if k in p["structural_alerts"].split(";")) for k in ALERTS},
         "matrix": {f"{s}|{k}": matrix.get((s, k), 0) for s in STAGES[:-1] for k in range(4)},
+        "convergence_score_counts": dict(sorted(Counter(p["ethnobotanical_convergence_score"] for p in screened).items())),
+        "ethnopharmacology_score_counts": dict(sorted(Counter(p["ethnopharmacology_score"] for p in screened).items())),
+        "bioeconomy_class_counts": dict(sorted(Counter(p["bioeconomy_potential_class"] for p in screened).items())),
+        "bioeconomy_score_counts": dict(sorted(Counter(p["bioeconomy_potential_score"] for p in screened).items())),
+        "taxa_with_use_activity_match": sum(1 for p in screened if p["use_activity_matches"]),
+        "taxa_with_ethnopharm_mention": sum(1 for p in screened if str(p["ethnopharm_mentions"]) not in ("", "0")),
         "sources": {
             "coconut": meta,
             "rhea_release": rhea["release"], "rhea_harvested": rhea.get("harvested"),
             "abs_harvested": abs_.get("harvested"),
             "chembl_molecules_cached": len(chembl), "ctgov_taxa_cached": len(ctgov),
-            "livertox_taxa_cached": len(livertox), "genome_taxa_cached": len(genomes)},
+            "livertox_taxa_cached": len(livertox), "genome_taxa_cached": len(genomes),
+            "ethnopharm_taxa_cached": len(ethno),
+            "ethnopharm_harvested": json.loads(ethno_path.read_text()).get("harvested") if ethno_path.exists() else None},
         "parameters": {"distinctive_max_organisms": DISTINCTIVE_MAX_ORGANISMS, "potent_pchembl": POTENT_PCHEMBL,
-                       "destructive_parts": list(DESTRUCTIVE_PARTS), "threatened": sorted(THREATENED)},
+                       "destructive_parts": list(DESTRUCTIVE_PARTS), "threatened": sorted(THREATENED),
+                       "convergence_countries": list(CONVERGENCE_COUNTRIES), "ethno_bands": list(ETHNO_BANDS),
+                       "ethno_basin_min": ETHNO_BASIN_MIN},
     }
     L.write_json(L.PROCESSED / "phytomedicine_summary.json", summary)
     # keep the Data-catalog row counts in step with the tables
