@@ -281,3 +281,21 @@ phytomedicine_abs_countries,party_since,date,n/a,any text,Date the Protocol ente
 phytomedicine_abs_countries,instrument,string,n/a,any text,"Ratification, accession or approval.",see docs/data_dictionary.md
 phytomedicine_abs_countries,absch_profile,string,n/a,any text,"ABS Clearing-House country profile (permits, checkpoints, national focal point).",see docs/data_dictionary.md
 phytomedicine_abs_countries,n_atlas_taxa,int,taxa,**0..**,Atlas taxa whose range includes the country.,see docs/data_dictionary.md
+dossier_targets,target_chembl_id,string,n/a,regular expression `CHEMBL\d+`,ChEMBL target identifier.,see docs/data_dictionary.md
+dossier_targets,target_name,string,n/a,any text,ChEMBL preferred name of the target.,see docs/data_dictionary.md
+dossier_targets,target_type,string,n/a,any text,"ChEMBL target type (SINGLE PROTEIN, PROTEIN COMPLEX, CELL-LINE, ORGANISM ...); assay placeholders (UNCHECKED, NON-MOLECULAR, NO TARGET, UNKNOWN, ADMET) are excluded.",see docs/data_dictionary.md
+dossier_targets,organism,string,n/a,any text,"Organism of the target; blank for some cell lines, tissues and nucleic acids.",see docs/data_dictionary.md
+dossier_targets,gene_symbols,string,n/a,any text,"UniProt gene symbols of the target's protein components, semicolon-separated.",see docs/data_dictionary.md
+dossier_targets,uniprot,string,n/a,any text,"UniProt accessions of the target's protein components, semicolon-separated.",see docs/data_dictionary.md
+dossier_targets,n_taxa,int,taxa,**1..**,Atlas taxa with at least one compound active on the target (pChEMBL >= 6).,see docs/data_dictionary.md
+dossier_targets,n_compounds,int,compounds,**1..**,Distinct atlas compounds active on the target (pChEMBL >= 6).,see docs/data_dictionary.md
+dossier_targets,best_pchembl,float,-log10(M),**6..**,Highest pChEMBL of any atlas compound on the target.,see docs/data_dictionary.md
+dossier_activity,species_id,string,n/a,a species_master.species_id,Atlas taxon that COCONUT reports the compound from.,see docs/data_dictionary.md
+dossier_activity,inchikey,string,n/a,regular expression `[A-Z]{14}-[A-Z]{10}-[A-Z]`,Standard InChIKey of the compound (COCONUT 10-2025).,see docs/data_dictionary.md
+dossier_activity,compound_name,string,n/a,any text,COCONUT compound name; blank when COCONUT gives none.,see docs/data_dictionary.md
+dossier_activity,chembl_id,string,n/a,regular expression `CHEMBL\d+`,ChEMBL molecule matched to the InChIKey.,see docs/data_dictionary.md
+dossier_activity,target_chembl_id,string,n/a,a dossier_targets.target_chembl_id,ChEMBL target with a measurement of pChEMBL >= 6 for the molecule.,see docs/data_dictionary.md
+dossier_activity,pchembl,float,-log10(M),**6..**,"Best (highest) pChEMBL value for the molecule-target pair; 6 is 1 µM, 9 is 1 nM.",see docs/data_dictionary.md
+dossier_activity,n_measurements,int,measurements,**1..**,ChEMBL activity records with pChEMBL >= 6 for the pair.,see docs/data_dictionary.md
+dossier_activity,activity_type,string,n/a,"**IC50**, **XC50**, **EC50**, **AC50**, **Ki**, **Kd**, **Potency**, **ED50**",ChEMBL standard_type of the best measurement.,see docs/data_dictionary.md
+dossier_activity,document_chembl_id,string,n/a,regular expression `(CHEMBL\d+)?`,ChEMBL document (publication or deposited dataset) of the best measurement.,see docs/data_dictionary.md

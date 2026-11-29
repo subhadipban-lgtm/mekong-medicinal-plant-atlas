@@ -357,6 +357,34 @@ Conventions: UTF-8; ISO 8601 dates; country codes ISO 3166-1 alpha-2 (CN China, 
 | `absch_profile` | string |  | any text | ABS Clearing-House country profile (permits, checkpoints, national focal point). |
 | `n_atlas_taxa` | int | taxa | **0..** | Atlas taxa whose range includes the country. |
 
+## dossier_targets.csv
+
+| Field | Type | Unit | Allowed values / range | Definition |
+|---|---|---|---|---|
+| `target_chembl_id` | string |  | regular expression `CHEMBL\d+` | ChEMBL target identifier. |
+| `target_name` | string |  | any text | ChEMBL preferred name of the target. |
+| `target_type` | string |  | any text | ChEMBL target type (SINGLE PROTEIN, PROTEIN COMPLEX, CELL-LINE, ORGANISM ...); assay placeholders (UNCHECKED, NON-MOLECULAR, NO TARGET, UNKNOWN, ADMET) are excluded. |
+| `organism` | string |  | any text | Organism of the target; blank for some cell lines, tissues and nucleic acids. |
+| `gene_symbols` | string |  | any text | UniProt gene symbols of the target's protein components, semicolon-separated. |
+| `uniprot` | string |  | any text | UniProt accessions of the target's protein components, semicolon-separated. |
+| `n_taxa` | int | taxa | **1..** | Atlas taxa with at least one compound active on the target (pChEMBL >= 6). |
+| `n_compounds` | int | compounds | **1..** | Distinct atlas compounds active on the target (pChEMBL >= 6). |
+| `best_pchembl` | float | -log10(M) | **6..** | Highest pChEMBL of any atlas compound on the target. |
+
+## dossier_activity.csv
+
+| Field | Type | Unit | Allowed values / range | Definition |
+|---|---|---|---|---|
+| `species_id` | string |  | a species_master.species_id | Atlas taxon that COCONUT reports the compound from. |
+| `inchikey` | string |  | regular expression `[A-Z]{14}-[A-Z]{10}-[A-Z]` | Standard InChIKey of the compound (COCONUT 10-2025). |
+| `compound_name` | string |  | any text | COCONUT compound name; blank when COCONUT gives none. |
+| `chembl_id` | string |  | regular expression `CHEMBL\d+` | ChEMBL molecule matched to the InChIKey. |
+| `target_chembl_id` | string |  | a dossier_targets.target_chembl_id | ChEMBL target with a measurement of pChEMBL >= 6 for the molecule. |
+| `pchembl` | float | -log10(M) | **6..** | Best (highest) pChEMBL value for the molecule-target pair; 6 is 1 µM, 9 is 1 nM. |
+| `n_measurements` | int | measurements | **1..** | ChEMBL activity records with pChEMBL >= 6 for the pair. |
+| `activity_type` | string |  | **IC50**, **XC50**, **EC50**, **AC50**, **Ki**, **Kd**, **Potency**, **ED50** | ChEMBL standard_type of the best measurement. |
+| `document_chembl_id` | string |  | regular expression `(CHEMBL\d+)?` | ChEMBL document (publication or deposited dataset) of the best measurement. |
+
 ## Geospatial layers and per-species files (`data/geo/`)
 
 | File | Content | Feature properties |

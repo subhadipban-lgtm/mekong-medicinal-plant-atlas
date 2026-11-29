@@ -297,6 +297,18 @@ def _phyto_tables() -> dict:
 
 TABLES.update(_phyto_tables())
 
+
+# Lead-sourcing dossier tables: field lists live in build_dossier.py (one source of truth).
+def _dossier_tables() -> dict:
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    import build_dossier as _bd
+    return {"dossier_targets.csv": _bd.TARGET_FIELDS, "dossier_activity.csv": _bd.ACTIVITY_FIELDS}
+
+
+TABLES.update(_dossier_tables())
+
 GEO_LAYERS = [
     ("occurrences.geojson", "One point per published record inside the basin boundary.",
      [("id", "species_id of the species"), ("g", "evidence grade of the record"), ("s", "1 specimen-based, 0 observation"),

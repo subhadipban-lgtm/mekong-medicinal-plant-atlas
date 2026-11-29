@@ -37,10 +37,33 @@ ACT_CSV = L.PROCESSED / "dossier_activity.csv"
 TGT_CSV = L.PROCESSED / "dossier_targets.csv"
 OUT_JSON = L.WEB / "data" / "dossier.json"
 
-ACT_COLS = ["species_id", "inchikey", "compound_name", "chembl_id", "target_chembl_id", "pchembl",
-            "n_measurements", "activity_type", "document_chembl_id"]
-TGT_COLS = ["target_chembl_id", "target_name", "target_type", "organism", "gene_symbols", "uniprot",
-            "n_taxa", "n_compounds", "best_pchembl"]
+# Field definitions (name, type, unit, allowed, definition), read by scripts/schema.py for the data
+# dictionary and QA gate 7. One source of truth: the CSV columns are taken from these lists.
+PCHEMBL_TYPES = ["IC50", "XC50", "EC50", "AC50", "Ki", "Kd", "Potency", "ED50"]
+ACTIVITY_FIELDS = [
+    ("species_id", "string", "n/a", "fk:species_master.species_id", "Atlas taxon that COCONUT reports the compound from."),
+    ("inchikey", "string", "n/a", "re:[A-Z]{14}-[A-Z]{10}-[A-Z]", "Standard InChIKey of the compound (COCONUT 10-2025)."),
+    ("compound_name", "string", "n/a", "*", "COCONUT compound name; blank when COCONUT gives none."),
+    ("chembl_id", "string", "n/a", "re:CHEMBL\\d+", "ChEMBL molecule matched to the InChIKey."),
+    ("target_chembl_id", "string", "n/a", "fk:dossier_targets.target_chembl_id", "ChEMBL target with a measurement of pChEMBL >= 6 for the molecule."),
+    ("pchembl", "float", "-log10(M)", "6..", "Best (highest) pChEMBL value for the molecule-target pair; 6 is 1 µM, 9 is 1 nM."),
+    ("n_measurements", "int", "measurements", "1..", "ChEMBL activity records with pChEMBL >= 6 for the pair."),
+    ("activity_type", "string", "n/a", PCHEMBL_TYPES, "ChEMBL standard_type of the best measurement."),
+    ("document_chembl_id", "string", "n/a", "re:(CHEMBL\\d+)?", "ChEMBL document (publication or deposited dataset) of the best measurement."),
+]
+TARGET_FIELDS = [
+    ("target_chembl_id", "string", "n/a", "re:CHEMBL\\d+", "ChEMBL target identifier."),
+    ("target_name", "string", "n/a", "*", "ChEMBL preferred name of the target."),
+    ("target_type", "string", "n/a", "*", "ChEMBL target type (SINGLE PROTEIN, PROTEIN COMPLEX, CELL-LINE, ORGANISM ...); assay placeholders (UNCHECKED, NON-MOLECULAR, NO TARGET, UNKNOWN, ADMET) are excluded."),
+    ("organism", "string", "n/a", "*", "Organism of the target; blank for some cell lines, tissues and nucleic acids."),
+    ("gene_symbols", "string", "n/a", "*", "UniProt gene symbols of the target's protein components, semicolon-separated."),
+    ("uniprot", "string", "n/a", "*", "UniProt accessions of the target's protein components, semicolon-separated."),
+    ("n_taxa", "int", "taxa", "1..", "Atlas taxa with at least one compound active on the target (pChEMBL >= 6)."),
+    ("n_compounds", "int", "compounds", "1..", "Distinct atlas compounds active on the target (pChEMBL >= 6)."),
+    ("best_pchembl", "float", "-log10(M)", "6..", "Highest pChEMBL of any atlas compound on the target."),
+]
+ACT_COLS = [f[0] for f in ACTIVITY_FIELDS]
+TGT_COLS = [f[0] for f in TARGET_FIELDS]
 # ChEMBL target types that are not a usable query (assay artefacts and placeholders).
 SKIP_TYPES = {"UNCHECKED", "NON-MOLECULAR", "NO TARGET", "UNKNOWN", "ADMET"}
 # Doubtful plant attribution: COCONUT names some synthetic or microbial drugs from plants (e.g.
