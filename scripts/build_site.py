@@ -28,7 +28,7 @@ import platform
 import re
 import shutil
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from importlib import metadata
 from pathlib import Path
 
@@ -952,27 +952,31 @@ document.addEventListener('DOMContentLoaded', () => {{
 '''
 
 
+DETAIL_NOTE = ('<p class="small text-muted mb-0">Headline summary only. Record-level detail (uses, assays, potencies and '
+               'sources) is held in the restricted Mekong Evidence Engine and is available from the authors on request.</p>')
+
+
+def _grade_mix(rows: list[dict]) -> str:
+    counts = Counter(r["evidence_grade"] for r in rows if r.get("evidence_grade"))
+    return " ".join(f'{badge_grade(g)} {n(counts[g])}' for g in sorted(counts))
+
+
 def use_table(uses: list[dict]) -> str:
+    """Headline only: use categories and grades, no individual records."""
     if not uses:
         return '<p class="text-muted">No ethnobotanical use records in the atlas for this taxon.</p>'
-    rows = "".join(
-        f'<tr><td><span class="badge text-bg-light">{e(u["ailment_category"])}</span></td><td>{e(u["specific_use"])}</td>'
-        f'<td>{e(u["used_part"] or "–")}</td><td>{e(u["country"])}</td><td class="source">{e(u["source_citation"])}{doi_link(u["resolved_doi"], u["grade_basis"])}</td>'
-        f'<td>{badge_grade(u["evidence_grade"])}</td></tr>' for u in uses)
-    return ('<div class="table-responsive"><table class="table table-striped table-atlas"><thead><tr><th>Ailment category</th><th>Use</th>'
-            '<th>Part used</th><th>Country</th><th>Source</th><th>Grade</th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+    cats = Counter(u["ailment_category"] for u in uses if u["ailment_category"])
+    chips = " ".join(f'<span class="badge text-bg-light">{e(c)} ({n(k)})</span>' for c, k in cats.most_common())
+    return (f'<p class="mb-1">Use categories: {chips}</p><p class="small mb-1">Evidence grades: {_grade_mix(uses)}</p>' + DETAIL_NOTE)
 
 
 def pharm_table(pharm: list[dict]) -> str:
+    """Headline only: record types and grades, no activities, constituents or potencies."""
     if not pharm:
         return '<p class="text-muted">No pharmacology records in the atlas for this taxon.</p>'
-    rows = "".join(
-        f'<tr><td>{"extract assay" if p["record_type"] == "extract_assay" else "isolated compound"}</td>'
-        f'<td>{e(p["reported_activity"])}</td><td>{e(p["chemical_constituents"] or p["extract_or_fraction"] or "–")}</td>'
-        f'<td class="note">{e(p["assay_or_study_type"])}</td><td class="note">{e(p["potency_verbatim"] or "–")}</td>'
-        f'<td class="source">{e(p["source_citation"])}{doi_link(p["resolved_doi"], p["grade_basis"])}</td><td>{badge_grade(p["evidence_grade"])}</td></tr>' for p in pharm)
-    return ('<div class="table-responsive"><table class="table table-striped table-atlas"><thead><tr><th>Record type</th><th>Reported activity</th>'
-            '<th>Constituent or extract</th><th>Assay</th><th>Potency</th><th>Source</th><th>Grade</th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+    ext = sum(p["record_type"] == "extract_assay" for p in pharm)
+    return (f'<p class="mb-1">{n(ext)} extract assay{"s" if ext != 1 else ""} · {n(len(pharm) - ext)} isolated-compound '
+            f'record{"s" if len(pharm) - ext != 1 else ""}</p><p class="small mb-1">Evidence grades: {_grade_mix(pharm)}</p>' + DETAIL_NOTE)
 
 
 def bioeconomy_section(d: dict, sid: str) -> str:
@@ -985,34 +989,11 @@ def bioeconomy_section(d: dict, sid: str) -> str:
                 'in this release no atlas taxon is covered by the two value-chain studies retrieved, so no profile exists yet. '
                 'See the <a href="data.html">Data catalog</a> and Methods.</p></details>')
 
-    def cell(key, label):
-        v = prof.get(key) or ""
-        return f'<tr><th scope="row" class="text-nowrap">{e(label)}</th><td>{e(v if v else "unknown")}</td></tr>'
-
-    price = ""
-    if str(prof.get("market_price_proxy") or "").strip():
-        price = (f'<tr><th scope="row">Market price proxy</th><td>{e(prof["market_price_proxy"])} '
-                 f'{e(prof.get("market_price_currency_unit") or "")} '
-                 f'({e(prof.get("market_price_date") or "date unknown")}) '
-                 f'<span class="text-muted small">proxy, not a valuation</span></td></tr>')
     tier = prof.get("bioeconomy_priority_tier") or "unknown"
-    srcs = e(prof.get("source_ids") or "")
     return ('<details class="mt-3"><summary class="h5 section-title" style="display:list-item">Bioeconomy</summary>'
-            '<p class="small text-muted">Screening codings with their sources; see the '
-            '<a href="data.html">Data catalog</a> and <a href="methods.html">Methods</a>. Market prices are proxies, not valuations.</p>'
-            '<div class="table-responsive"><table class="table table-sm table-atlas"><tbody>'
-            + cell("value_chain_type", "Value chain type")
-            + cell("trade_exposure", "Trade exposure")
-            + cell("certification_readiness", "Certification readiness")
-            + cell("livelihood_dependence", "Livelihood dependence")
-            + cell("equity_flag", "Equity flag")
-            + cell("valuation_method", "Valuation method")
-            + price
-            + f'<tr><th scope="row">Bioeconomy priority tier</th><td><strong>{e(tier)}</strong> '
-              '<span class="text-muted small">(derived; see Methods)</span></td></tr>'
-            + f'<tr><th scope="row">Sources</th><td class="small">{srcs}</td></tr>'
-            + f'<tr><th scope="row">Notes</th><td class="small">{e(prof.get("notes") or "")}</td></tr>'
-            + '</tbody></table></div></details>')
+            f'<p class="mb-1">Bioeconomy priority tier: <strong>{e(tier)}</strong> <span class="text-muted small">(derived; see Methods)</span></p>'
+            '<p class="small text-muted mb-0">Value-chain, trade, certification and livelihood codings with their sources are held in the '
+            'restricted Mekong Evidence Engine and are available from the authors on request.</p></details>')
 
 
 def species_page(d: dict, r: dict) -> str:
@@ -1196,8 +1177,7 @@ def methods(d: dict) -> str:
         members = [p for p in prov.values() if p["grade"] == grade]
         singles = sum(int(p.get("n_verified_sources", 0)) == 1 for p in members)
         prov_html += f'<p class="small">Grade {grade}: {singles}/{len(members)} taxa have exactly one verified source ({100*singles/len(members) if members else 0:.1f}%).</p>'
-    prov_html += '<details><summary>Per-taxon source distribution</summary><table class="table table-sm"><thead><tr><th>Taxon</th><th>Resolved journal sources</th><th>Resolved book sources</th><th>Resolved report sources</th><th>All cited sources</th></tr></thead><tbody>'
-    prov_html += ''.join(f'<tr><td>{e(p["accepted_name"])}</td><td>{e(p.get("verified_A",0))}</td><td>{e(p.get("verified_B",0))}</td><td>{e(p.get("verified_C",0))}</td><td>{e(p["n_sources"])}</td></tr>' for p in prov.values()) + '</tbody></table></details>'
+    # Per-taxon source lists are record-level detail and stay in the evidence engine.
     rubric = "".join(
         f'<tr><td>{badge_grade(g)}</td><td>{e(GRADE_TEXT[g])}</td><td class="text-end">{n(ev.get("species_by_grade", {}).get(g, 0))}</td>'
         f'<td class="text-end">{n(ev.get("rows_by_grade", {}).get("uses.csv", {}).get(g, 0))}</td>'
@@ -1576,6 +1556,7 @@ def about(d: dict) -> str:
   <p class="small"><em>To be completed by the authors.</em></p>
   <h2 class="h5 section-title">Contact</h2>
   <p class="small">Please report errors or suggest data sources by opening an issue in the <a href="{REPO}/issues" target="_blank" rel="noopener">repository</a>.</p>
+  {phytomedicine_page.industry_note("about")}
   <h2 class="h5 section-title">Scope</h2>
   <p class="small">The atlas covers medicinal vascular plants recorded in the Mekong basin or reported for it from Cambodia, China (Yunnan and Guangxi), Laos, Myanmar, Thailand and Vietnam.
   One entry is an alga and is flagged as such. Occurrence records are not evidence of medicinal use.</p>

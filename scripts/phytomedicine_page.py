@@ -58,6 +58,22 @@ def load() -> dict:
             "summary": L.read_json(L.PROCESSED / "phytomedicine_summary.json")}
 
 
+def industry_note(where: str) -> str:
+    """Shop-window note for industry visitors. Hidden until version.json sets "industry_contact"."""
+    contact = (L.read_json(L.ROOT / "version.json").get("industry_contact") or "").strip()
+    if not contact:
+        return ""
+    link = f'<a href="mailto:{e(contact)}">{e(contact)}</a>'
+    if where == "about":
+        return (f'<h2 class="h5 section-title">Sourcing reports for industry</h2>'
+                f'<p class="small">Curated lead-sourcing reports are available to drug discovery and natural-product companies: '
+                f'for a target, compound or therapeutic area, a ranked shortlist of basin plants with verified compounds, '
+                f'Nagoya Protocol access routes per country, and conservation and supply risk. Enquiries: {link}.</p>')
+    return (f'<div class="alert alert-light border small" role="note"><strong>For industry:</strong> curated lead-sourcing reports '
+            f'for a target, compound or therapeutic area (ranked species, verified compounds, ABS route per country, supply risk) '
+            f'are available on request: {link}.</div>')
+
+
 def tier_badge(tier: str) -> str:
     return f'<span class="badge text-bg-{TIER_BADGES.get(tier, "dark")}">{e(tier)}</span>'
 
@@ -168,15 +184,13 @@ def render(d: dict, page) -> str:
         return (f'<tr><td>{taxon_link(r)}</td><td>{stage_badge(r["discovery_stage"])}</td>'
                 f'<td class="text-end">{compounds_cell(r)}</td><td class="text-end">{n(r["n_distinctive_bioactive"])}</td>'
                 f'<td class="text-end">{n(r["n_bioactive"])}</td><td class="text-end">{n(r["n_potent_targets"])}</td>'
-                f'<td class="text-end">{trials}</td><td class="small">{e(r["top_pathways"])}</td></tr>')
+                f'<td class="text-end">{trials}</td></tr>')
 
     disc_head = ('<thead><tr><th>Taxon</th><th>Discovery stage</th><th class="text-end">Compounds</th>'
                  '<th class="text-end" title="Reported from ≤5 species and pChEMBL ≥ 6">Distinctive bioactive</th>'
                  '<th class="text-end" title="pChEMBL ≥ 6 on any target">Bioactive</th>'
-                 '<th class="text-end">Potent targets</th><th class="text-end">Registered studies</th>'
-                 '<th>Main compound pathways</th></tr></thead>')
+                 '<th class="text-end">Potent targets</th><th class="text-end">Registered studies</th></tr></thead>')
     top_disc = "".join(disc_row(r) for r in ranked[:25])
-    all_disc = "".join(disc_row(r) for r in ranked)
 
     alert_rows = "".join(
         f'<tr><td>{taxon_link(r)}</td><td>{e("; ".join(ALERT_LABEL[a] for a in r["structural_alerts"].split(";") if a))}</td>'
@@ -185,14 +199,7 @@ def render(d: dict, page) -> str:
         for r in sorted(prof, key=lambda r: (-int(r["n_alert_compounds"] or 0), r["accepted_name"])) if r["structural_alerts"])
     livertox_only = sorted((r for r in prof if int(r["livertox_sections"] or 0) and not r["structural_alerts"]),
                            key=lambda r: (-int(r["livertox_sections"]), r["accepted_name"]))
-    lt_rows = "".join(f'<tr><td>{taxon_link(r)}</td><td class="text-end">{n(r["livertox_sections"])}</td>'
-                      f'<td class="small">{e(r["livertox_titles"])}</td></tr>' for r in livertox_only)
 
-    abs_rows = "".join(
-        f'<tr><td>{e(c["country"])}</td><td>{"Party" if c["nagoya_party"] == "True" else "<strong>Not a Party</strong>"}</td>'
-        f'<td>{e(c["party_since"]) or "–"}</td><td class="text-end">{n(c["n_atlas_taxa"])}</td>'
-        f'<td><a href="{e(c["absch_profile"])}" target="_blank" rel="noopener">ABS Clearing-House profile</a></td></tr>'
-        for c in pm["abs"])
     non_party = [c["country"] for c in pm["abs"] if c["nagoya_party"] != "True"]
     non_party_note = (f'{", ".join(non_party)} {"is" if len(non_party) == 1 else "are"} not a Party to the Nagoya Protocol; '
                       'access there follows national biodiversity law rather than a Nagoya-compliant permit, '
@@ -200,18 +207,13 @@ def render(d: dict, page) -> str:
 
     biotech = sorted((r for r in prof if int(r["genome_assemblies"] or 0)),
                      key=lambda r: (-int(r["n_distinctive_bioactive"] or 0), r["accepted_name"]))
-    bio_rows = "".join(f'<tr><td>{taxon_link(r)}</td><td>{e(r["best_assembly_level"])}</td>'
-                       f'<td class="text-end">{n(r["genome_assemblies"])}</td><td class="text-end">{n(r["n_rhea_compounds"])}</td>'
-                       f'<td>{stage_badge(r["discovery_stage"])}</td></tr>' for r in biotech)
 
     risky = sorted((r for r in prof if int(r["n_supply_risk_flags"] or 0) and r["discovery_stage"] in
                     ("clinical-study", "distinctive-bioactive", "bioactive")),
                    key=lambda r: (-int(r["n_supply_risk_flags"]), _sort_key(r)))
     risk_rows = "".join(
         f'<tr><td>{taxon_link(r)}</td><td>{stage_badge(r["discovery_stage"])}</td>'
-        f'<td>{e(r["supply_risk_flags"].replace(";", "; "))}</td><td>{e(r["iucn_category"]) or "–"}</td>'
-        f'<td class="text-end">{n(r["n_substitute_congeners"]) if int(r["n_substitute_congeners"] or 0) else "–"}</td>'
-        f'<td class="small"><i>{e(r["substitute_congeners"])}</i></td></tr>' for r in risky)
+        f'<td>{e(r["supply_risk_flags"].replace(";", "; "))}</td><td>{e(r["iucn_category"]) or "–"}</td></tr>' for r in risky)
 
     gaps = [r for r in prof if compound_gap(r)]
     gap_note = ("" if not gaps else
@@ -226,31 +228,26 @@ def render(d: dict, page) -> str:
         ep = r["ethnopharm_mentions"]
         return (f'<tr><td>{taxon_link(r)}</td><td>{score_badge(r["ethnobotanical_convergence_score"], 3)}</td>'
                 f'<td class="text-end">{e(r["convergence_countries"])}</td><td class="small">{e(r["convergent_use_category"]) or "–"}</td>'
-                f'<td class="small">{e(r["use_activity_matches"]) or "–"}</td>'
                 f'<td>{score_badge(r["ethnopharmacology_score"], 4)}</td>'
                 f'<td class="text-end">{n(ep) if ep != "" else "–"}</td>'
                 f'<td class="text-end">{n(r["ethnopharm_basin_mentions"]) if ep != "" else "–"}</td>'
                 f'<td>{stage_badge(r["discovery_stage"])}</td></tr>')
     tk_head = ('<thead><tr><th>Taxon</th><th>Convergence</th><th class="text-end">Countries</th><th>Shared use</th>'
-               '<th>Use matched by an activity</th><th>Ethnopharmacology</th><th class="text-end">Mentions</th>'
+               '<th>Ethnopharmacology</th><th class="text-end">Mentions</th>'
                '<th class="text-end" title="Mentions that also name a basin country or people">…in the basin</th><th>Discovery stage</th></tr></thead>')
     tk_key = lambda r: (-(ivalue(r["ethnobotanical_convergence_score"]) + ivalue(r["ethnopharmacology_score"])),
                         -ivalue(r["ethnopharm_mentions"]), r["accepted_name"])
     tk_ranked = sorted(prof, key=tk_key)
     tk_top = [r for r in tk_ranked if ivalue(r["ethnobotanical_convergence_score"]) == 3 or ivalue(r["ethnopharmacology_score"]) == 4]
     tk_rows = "".join(tk_row(r) for r in tk_top)
-    tk_all = "".join(tk_row(r) for r in tk_ranked)
     cc, ec = s.get("convergence_score_counts", {}), s.get("ethnopharmacology_score_counts", {})
     dist = lambda c, top: " · ".join(f"{k}{'' if k == 'unknown' else '/' + str(top)}: {n(v)}" for k, v in c.items())
 
     # ---- bioeconomy potential
     def bio_row(r):
         return (f'<tr><td>{taxon_link(r)}</td><td>{class_badge(r["bioeconomy_potential_class"])}</td>'
-                f'<td>{score_badge(r["bioeconomy_potential_score"], 6)}</td><td class="small">{e(r["bioeconomy_potential_basis"]) or "–"}</td>'
-                f'<td class="small">{e(r["bioeconomy_constraints"]) or "–"}</td>'
-                f'<td class="small text-muted">{e(r["bioeconomy_unknown_inputs"]) or "–"}</td></tr>')
-    bio_head = ('<thead><tr><th>Taxon</th><th>Class</th><th>Score</th><th>Opportunity points</th><th>Constraints</th>'
-                '<th>Unknown inputs (scored 0)</th></tr></thead>')
+                f'<td>{score_badge(r["bioeconomy_potential_score"], 6)}</td></tr>')
+    bio_head = '<thead><tr><th>Taxon</th><th>Class</th><th>Score</th></tr></thead>'
     bio_key = lambda r: (["high", "moderate", "low", "unknown"].index(r["bioeconomy_potential_class"]),
                          -ivalue(r["bioeconomy_potential_score"]), r["accepted_name"])
     bio_ranked = sorted(prof, key=bio_key)
@@ -267,6 +264,7 @@ def render(d: dict, page) -> str:
   Every number here is a database retrieval for the {n(s["taxa_screened"])} species-level atlas taxa. Nothing on this page states that a plant
   or compound is effective or safe. “Not found” means not found in that source, not absent in nature. The 50-paper evidence audit has not passed.</div>
 
+  {industry_note("phytomedicine")}
   <div class="row row-cols-2 row-cols-lg-5 g-3 mb-4">{cards}</div>
 
   <section id="readiness" class="mb-4">
@@ -284,8 +282,7 @@ def render(d: dict, page) -> str:
     {s["parameters"]["distinctive_max_organisms"]} or fewer species is called <em>distinctive</em>. Widespread metabolites such as quercetin or
     ursolic acid are potent on many targets but say little about a particular plant, so they count as “bioactive” but never “distinctive”.</p>
     <div class="table-responsive"><table class="table table-sm table-atlas">{disc_head}<tbody>{top_disc}</tbody></table></div>
-    <details class="my-2"><summary>All {n(len(ranked))} species-level taxa</summary>
-    <div class="table-responsive"><table class="table table-sm table-atlas">{disc_head}<tbody>{all_disc}</tbody></table></div></details>
+    <p class="small text-muted">Top 25 of {n(len(ranked))} species-level taxa. Compound lists, targets and pathways per taxon are held in the restricted evidence engine.</p>
     {gap_note}
   </section>
 
@@ -304,9 +301,7 @@ def render(d: dict, page) -> str:
       name a basin country or people. A retrieval count; papers are not read or screened. Distribution: {dist(ec, 4)}.</li>
     </ul>
     <p class="small">Taxa at the top of either score ({n(len(tk_top))}):</p>
-    <div class="table-responsive"><table class="table table-sm table-atlas">{tk_head}<tbody>{tk_rows or '<tr><td colspan="9" class="text-muted">None.</td></tr>'}</tbody></table></div>
-    <details class="my-2"><summary>All {n(len(tk_ranked))} species-level taxa</summary>
-    <div class="table-responsive"><table class="table table-sm table-atlas">{tk_head}<tbody>{tk_all}</tbody></table></div></details>
+    <div class="table-responsive"><table class="table table-sm table-atlas">{tk_head}<tbody>{tk_rows or '<tr><td colspan="8" class="text-muted">None.</td></tr>'}</tbody></table></div>
   </section>
 
   <section id="security" class="mb-4">
@@ -319,32 +314,23 @@ def render(d: dict, page) -> str:
     attribution error and should be checked before use. LiverTox counts are NCBI Bookshelf sections that name the taxon.</p>
     <div class="table-responsive"><table class="table table-sm table-atlas"><thead><tr><th>Taxon</th><th>Alert classes</th>
     <th class="text-end">Alert compounds</th><th class="text-end">LiverTox sections</th></tr></thead><tbody>{alert_rows or '<tr><td colspan="4" class="text-muted">No alerts.</td></tr>'}</tbody></table></div>
-    <details class="my-2"><summary>Named in LiverTox without a structural alert ({n(len(livertox_only))} taxa)</summary>
-    <div class="table-responsive"><table class="table table-sm table-atlas"><thead><tr><th>Taxon</th><th class="text-end">Sections</th><th>Section titles (up to three)</th></tr></thead>
-    <tbody>{lt_rows}</tbody></table></div></details>
+    <p class="small">A further {n(len(livertox_only))} taxa are named in LiverTox without a structural alert.</p>
 
     <h3 class="h6 mt-4">Legal access: Nagoya Protocol status</h3>
     <p class="small">Drug discovery from a genetic resource needs prior informed consent and mutually agreed terms in the provider country.
     {e(non_party_note)}</p>
-    <div class="table-responsive"><table class="table table-sm table-atlas"><thead><tr><th>Country</th><th>Nagoya Protocol</th><th>In force</th>
-    <th class="text-end">Atlas taxa recorded</th><th>Permits and focal point</th></tr></thead><tbody>{abs_rows}</tbody></table></div>
+    <p class="small">Country permit routes and focal points: see the <a href="https://absch.cbd.int" target="_blank" rel="noopener">ABS Clearing-House</a>.</p>
 
     <h3 class="h6 mt-4">Biosynthetic route readiness</h3>
     <p class="small">A sequenced genome and compounds in curated enzymatic reactions (Rhea) are the starting points for producing a compound
     in cell culture or a microbial host instead of harvesting the plant. {n(s["taxa_with_genome"])} taxa have an NCBI genome assembly;
     {n(s["taxa_with_rhea_compound"])} have at least one compound in a Rhea reaction.</p>
-    <details class="my-2"><summary>Taxa with a genome assembly ({n(len(biotech))})</summary>
-    <div class="table-responsive"><table class="table table-sm table-atlas"><thead><tr><th>Taxon</th><th>Best assembly</th><th class="text-end">Assemblies</th>
-    <th class="text-end">Rhea compounds</th><th>Discovery stage</th></tr></thead><tbody>{bio_rows}</tbody></table></div></details>
   </section>
 
   <section id="sustainability" class="mb-4">
     <h2 class="h5 section-title">3 · Sustainability of supply</h2>
-    <p class="small">Taxa with a bioactive signal that also carry a supply-risk flag. <em>Substitute congeners</em> are same-genus species outside the atlas
-    that COCONUT reports with at least one of the taxon’s bioactive compounds: candidates for substitution or comparative study, not verified equivalents,
-    and their own threat status is not checked. Harvest pressure and hydrological risk are detailed on the <a href="sustainability.html">Sustainability</a> page.</p>
-    <div class="table-responsive"><table class="table table-sm table-atlas"><thead><tr><th>Taxon</th><th>Discovery stage</th><th>Supply-risk flags</th><th>IUCN</th>
-    <th class="text-end">Substitute congeners</th><th>Examples</th></tr></thead><tbody>{risk_rows or '<tr><td colspan="6" class="text-muted">None.</td></tr>'}</tbody></table></div>
+    <p class="small">Taxa with a bioactive signal that also carry a supply-risk flag. Harvest pressure and hydrological risk are detailed on the <a href="sustainability.html">Sustainability</a> page.</p>
+    <div class="table-responsive"><table class="table table-sm table-atlas"><thead><tr><th>Taxon</th><th>Discovery stage</th><th>Supply-risk flags</th><th>IUCN</th></tr></thead><tbody>{risk_rows or '<tr><td colspan="4" class="text-muted">None.</td></tr>'}</tbody></table></div>
   </section>
 
   <section id="bioeconomy-potential" class="mb-4">
@@ -356,9 +342,8 @@ def render(d: dict, page) -> str:
     Constraints are listed, not subtracted: a structural alert or threatened status keeps a taxon out of the <em>high</em> class.</p>
     <p class="small">This is not the human-coded bioeconomy priority tier in the Data catalog, which stays <em>unknown</em> until value-chain,
     trade and livelihood evidence is coded. Classes: {" · ".join(f"{k} {n(v)}" for k, v in bc.items())}.</p>
-    <div class="table-responsive"><table class="table table-sm table-atlas">{bio_head}<tbody>{bio_high or '<tr><td colspan="6" class="text-muted">No taxon in the high class.</td></tr>'}</tbody></table></div>
-    <details class="my-2"><summary>Moderate class ({n(len(bio_mod))} taxa)</summary>
-    <div class="table-responsive"><table class="table table-sm table-atlas">{bio_head}<tbody>{"".join(bio_row(r) for r in bio_mod)}</tbody></table></div></details>
+    <div class="table-responsive"><table class="table table-sm table-atlas">{bio_head}<tbody>{bio_high or '<tr><td colspan="3" class="text-muted">No taxon in the high class.</td></tr>'}</tbody></table></div>
+    <p class="small text-muted">{n(len(bio_mod))} taxa are in the moderate class.</p>
   </section>
 
   <section id="sources" class="mb-4">
@@ -376,7 +361,8 @@ def render(d: dict, page) -> str:
       <li>IUCN, CITES, parts used, trade notes, harvest pressure, cultivation feasibility, traditional uses and pharmacology come from the atlas tables.</li>
     </ul>
     <p class="small">Rules and field definitions: <a href="{REPO}/blob/main/docs/phytomedicine_methods.md" target="_blank" rel="noopener">docs/phytomedicine_methods.md</a>.
-    The tables (phytomedicine_profiles.csv, phytomedicine_compounds.csv, phytomedicine_abs_countries.csv) are listed in the <a href="data.html">Data catalog</a>.</p>
+    The underlying record-level tables (phytomedicine profiles, taxon–compound links, ABS country records) are held in the restricted
+    Mekong Evidence Engine; only the headline figures above are published.</p>
     <p class="small text-muted">Planned additions: TCM databases (HERB 2.0, SymMap, ETCM) once their licences are checked; CITES Trade Database volumes;
     UN Comtrade HS 1211 trade; WHO and national pharmacopoeia monographs; DNA barcode availability (BOLD); patent landscape (SureChEMBL, Lens.org).</p>
     </details>
@@ -453,7 +439,7 @@ def species_section(d: dict, sid: str) -> str:
     if r["taxon_rank"] != "species":
         return head + '<p class="small text-muted mb-0">Not screened: the atlas entry names only a genus.</p></details>'
     alerts = "; ".join(ALERT_LABEL[a] for a in r["structural_alerts"].split(";") if a) or "none found"
-    compounds = f'{n(r["n_compounds"])} <span class="text-muted small">{e(r["top_pathways"])}</span>'
+    compounds = n(r["n_compounds"])
     if compound_gap(r):
         compounds = (f'0 <span class="small">COCONUT names none, but the atlas pharmacology table above has '
                      f'{n(r["n_atlas_pharmacology_records"])} records: a database coverage or naming gap, not an absence of chemistry.</span>')
@@ -462,10 +448,8 @@ def species_section(d: dict, sid: str) -> str:
         ("Compounds (COCONUT)", compounds),
         ("Bioactive / distinctive bioactive", f'{n(r["n_bioactive"])} / {n(r["n_distinctive_bioactive"])} '
                                               f'<span class="text-muted small">({n(r["n_potent_targets"])} potent ChEMBL targets)</span>'),
-        ("Clinical-phase compounds", f'{n(r["n_clinical_compounds"])} <span class="small">{e(r["clinical_compound_names"])}</span>'),
-        ("Registered studies", n(r["n_registered_studies"]) + (" · " + " ".join(
-            f'<a href="https://clinicaltrials.gov/study/{e(x.strip())}" target="_blank" rel="noopener">{e(x.strip())}</a>'
-            for x in r["registered_study_ids"].split(";") if x.strip()) if r["registered_study_ids"] else "")),
+        ("Clinical-phase compounds", n(r["n_clinical_compounds"])),
+        ("Registered studies", n(r["n_registered_studies"])),
     ]
     ev = (d.get("ev") or {}).get("summary", {}).get(sid)
     if ev:
@@ -485,26 +469,20 @@ def species_section(d: dict, sid: str) -> str:
     elif cc == "0":
         conv_txt = ' <span class="small text-muted">use records name no basin country for a comparable category</span>'
     else:
-        conv_txt = (f' <span class="small">{e(cc)} countries share “{e(r["convergent_use_category"])}”'
-                    + (f'; matched by a reported activity: {e(r["use_activity_matches"])}' if r["use_activity_matches"] else "")
-                    + '</span>')
+        conv_txt = f' <span class="small">{e(cc)} countries share a use category</span>'
     rows += [
         ("Ethnobotanical convergence", score_badge(r["ethnobotanical_convergence_score"], 3) + conv_txt),
         ("Ethnopharmacology literature", score_badge(r["ethnopharmacology_score"], 4) + (
             f' <span class="small">{n(ep)} Europe PMC papers with an ethnopharmacology term ({n(r["ethnopharm_basin_mentions"])} naming a basin country) · '
             f'{n(r["j_ethnopharmacol_papers"])} in J. Ethnopharmacol. · {n(r["epmc_mentions"])} papers in all</span>' if ep != "" else "")),
-        ("Bioeconomy potential", class_badge(r["bioeconomy_potential_class"]) + " " + score_badge(r["bioeconomy_potential_score"], 6)
-         + f' <span class="small">{e(r["bioeconomy_potential_basis"]) or "no opportunity point"}'
-         + (f'; constraints: {e(r["bioeconomy_constraints"])}' if r["bioeconomy_constraints"] else "")
-         + (f' <span class="text-muted">(unknown: {e(r["bioeconomy_unknown_inputs"])})</span>' if r["bioeconomy_unknown_inputs"] else "")
-         + '</span>'),
+        ("Bioeconomy potential", class_badge(r["bioeconomy_potential_class"]) + " " + score_badge(r["bioeconomy_potential_score"], 6)),
         ("Structural alerts", e(alerts)),
         ("LiverTox sections", n(r["livertox_sections"])),
         ("Genome / Rhea compounds", f'{n(r["genome_assemblies"])} assemblies {e(r["best_assembly_level"])} · {n(r["n_rhea_compounds"])} Rhea compounds'),
         ("Nagoya status of range", f'Party: {e(r["nagoya_party_countries"]) or "–"} · not a Party: {e(r["non_party_countries"]) or "–"}'),
         ("Supply-risk flags", (e(r["supply_risk_flags"].replace(";", "; ")) or "none found")
          + (f' <span class="text-muted small">(unknown: {e(r["supply_risk_unknown_inputs"])})</span>' if r["supply_risk_unknown_inputs"] else "")),
-        ("Substitute congeners", f'{n(r["n_substitute_congeners"])} <i class="small">{e(r["substitute_congeners"])}</i>'),
+        ("Substitute congeners", n(r["n_substitute_congeners"])),
     ]
     trs = "".join(f'<tr><th scope="row" class="text-nowrap">{k}</th><td>{v}</td></tr>' for k, v in rows)
     lit_note = (' Literature counts are retrieval candidates with machine-assigned tiers, not assessed claim support; '
