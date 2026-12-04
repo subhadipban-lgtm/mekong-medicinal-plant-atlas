@@ -1,8 +1,8 @@
 {
   "version": "0.9.0",
   "data_cutoff": "2026-11-24",
-  "taxa": 333,
-  "taxa_species_level": 329,
+  "taxa": 539,
+  "taxa_species_level": 535,
   "use_records": 210,
   "pharmacology_records": 690,
   "occurrence_records_published": 153798,
