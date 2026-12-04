@@ -61,6 +61,7 @@ fi
 if [[ $SITE_ONLY -eq 1 ]]; then
   $PYTHON scripts/build_evidence_manifest.py --manifest || exit 1
   $PYTHON scripts/build_contract_manifest.py || exit 1
+  run "$PYTHON" scripts/build_publications_release.py
   $PYTHON scripts/build_bioeconomy.py || exit 1
   $PYTHON scripts/build_phytomedicine.py || exit 1
 fi
