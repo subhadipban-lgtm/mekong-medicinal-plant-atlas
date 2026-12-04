@@ -44,6 +44,7 @@ if [[ $SITE_ONLY -eq 0 ]]; then
     if command -v Rscript >/dev/null; then run Rscript scripts/fetch_wfo.R; else echo "Rscript not found: skipping the World Flora Online match (data/raw/wfo_match.csv is reused)"; fi
   fi
   run "$PYTHON" scripts/build_tables.py
+  run "$PYTHON" scripts/merge_manual_uses.py
   run "$PYTHON" scripts/build_dictionary.py
   run "$PYTHON" scripts/grade_evidence.py
   run "$PYTHON" scripts/build_evidence_manifest.py
