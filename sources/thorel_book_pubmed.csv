@@ -1,0 +1,362 @@
+book_name,accepted_name,family,nomenclatural_status,title_papers_book_name,title_papers_accepted_name,medicinal_literature,in_atlas,example_pmid,example_title,example_year,example_journal
+Anoma moringa,Moringa oleifera,Moringaceae,Synonym,0,895,yes,yes,36768420,"Moringa oleifera: An Updated Comprehensive Review of Its Pharmacological Activities, Ethnomedicinal, Phytopharmaceutical Formulation, Clinical, Phytochemical, and Toxicological Aspects.",2023,International journal of molecular sciences
+Moringa polygona,Moringa oleifera,Moringaceae,Synonym,0,895,yes,yes,36768420,"Moringa oleifera: An Updated Comprehensive Review of Its Pharmacological Activities, Ethnomedicinal, Phytopharmaceutical Formulation, Clinical, Phytochemical, and Toxicological Aspects.",2023,International journal of molecular sciences
+Moringa pterygosperma,Moringa oleifera,Moringaceae,Synonym,2,895,yes,yes,36768420,"Moringa oleifera: An Updated Comprehensive Review of Its Pharmacological Activities, Ethnomedicinal, Phytopharmaceutical Formulation, Clinical, Phytochemical, and Toxicological Aspects.",2023,International journal of molecular sciences
+Cannabis sativa,Cannabis sativa,Cannabaceae,Accepted,638,0,yes,yes,33332000,Constituents of Cannabis Sativa.,2021,Advances in experimental medicine and biology
+Curcuma domestica,Curcuma longa,Zingiberaceae,Synonym,10,547,yes,yes,27213821,Effects of Turmeric (Curcuma longa) on Skin Health: A Systematic Review of the Clinical Evidence.,2016,Phytotherapy research : PTR
+Curcuma tinctoria,Curcuma longa,Zingiberaceae,Synonym,0,547,yes,yes,27213821,Effects of Turmeric (Curcuma longa) on Skin Health: A Systematic Review of the Clinical Evidence.,2016,Phytotherapy research : PTR
+Zingiber officinale,Zingiber officinale,Zingiberaceae,Accepted,541,0,yes,yes,35164040,Zingiber officinale var. rubrum: Red Ginger's Medicinal Uses.,2022,"Molecules (Basel, Switzerland)"
+Phaseolus vulgaris,Phaseolus vulgaris,Fabaceae,Accepted,517,0,yes,no,38999009,Novel Insights into Phaseolus vulgaris L. Sprouts: Phytochemical Analysis and Anti-Aging Properties.,2024,"Molecules (Basel, Switzerland)"
+Allium sativum,Allium sativum,Amaryllidaceae,Accepted,489,0,yes,no,32213941,Chemical Constituents and Pharmacological Activities of Garlic (Allium sativum L.): A Review.,2020,Nutrients
+Momordica charantia,Momordica charantia,Cucurbitaceae,Accepted,458,0,yes,yes,39095755,Momordica charantia L.-derived exosome-like nanovesicles stabilize p62 expression to ameliorate doxorubicin cardiotoxicity.,2024,Journal of nanobiotechnology
+Punica granatum,Punica granatum,Lythraceae,Accepted,378,0,yes,yes,39275022,Pomegranate (Punica granatum L.) Extract Effects on Inflammaging.,2024,"Molecules (Basel, Switzerland)"
+Morus alba,Morus alba,Moraceae,Accepted,341,0,yes,yes,36877269,Morus alba: a comprehensive phytochemical and pharmacological review.,2023,Naunyn-Schmiedeberg's archives of pharmacology
+Portulaca oleracea,Portulaca oleracea,Portulacaceae,Accepted,288,0,yes,no,32878500,Two new homoisoflavones from Portulaca oleracea L. and their activities.,2022,Natural product research
+Vicia faba,Vicia faba,Fabaceae,Accepted,283,0,yes,no,37991833,Vicia faba SV channel VfTPC1 is a hyperexcitable variant of plant vacuole Two Pore Channels.,2023,eLife
+Houttuynia cordata,Houttuynia cordata,Saururaceae,Accepted,257,0,yes,yes,39742094,Houttuynia cordata-Derived Exosome-Like Nanoparticles Mitigate Colitis in Mice via Inhibition of the NLRP3 Signaling Pathway and Modulation of the Gut Microbiota.,2024,International journal of nanomedicine
+Ocimum basilicum,Ocimum basilicum,Lamiaceae,Accepted,257,0,yes,no,38257301,"Antimicrobial and Other Pharmacological Properties of Ocimum basilicum, Lamiaceae.",2024,"Molecules (Basel, Switzerland)"
+Pisum sativum,Lathyrus oleraceus,Fabaceae,Synonym,244,0,yes,no,37861789,Green Pea (Pisum sativum L.) Hull Polyphenol Extract Alleviates NAFLD through VB6/TLR4/NF-κB and PPAR Pathways.,2023,Journal of agricultural and food chemistry
+Allium cepa,Allium cepa,Amaryllidaceae,Accepted,219,0,yes,no,12126069,"Onion juice (Allium cepa L.), a new topical treatment for alopecia areata.",2002,The Journal of dermatology
+Nelumbium speciosum,Nelumbo nucifera,Nelumbonaceae,Synonym,0,219,yes,no,39638073,Benzylisoquinoline alkaloids from the embryo of Nelumbo nucifera and their antioxidant effects.,2025,Fitoterapia
+Psidium guajava,Psidium guajava,Myrtaceae,Accepted,218,0,yes,yes,37170987,"Psidium guajava: An Insight into Ethnomedicinal Uses, Phytochemistry, and Pharmacology.",2024,Combinatorial chemistry & high throughput screening
+Morinda citrifolia,Morinda citrifolia,Rubiaceae,Accepted,208,0,yes,yes,36448674,Efficacy and Safety of Morinda citrifolia L. (Noni) as a Potential Anticancer Agent.,2022,Integrative cancer therapies
+Olea europaea,Olea europaea,Oleaceae,Accepted,201,0,yes,no,38933415,"Olea europaea leaf exosome-like nanovesicles encapsulated in a hyaluronic acid / tannic acid hydrogel dressing with dual ""defense-repair"" effects for treating skin photoaging.",2024,Materials today. Bio
+Carica papaya,Carica papaya,Caricaceae,Accepted,189,0,yes,no,35638309,Papaya (Carica papaya L.) for cancer prevention: Progress and promise.,2023,Critical reviews in food science and nutrition
+Phoenix dactylifera,Phoenix dactylifera,Arecaceae,Accepted,187,0,yes,no,38166785,Is oral consumption of dates (Phoenix dactylifera L. fruit) in the peripartum period effective and safe integrative care to facilitate childbirth and improve perinatal outcomes: a comprehensive revised systematic review and dose-response meta-analysis.,2024,BMC pregnancy and childbirth
+Gardenia florida,Gardenia jasminoides,Rubiaceae,Synonym,3,180,yes,yes,34332297,Iridoid glycosides and lignans from the fruits of Gardenia jasminoides Eills.,2021,Phytochemistry
+Gardenia grandiflora,Gardenia jasminoides,Rubiaceae,Synonym,0,180,yes,yes,34332297,Iridoid glycosides and lignans from the fruits of Gardenia jasminoides Eills.,2021,Phytochemistry
+Vitis vinifera,Vitis vinifera,Vitaceae,Accepted,178,0,yes,no,39723048,Enhanced Analysis of Carcinogens and Nutritional Profile of Vitis vinifera by Employing Pulsed Electric Field.,2024,Food science & nutrition
+Cinnamomum cassia,Cinnamomum burmanni,Lauraceae,Synonym,171,5,yes,no,33644023,Bornyl Diphosphate Synthase From Cinnamomum burmanni and Its Application for (+)-Borneol Biosynthesis in Yeast.,2021,Frontiers in bioengineering and biotechnology
+Citrus aurantium,Citrus × aurantium,Rutaceae,Accepted,171,171,yes,no,32071546,Hepatoprotective Effect of Citrus aurantium L. Against APAP-induced Liver Injury by Regulating Liver Lipid Metabolism and Apoptosis.,2020,International journal of biological sciences
+Oryza sativa,Oryza sativa,Poaceae,Accepted,163,0,yes,no,37932442,Structural and functional investigations of syn-copalyl diphosphate synthase from Oryza sativa.,2023,Communications chemistry
+Foeniculum vulgare,Foeniculum vulgare,Apiaceae,Accepted,161,0,yes,no,36803269,"Exploring fennel (Foeniculum vulgare): Composition, functional properties, potential health benefits, and safety.",2024,Critical reviews in food science and nutrition
+Garcinia mangostana,Garcinia mangostana,Clusiaceae,Accepted,160,0,yes,yes,37566462,Garcinia mangostana Suppresses Triacylglycerol Synthesis in Hepatocytes and Enterocytes.,2023,Journal of medicinal food
+Cymbopogon citratus,Cymbopogon citratus,Poaceae,Accepted,157,0,yes,no,39286661,Effectiveness of Lemon Verbena (Cymbopogon citratus) in Oral Candidiasis: A Systematic Review.,2024,"Clinical, cosmetic and investigational dentistry"
+Coriandrum sativum,Coriandrum sativum,Apiaceae,Accepted,147,0,yes,no,37241925,Coriander (Coriandrum sativum) Polyphenols and Their Nutraceutical Value against Obesity and Metabolic Syndrome.,2023,"Molecules (Basel, Switzerland)"
+Aegle marmelos,Aegle marmelos,Rutaceae,Accepted,145,0,yes,yes,29709412,Phytochemical profile and pharmacological activity of Aegle marmelos Linn.,2018,Journal of integrative medicine
+Capsicum annuum,Capsicum annuum,Solanaceae,Accepted,142,0,yes,yes,32643404,A new N-containing phenolic glycoside from Capsicum annuum L.,2022,Natural product research
+Zea mays,Zea mays,Poaceae,Accepted,139,0,yes,no,30533052,Genome-wide identification and functional analysis of circRNAs in Zea mays.,2018,PloS one
+Juglans regia,Juglans regia,Juglandaceae,Accepted,134,0,yes,no,30931854,"Evaluation and Exploitation of Bioactive Compounds of Walnut, Juglans regia.",2019,Current pharmaceutical design
+Citrus reticulata,Citrus reticulata,Rutaceae,Accepted,133,0,yes,no,35647727,The antihyperlipidemic equivalent combinatorial components from peel of Citrus reticulata 'Chachi'.,2022,Journal of food and drug analysis
+Ficus indica,Ficus guttata,Moraceae,Synonym,133,0,yes,no,39590327,Impact of Opuntia ficus-indica Juice and Empagliflozin on Glycemic Control in Rats.,2024,Current issues in molecular biology
+Ficus carica,Ficus carica,Moraceae,Accepted,131,0,yes,no,25017517,"Traditional uses, phytochemistry and pharmacology of Ficus carica: a review.",2014,Pharmaceutical biology
+Rheum palmatum,Rheum palmatum,Polygonaceae,Accepted,129,0,yes,no,38594606,A chromosome-level genome reveals genome evolution and molecular basis of anthraquinone biosynthesis in Rheum palmatum.,2024,BMC plant biology
+Piper betle,Piper betle,Piperaceae,Accepted,124,0,yes,yes,35502487,"Betelvine (Piper betle L.): A comprehensive insight into its ethnopharmacology, phytochemistry, and pharmacological, biomedical and therapeutic attributes.",2022,Journal of cellular and molecular medicine
+Cyperus rotundus,Cyperus rotundus,Cyperaceae,Accepted,120,0,yes,yes,24408514,Topical Cyperus rotundus oil: a new therapeutic modality with comparable efficacy to Alexandrite laser photo-epilation.,2014,Aesthetic surgery journal
+Acorus calamus,Acorus calamus,Acoraceae,Accepted,119,0,yes,yes,37343685,Chemical constituents from Acorus calamus with potent anti-diabetic and hepatoprotective activities.,2023,Fitoterapia
+Piper nigrum,Piper nigrum,Piperaceae,Accepted,119,0,yes,yes,30740986,A systematic review on black pepper (Piper nigrum L.): from folk uses to pharmacological applications.,2019,Critical reviews in food science and nutrition
+Papaver somniferum,Papaver somniferum,Papaveraceae,Accepted,117,0,yes,no,38931072,Alkaloid Accumulation and Distribution within the Capsules of Two Opium Poppy (Papaver somniferum L.) Varieties.,2024,"Plants (Basel, Switzerland)"
+Caesalpinia sappan,Biancaea sappan,Fabaceae,Synonym,108,1,yes,yes,38757413,Inhibition of oxidative stress of Biancaea sappan (L) Tod. from Java.,2025,Natural product research
+Cichorium intybus,Cichorium intybus,Asteraceae,Accepted,101,0,yes,no,36986053,Health Benefits of Key Constituents in Cichorium intybus L.,2023,Nutrients
+Eriobotrya japonica,Eriobotrya japonica,Rosaceae,Accepted,99,0,yes,no,35870687,"Traditional uses, phytochemistry, pharmacology, and toxicity of Eriobotrya japonica leaves: A summary.",2022,Journal of ethnopharmacology
+Triticum sativum,Triticum aestivum,Poaceae,Synonym,1,99,yes,no,35335312,General Health Benefits and Pharmacological Activities of Triticum aestivum L.,2022,"Molecules (Basel, Switzerland)"
+Alstonia scholaris,Alstonia scholaris,Apocynaceae,Accepted,95,0,yes,yes,37981062,Undescribed indole lactones from Alstonia scholaris protecting hepatic cell damage.,2024,Phytochemistry
+Beta vulgaris,Beta vulgaris,Amaranthaceae,Accepted,95,0,yes,no,34322802,Protective effect of Beta vulgaris roots supplementation on anemic phenylhydrazine-intoxicated rats.,2021,Environmental science and pollution research international
+Brassica oleracea,Brassica oleracea,Brassicaceae,Accepted,94,0,yes,no,37907131,Brassica oleracea L. extract ameliorates isoproterenol-induced myocardial injury by regulating HIF-1α-mediated glycolysis.,2024,Fitoterapia
+Cajanus cajan,Cajanus cajan,Fabaceae,Accepted,92,0,yes,no,36200645,Lignans and Flavonoids from Cajanus cajan (L.) Millsp. and Their α-Glucosidase Inhibitory Activities.,2022,Chemistry & biodiversity
+Diospyros kaki,Diospyros kaki,Ebenaceae,Accepted,92,0,yes,no,25637828,"Persimmon (Diospyros kaki L.) leaves: a review on traditional uses, phytochemistry and pharmacological properties.",2015,Journal of ethnopharmacology
+Anacardium occidentale,Anacardium occidentale,Anacardiaceae,Accepted,89,0,yes,no,37831282,Antimalarial Activity of Anacardium occidentale Leaf Extracts Against Plasmodium falciparum Transketolase (PfTK).,2023,Acta parasitologica
+Areca catechu,Areca catechu,Arecaceae,Accepted,88,0,yes,yes,31394749,Two New Flavonoids from the Nuts of Areca catechu.,2019,"Molecules (Basel, Switzerland)"
+Cassia fistula,Cassia fistula,Fabaceae,Accepted,88,0,yes,yes,34601194,The medicinal properties of Cassia fistula L: A review.,2021,Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie
+Ricinus communis,Ricinus communis,Euphorbiaceae,Accepted,87,0,yes,yes,35598632,Neurological and gastrointestinal manifestations of spontaneous poisoning by Ricinus communis in goats.,2022,Toxicon : official journal of the International Society on Toxinology
+Tamarindus indica,Tamarindus indica,Fabaceae,Accepted,87,0,yes,yes,38779003,Tamarindus indica seed polysaccharide-copper nanocomposite: An innovative solution for green environment and antimicrobial studies.,2024,Heliyon
+Nicotiana tabacum,Nicotiana tabacum,Solanaceae,Accepted,85,0,yes,no,35018880,Diterpenes from oriental tobacco Nicotiana tabacum 'YNOTBS1' and their bioactivities.,2023,Natural product research
+Jatropha curcas,Jatropha curcas,Euphorbiaceae,Accepted,83,0,yes,yes,36800929,The study on interacting factors and functions of GASA6 in Jatropha curcas L.,2023,BMC plant biology
+Apium graveolens,Apium graveolens,Apiaceae,Accepted,81,0,yes,no,37570794,Neurological Applications of Celery (Apium graveolens): A Scoping Review.,2023,"Molecules (Basel, Switzerland)"
+Batatas edulis,Ipomoea batatas,Convolvulaceae,Synonym,0,80,yes,no,38698748,Influences of Ipomoea batatas Anti-Cancer Peptide on Tomato Defense Genes.,2024,Current protein & peptide science
+Convolvulus batatas,Ipomoea batatas,Convolvulaceae,Synonym,0,80,yes,no,38698748,Influences of Ipomoea batatas Anti-Cancer Peptide on Tomato Defense Genes.,2024,Current protein & peptide science
+Passiflora edulis,Passiflora edulis,Passifloraceae,Accepted,80,0,yes,no,32508631,Passiflora edulis: An Insight Into Current Researches on Phytochemistry and Pharmacology.,2020,Frontiers in pharmacology
+Brassica chinensis,Brassica rapa,Brassicaceae,Synonym,3,79,yes,no,35566352,"Isolation, Structural Elucidation, Antioxidant and Hypoglycemic Activity of Polysaccharides of Brassica rapa L.",2022,"Molecules (Basel, Switzerland)"
+Sinapis pekinensis,Brassica rapa,Brassicaceae,Synonym,0,79,yes,no,35566352,"Isolation, Structural Elucidation, Antioxidant and Hypoglycemic Activity of Polysaccharides of Brassica rapa L.",2022,"Molecules (Basel, Switzerland)"
+Brassica napus,Brassica napus,Brassicaceae,Accepted,78,0,yes,no,36613800,The Flavonoid Biosynthesis and Regulation in Brassica napus: A Review.,2022,International journal of molecular sciences
+Raphanus sativus,Raphanus raphanistrum subsp. sativus,Brassicaceae,Synonym,78,0,yes,no,32257875,Antidiabetic activity of Cassia angustifolia Vahl. and Raphanus sativus Linn. leaf extracts.,2020,Journal of traditional and complementary medicine
+Vigna radiata,Vigna radiata,Fabaceae,Accepted,77,0,yes,no,31159173,"Mung Bean (Vigna radiata L.): Bioactive Polyphenols, Polysaccharides, Peptides, and Health Benefits.",2019,Nutrients
+Amomum villosum,Wurfbainia villosa,Zingiberaceae,Synonym,76,10,yes,yes,37608037,Genome-wide identification and functional characterization of borneol dehydrogenases in Wurfbainia villosa.,2023,Planta
+Dioscorea bulbifera,Dioscorea bulbifera,Dioscoreaceae,Accepted,76,0,yes,yes,39283965,"Ethnobotany, Phytochemistry, and Pharmacological Activity of Dioscorea bulbifera: A Comprehensive Review.",2025,Chemistry & biodiversity
+Sophora japonica,Styphnolobium japonicum,Fabaceae,Synonym,76,15,yes,yes,39408264,Styphnolobium japonicum Fruit and Germinated Soybean Embryo Complex Extract for Postmenopausal-Symptom Relief.,2024,Nutrients
+Lycopersicon esculentum,Solanum lycopersicum,Solanaceae,Synonym,26,75,yes,no,37980871,Phytochemical investigation and antioxidant properties of unripe tomato cultivars (Solanum lycopersicum L.).,2024,Food chemistry
+Citrus sinensis,Citrus × aurantium f. aurantium,Rutaceae,Synonym,73,0,yes,no,41359076,Antioxidant Capacity and Inhibition of Lipid Accumulation Effect of Baccharis articulata and Citrus sinensis Infusions.,2025,"Plant foods for human nutrition (Dordrecht, Netherlands)"
+Linum usitatissimum,Linum usitatissimum,Linaceae,Accepted,72,0,yes,no,38675522,Determination of Bioactive Compound Kynurenic Acid in Linum usitatissimum L.,2024,"Molecules (Basel, Switzerland)"
+Cinnamomum camphora,Camphora officinarum,Lauraceae,Synonym,70,0,yes,yes,36673385,Acute Oral Toxicity and Genotoxicity Test and Evaluation of Cinnamomum camphora Seed Kernel Oil.,2023,"Foods (Basel, Switzerland)"
+Cucurbita pepo,Cucurbita pepo,Cucurbitaceae,Accepted,67,0,yes,no,39765805,Chemical Profile and Promising Applications of Cucurbita pepo L. Flowers.,2024,"Antioxidants (Basel, Switzerland)"
+Solanum tuberosum,Solanum tuberosum,Solanaceae,Accepted,65,0,yes,no,35820968,Solanum tuberosum (potato).,2022,Trends in genetics : TIG
+Citrus limonum,Citrus × limon,Rutaceae,Synonym,3,64,yes,no,26098775,Citrus limon-derived nanovesicles inhibit cancer cell proliferation and suppress CML xenograft growth by inducing TRAIL-mediated cell death.,2015,Oncotarget
+Sesamum indicum,Sesamum indicum,Pedaliaceae,Accepted,60,0,yes,no,36235731,"Sesame (Sesamum indicum L.): A Comprehensive Review of Nutritional Value, Phytochemical Composition, Health Benefits, Development of Food, and Industrial Applications.",2022,Nutrients
+Ligustrum lucidum,Ligustrum lucidum,Oleaceae,Accepted,59,0,yes,no,38007762,Anti-Inflammatory Mechanism of Ligustrum Lucidum Ait Based on Network Pharmacology and Molecular Docking.,2023,Studies in health technology and informatics
+Petroselinum crispum,Petroselinum crispum,Apiaceae,Accepted,59,0,yes,no,39735703,Renal health benefits and therapeutic effects of parsley (Petroselinum crispum): a review.,2024,Frontiers in medicine
+Rhodomyrtus tomentosa,Rhodomyrtus tomentosa,Myrtaceae,Accepted,59,0,yes,yes,29906657,Cytotoxic and anti-inflammatory active phloroglucinol derivatives from Rhodomyrtus tomentosa.,2018,Phytochemistry
+Cocos nucifera,Cocos nucifera,Arecaceae,Accepted,58,0,yes,yes,26292222,Cocos nucifera (L.) (Arecaceae): A phytochemical and pharmacological review.,2015,Brazilian journal of medical and biological research = Revista brasileira de pesquisas medicas e biologicas
+Garcinia cambogia,Garcinia gummi-gutta,Clusiaceae,Synonym,58,3,yes,no,36785888,Garcinia gummi-gutta: Phytochemicals and pharmacological applications.,2023,"BioFactors (Oxford, England)"
+Lactuca sativa,Lactuca sativa,Asteraceae,Accepted,57,0,yes,no,39281292,Mapping taste and flavour traits to genetic markers in lettuce Lactuca sativa.,2024,Food chemistry. Molecular sciences
+Broussonetia papyrifera,Broussonetia papyrifera,Moraceae,Accepted,55,0,yes,no,41331055,Extraction process and antioxidant and antimicrobial activities of total flavonoids from Broussonetia papyrifera leaves.,2025,Scientific reports
+Artocarpus heterophyllus,Artocarpus heterophyllus,Moraceae,Accepted,54,0,yes,yes,35144492,Jackfruit (Artocarpus heterophyllus Lam.) in health and disease: a critical review.,2023,Critical reviews in food science and nutrition
+Helianthus annuus,Helianthus annuus,Asteraceae,Accepted,52,0,yes,no,36108372,Oral administration of Helianthus annuus leaf extract ameliorates atopic dermatitis by modulation of T cell activity in vivo.,2022,Phytomedicine : international journal of phytotherapy and phytopharmacology
+Lagenaria siceraria,Lagenaria siceraria,Cucurbitaceae,Accepted,51,0,yes,no,38623516,"Phytochemical composition of Lagenaria siceraria fruits from KwaZulu-Natal and Limpopo, South Africa.",2024,Food chemistry: X
+Polygonum tataricum,Fagopyrum tataricum,Polygonaceae,Synonym,0,51,yes,no,34278850,"Bioactive compounds, health benefits, and industrial applications of Tartary buckwheat (Fagopyrum tataricum).",2023,Critical reviews in food science and nutrition
+Cucumis melo,Cucumis melo,Cucurbitaceae,Accepted,50,0,yes,no,39247112,A Scoping Review on Cucumis melo and Its Anti-Cancer Properties.,2024,The Malaysian journal of medical sciences : MJMS
+Daucus carota,Daucus carota,Apiaceae,Accepted,49,0,yes,no,38202401,The Wild Carrot (Daucus carota): A Phytochemical and Pharmacological Review.,2023,"Plants (Basel, Switzerland)"
+Andropogon sorghum,Sorghum bicolor,Poaceae,Synonym,0,48,yes,no,25875451,"Sorghum (Sorghum bicolor L.): Nutrients, bioactive compounds, and potential impact on human health.",2017,Critical reviews in food science and nutrition
+Butea monosperma,Butea monosperma,Fabaceae,Accepted,48,0,yes,yes,39736959,"Butea monosperma as a collective phytomedicine and environmentally sustainable, conservative, and beneficial plant.",2024,Archives of Razi Institute
+Citrus medica,Citrus medica,Rutaceae,Accepted,48,0,yes,no,37375892,An Insight into Citrus medica Linn.: A Systematic Review on Phytochemical Profile and Biological Activities.,2023,"Plants (Basel, Switzerland)"
+Coix lacryma,Coix lacryma-jobi,Poaceae,Synonym,48,47,yes,yes,36214059,Adlay (Coix lacryma-jobi L.) Polyphenol Improves Hepatic Glucose and Lipid Homeostasis through Regulating Intestinal Flora via AMPK Pathway.,2022,Molecular nutrition & food research
+Psophocarpus tetragonolobus,Psophocarpus tetragonolobus,Fabaceae,Accepted,48,0,yes,no,3086304,Purification and characterization of proteinase inhibitors from winged bean (Psophocarpus tetragonolobus (L.) DC.) seeds.,1986,Journal of biochemistry
+Sorghum vulgare,Sorghum bicolor,Poaceae,Synonym,6,48,yes,no,25875451,"Sorghum (Sorghum bicolor L.): Nutrients, bioactive compounds, and potential impact on human health.",2017,Critical reviews in food science and nutrition
+Hordeum vulgare,Hordeum vulgare,Poaceae,Accepted,47,0,yes,no,34879391,Architecture of the chloroplast PSI-NDH supercomplex in Hordeum vulgare.,2022,Nature
+Solanum melongena,Solanum melongena,Solanaceae,Accepted,46,0,yes,no,32878487,Chemical constituent from the roots of Solanum melongena L. and their potential anti-inflammatory activity.,2022,Natural product research
+Coffea arabica,Coffea arabica,Rubiaceae,Accepted,45,0,yes,no,39280317,Immunoexpression of aortic endothelial P-selectin and serum apolipoprotein A-1 levels after administration of arabica (Coffea arabica) and robusta (Coffea canephora) coffee bean extracts: In vivo study in atherosclerosis rat model.,2024,Narra J
+Hibiscus syriacus,Hibiscus syriacus,Malvaceae,Accepted,44,0,yes,no,41155164,Hibiscus syriacus Bud 'Pyeonghwa' Water Extract Inhibits Adipocyte Differentiation and Mitigates High-Fat-Diet-Induced Obesity In Vivo.,2025,International journal of molecular sciences
+Musa paradisiaca,Musa × paradisiaca,Musaceae,Accepted,44,44,yes,no,38757031,Wound healing is promoted by Musa paradisiaca (banana) extract in diabetic rats.,2024,Archives of medical science : AMS
+Asparagus officinalis,Asparagus officinalis,Asparagaceae,Accepted,43,0,yes,no,38825847,Asparagus officinalis Herb-Derived Carbon Quantum Dots: Luminescent Probe for Medical Diagnostics.,2024,Chemistry & biodiversity
+Averrhoa carambola,Averrhoa carambola,Oxalidaceae,Accepted,41,0,yes,no,33747490,Nutritional and medicinal properties of Star fruit (Averrhoa carambola): A review.,2021,Food science & nutrition
+Colocasia esculenta,Colocasia esculenta,Araceae,Accepted,41,0,yes,no,37324900,Functional profile and encapsulating properties of Colocasia esculenta (Taro).,2023,Food science & nutrition
+Cucumis sativus,Cucumis sativus,Cucurbitaceae,Accepted,41,0,yes,no,35182783,Identification of seven undescribed cucurbitacins in Cucumis sativus (cucumber) and their cytotoxic activity.,2022,Phytochemistry
+Spinacia oleracea,Spinacia oleracea,Amaranthaceae,Accepted,41,0,yes,no,38549540,Spinacia Oleracea: Exploring the Therapeutic Potential in Persian Medicine and Modern Pharmacology.,2024,Current drug discovery technologies
+Nasturtium officinale,Nasturtium officinale,Brassicaceae,Accepted,40,0,yes,no,36457522,"Polyphenolics, glucosinolates and isothiocyanates profiling of aerial parts of Nasturtium officinale (Watercress).",2022,Frontiers in plant science
+Bixa orellana,Bixa orellana,Bixaceae,Accepted,39,0,yes,no,34507510,"Bixasteroid, a new compound from the fruits of Bixa orellana and its anti-inflammatory activity.",2023,Natural product research
+Litchi chinensis,Litchi chinensis,Sapindaceae,Accepted,39,0,yes,no,38936122,Litchi (Litchi chinensis Sonn.): A comprehensive and critical review on cancer prevention and intervention.,2024,Food chemistry
+Ficus religiosa,Ficus religiosa,Moraceae,Accepted,38,0,yes,yes,35209118,Determination of Antioxidants by DPPH Radical Scavenging Activity and Quantitative Phytochemical Analysis of Ficus religiosa.,2022,"Molecules (Basel, Switzerland)"
+Prunus persica,Prunus persica,Rosaceae,Accepted,38,0,yes,no,39180873,Online identification of potential antioxidant components and evaluation of DNA oxidative damage protection ability in Prunus persica flowers.,2024,Talanta
+Pinus massoniana,Pinus massoniana,Pinaceae,Accepted,37,0,yes,no,27852122,Pinus massoniana Bark Extract: Structure-Activity Relationship and Biomedical Potentials.,2016,The American journal of Chinese medicine
+Manihot aipi,Manihot esculenta,Euphorbiaceae,Synonym,0,35,yes,no,37822215,"Cassava (Manihot esculenta Crantz): A Systematic Review for the Pharmacological Activities, Traditional Uses, Nutritional Values, and Phytochemistry.",2023,Journal of evidence-based integrative medicine
+Manihot dulcis,Manihot esculenta,Euphorbiaceae,Synonym,0,35,yes,no,37822215,"Cassava (Manihot esculenta Crantz): A Systematic Review for the Pharmacological Activities, Traditional Uses, Nutritional Values, and Phytochemistry.",2023,Journal of evidence-based integrative medicine
+Manihot utilissima,Manihot esculenta,Euphorbiaceae,Synonym,1,35,yes,no,37822215,"Cassava (Manihot esculenta Crantz): A Systematic Review for the Pharmacological Activities, Traditional Uses, Nutritional Values, and Phytochemistry.",2023,Journal of evidence-based integrative medicine
+Castanea vulgaris,Castanea sativa,Fagaceae,Synonym,0,34,yes,no,28539059,Phenolics from Castanea sativa leaves and their effects on UVB-induced damage.,2018,Natural product research
+Fagus castanea,Castanea sativa,Fagaceae,Synonym,0,34,yes,no,28539059,Phenolics from Castanea sativa leaves and their effects on UVB-induced damage.,2018,Natural product research
+Ananas comosus,Ananas comosus,Bromeliaceae,Accepted,33,0,yes,no,34681298,"Bromelain, a Group of Pineapple Proteolytic Complex Enzymes (Ananas comosus) and Their Possible Therapeutic and Clinical Effects. A Summary.",2021,"Foods (Basel, Switzerland)"
+Croton tiglium,Croton tiglium,Euphorbiaceae,Accepted,33,0,yes,no,28925158,[Study on chemical constituents of seeds of Croton tiglium and their cytotoxicities].,2016,Zhongguo Zhong yao za zhi = Zhongguo zhongyao zazhi = China journal of Chinese materia medica
+Imperata cylindrica,Imperata cylindrica,Poaceae,Accepted,33,0,yes,no,33800104,"Imperata cylindrica: A Review of Phytochemistry, Pharmacology, and Industrial Applications.",2021,"Molecules (Basel, Switzerland)"
+Cucurbita moschata,Cucurbita moschata,Cucurbitaceae,Accepted,32,0,yes,no,38447847,Screening and characterization of an anti-inflammatory pectic polysaccharide from Cucurbita moschata Duch.,2024,International journal of biological macromolecules
+Dolichos lablab,Lablab purpureus subsp. purpureus,Fabaceae,Synonym,30,0,yes,no,39202831,Constituents from Dolichos lablab L. Flowers and Their Anti-Inflammatory Effects via Inhibition of IL-1β Release.,2024,"Molecules (Basel, Switzerland)"
+Dimocarpus longan,Dimocarpus longan,Sapindaceae,Accepted,29,0,yes,yes,37106280,"Physicochemical characteristics, polyphenols and antioxidant activities of Dimocarpus longan grown in different geographical locations.",2023,Analytical sciences : the international journal of the Japan Society for Analytical Chemistry
+Tectona grandis,Tectona grandis,Lamiaceae,Accepted,29,0,yes,yes,35280534,"Tectona grandis L.f: A comprehensive review on its patents, chemical constituents, and biological activities.",2022,Saudi journal of biological sciences
+Benincasa hispida,Benincasa hispida,Cucurbitaceae,Accepted,28,0,yes,no,39282126,Efficacy of a Benincasa hispida powdered drink in improving metabolic control in patients with type 2 diabetes: A placebo-controlled study.,2024,International journal of health sciences
+Osmanthus fragrans,Osmanthus fragrans,Oleaceae,Accepted,28,0,yes,no,37287270,"Edible Osmanthus fragrans flowers: aroma and functional components, beneficial functions, and applications.",2024,Critical reviews in food science and nutrition
+Prunus armeniaca,Prunus armeniaca,Rosaceae,Accepted,28,0,yes,no,39544277,Unlocking the Therapeutic and Antimicrobial Potential of Prunus armeniaca L. Seed Kernel Oil.,2024,International journal of food science
+Artocarpus altilis,Artocarpus altilis,Moraceae,Accepted,27,0,yes,no,37006932,"Breadfruit (Artocarpus altilis): Processing, nutritional quality, and food applications.",2023,Frontiers in nutrition
+Opuntia dillenii,Opuntia tuna,Cactaceae,Synonym,27,0,yes,no,30988997,Opuntia dillenii: A Forgotten Plant with Promising Pharmacological Properties.,2019,Journal of pharmacopuncture
+Sesbania grandiflora,Sesbania grandiflora,Fabaceae,Accepted,27,0,yes,no,24949454,Antiproliferative and apoptotic effects of Sesbania grandiflora leaves in human cancer cells.,2014,BioMed research international
+Calophyllum inophyllum,Calophyllum inophyllum,Calophyllaceae,Accepted,26,0,yes,yes,30991191,Chemical constituents from Vietnamese mangrove Calophyllum inophyllum and their anti-inflammatory effects.,2019,Bioorganic chemistry
+Canavalia gladiata,Canavalia gladiata,Fabaceae,Accepted,26,0,yes,no,39061836,Identification of Interleukin (IL)-33 Inhibitory Constituents from Canavalia gladiata Pods.,2024,"Antioxidants (Basel, Switzerland)"
+Citrullus lanatus,Citrullus lanatus,Cucurbitaceae,Accepted,26,0,yes,no,35392511,Genetic Analysis of Fruit Quality Traits in Sweet Watermelon (Citrullus lanatus var. lanatus): A Review.,2022,Frontiers in plant science
+Cucurbita maxima,Cucurbita maxima,Cucurbitaceae,Accepted,26,0,yes,no,31935442,Detection and in vitro studies of Cucurbita maxima phloem serpin-1 RNA-binding properties.,2020,Biochimie
+Acorus gramineus,Acorus gramineus,Acoraceae,Accepted,25,0,yes,yes,36298783,Antiviral Activities of Asarones and Rhizomes of Acorus gramineus on Murine Norovirus.,2022,Viruses
+Rumex crispus,Rumex crispus,Polygonaceae,Accepted,25,0,yes,no,39520965,"Rumex crispus L.: A comprehensive review on botany, traditional uses, phytochemistry, pharmacology, and safety.",2024,International immunopharmacology
+Alkanna tinctoria,Alkanna tinctoria,Boraginaceae,Accepted,24,0,yes,no,36513058,Cytotoxic and apoptotic efficacy of Alkanna tinctoria on glioma cells.,2023,Natural product research
+Mesua ferrea,Mesua ferrea,Calophyllaceae,Accepted,24,0,yes,yes,30368220,Cytotoxic xanthones from the roots of Mesua ferrea L.,2019,Phytochemistry
+Amaranthus spinosus,Amaranthus spinosus,Amaranthaceae,Accepted,23,0,yes,no,40500983,Exploring the Nanoparticle Fabrication Ability of Amaranthus spinosus and Its Biological Functions.,2025,Luminescence : the journal of biological and chemical luminescence
+Dolichos ensiformis,Canavalia ensiformis,Fabaceae,Synonym,0,23,yes,no,9201744,Jack bean (Canavalia ensiformis): nutrition related aspects and needed nutrition research.,1997,"Plant foods for human nutrition (Dordrecht, Netherlands)"
+Moringa aptera,Moringa peregrina,Moringaceae,Synonym,0,23,yes,no,29867473,"Traditional Uses, Pharmacological Efficacy, and Phytochemistry of Moringa peregrina (Forssk.) Fiori. -A Review.",2018,Frontiers in pharmacology
+Bombax malabaricum,Bombax ceiba,Malvaceae,Synonym,12,22,yes,yes,41995694,Bombax ceiba flower extract enhances antioxidant defense and wound healing effects in human keratinocytes and fibroblasts.,2026,Pharmaceutical biology
+Citrus decumana,Citrus maxima,Rutaceae,Synonym,0,22,yes,no,35677374,Citrus maxima (Brum.) Merr. (Rutaceae): Bioactive Chemical Constituents and Pharmacological Activities.,2022,Evidence-based complementary and alternative medicine : eCAM
+Cedrela toona,Toona ciliata,Meliaceae,Synonym,0,21,yes,yes,33075665,"Toonaolides A-X, limonoids from Toona ciliata: Isolation, structural elucidation, and bioactivity against NLRP3 inflammasome.",2020,Bioorganic chemistry
+Prunus cerasus,Prunus cerasus,Rosaceae,Accepted,21,0,yes,no,37686067,Therapeutic Aspects of Prunus cerasus Extract in a Rabbit Model of Atherosclerosis-Associated Diastolic Dysfunction.,2023,International journal of molecular sciences
+Saccharum officinarum,Saccharum officinarum,Poaceae,Accepted,20,0,yes,no,33123536,Sugarcane (Saccharum officinarum L.) Top Extract Ameliorates Cognitive Decline in Senescence Model SAMP8 Mice: Modulation of Neural Development and Energy Metabolism.,2020,Frontiers in cell and developmental biology
+Averrhoa bilimbi,Averrhoa bilimbi,Oxalidaceae,Accepted,19,0,yes,no,28216948,"Averrhoa bilimbi Linn.: A review of its ethnomedicinal uses, phytochemistry, and pharmacology.",2016,Journal of pharmacy & bioallied sciences
+Basella alba,Basella alba,Basellaceae,Accepted,19,0,yes,no,36970255,Antioxidant and antiproliferative activity of Basella alba against colorectal cancer.,2023,Saudi journal of biological sciences
+Boehmeria nivea,Boehmeria nivea,Urticaceae,Accepted,19,0,yes,no,39273519,Boehmeria Nivea Extract (BNE-RRC) Reverses Epithelial-Mesenchymal Transition and Inhibits Anchorage-Independent Growth in Tumor Cells.,2024,International journal of molecular sciences
+Eugenia jambos,Syzygium jambos,Myrtaceae,Synonym,3,19,yes,no,26554667,New Phloroglucinol Derivatives from the Fruit Tree Syzygium jambos and Their Cytotoxic and Antioxidant Activities.,2015,Journal of agricultural and food chemistry
+Jambosa vulgaris,Syzygium jambos,Myrtaceae,Synonym,0,19,yes,no,26554667,New Phloroglucinol Derivatives from the Fruit Tree Syzygium jambos and Their Cytotoxic and Antioxidant Activities.,2015,Journal of agricultural and food chemistry
+Ruellia indigotica,Strobilanthes cusia,Acanthaceae,Synonym,0,19,yes,no,35192387,Indigodole E from Strobilanthes cusia exhibits anti-IL-17A effect.,2022,Natural product research
+Nephelium lappaceum,Nephelium lappaceum,Sapindaceae,Accepted,18,0,yes,no,36387459,"A review: extraction, phytochemicals, and biological activities of rambutan (Nephelium lappaceum L) peel extract.",2022,Heliyon
+Phaseolus mungo,Vigna mungo,Fabaceae,Synonym,13,18,yes,no,40371400,"Vigna mungo (Linn.) Hepper: ethnobotanical, pharmacological, phytochemical, and nutritious profile.",2025,Phytochemistry reviews : proceedings of the Phytochemical Society of Europe
+Dichroa febrifuga,Hydrangea febrifuga,Hydrangeaceae,Synonym,17,1,yes,no,43035588,Genomic characterization and phylogenetic analysis of a putative novel partitivirus identified in Hydrangea febrifuga.,2026,Archives of virology
+Garcinia hanburyi,Garcinia hanburyi,Clusiaceae,Accepted,17,0,yes,yes,37292335,Anti-proliferation and induction of mitochondria-mediated apoptosis by Garcinia hanburyi resin in colorectal cancer cells.,2023,Heliyon
+Phyllanthus acidus,Phyllanthus acidus,Phyllanthaceae,Accepted,17,0,yes,no,38780674,Pacidusin B isolated from Phyllanthus acidus triggers ferroptotic cell death in HT1080 cells.,2024,Natural products and bioprospecting
+Pyrus malus,Malus domestica,Rosaceae,Synonym,0,17,yes,no,34946718,Phytochemical Content and Antioxidant Activity of Malus domestica Borkh Peel Extracts.,2021,"Molecules (Basel, Switzerland)"
+Zanthoxylum piperitum,Zanthoxylum piperitum,Rutaceae,Accepted,17,0,yes,no,39861092,Zanthoxylum piperitum Benn. Attenuates Monosodium Urate-Induced Gouty Arthritis: A Network Pharmacology Investigation of Its Anti-Inflammatory Mechanisms.,2024,"Pharmaceuticals (Basel, Switzerland)"
+Indigofera tinctoria,Indigofera tinctoria,Fabaceae,Accepted,16,0,yes,no,29403972,Free radical scavenging potential and HPTLC analysis of Indigofera tinctoria linn (Fabaceae).,2016,Journal of pharmaceutical analysis
+Sagittaria sagittifolia,Sagittaria sagittifolia,Alismataceae,Accepted,16,0,yes,no,41288786,Sagittaria Sagittifolia Polysaccharide Ameliorates Diabetic Retinopathy in Mice via Inhibiting TLR4-Mediated Microglial Activation.,2025,Molecular neurobiology
+Allium ascalonicum,Allium ascalonicum,Amaryllidaceae,Accepted,14,0,yes,no,35983491,Therapeutic Uses and Pharmacological Properties of Shallot (Allium ascalonicum): A Systematic Review.,2022,Frontiers in nutrition
+Borassus flabellifer,Borassus flabellifer,Arecaceae,Accepted,14,0,yes,no,35013923,In Silico Molecular Docking Approach Against Enzymes Causing Alzheimer's Disease Using Borassus flabellifer Linn.,2022,Applied biochemistry and biotechnology
+Dioscorea alata,Dioscorea alata,Dioscoreaceae,Accepted,14,0,yes,no,36990403,Physicochemical characterizations of five Dioscorea alata L. starches from China.,2023,International journal of biological macromolecules
+Jasminum sambac,Jasminum sambac,Oleaceae,Accepted,14,0,yes,no,33270331,Extracts of Jasminum sambac flowers fermented by Lactobacillus rhamnosus inhibit H(2) O(2) - and UVB-induced aging in human dermal fibroblasts.,2021,Environmental toxicology
+Amygdalus communis,Prunus amygdalus,Rosaceae,Synonym,4,13,yes,no,37104899,Enhanced osteogenic differentiation and mineralization of human dental pulp stem cells using Prunus amygdalus amara (bitter almond) incorporated nanofibrous scaffold.,2023,Journal of the mechanical behavior of biomedical materials
+Eleusine coracana,Eleusine coracana,Poaceae,Accepted,12,0,yes,no,35967061,Improvement in Digestion Resistibility of Mandua Starch (Eleusine coracana) after Cross-Linking with Epichlorohydrin.,2022,ACS omega
+Eriodendron anfractuosum,Ceiba pentandra,Malvaceae,Synonym,0,12,yes,no,40374819,"Bio-inspired Synthesis, Characterization, and Biomedical Applications of Optimized Ceiba pentandra Silver Nanoparticles.",2025,Biological trace element research
+Fragaria vesca,Fragaria vesca,Rosaceae,Accepted,12,0,yes,no,36448418,Vascular effects of Fragaria vesca L. in human arteries.,2023,Natural product research
+Mentha javanica,Mentha canadensis,Lamiaceae,Synonym,0,12,yes,no,37780219,Mentha canadensis attenuates adiposity and hepatic steatosis in high-fat diet-induced obese mice.,2023,Nutrition research and practice
+Polygonum fagopyrum,Fagopyrum esculentum,Polygonaceae,Synonym,1,12,yes,no,35336623,Inflorescence Transcriptome Sequencing and Development of New EST-SSR Markers in Common Buckwheat (Fagopyrum esculentum).,2022,"Plants (Basel, Switzerland)"
+Sida acuta,Sida acuta,Malvaceae,Accepted,12,0,yes,yes,34121522,Chemical constituents of two Cameroonian medicinal plants: Sida rhombifolia L. and Sida acuta Burm. f. (Malvaceae) and their antiplasmodial activity.,2022,Natural product research
+Andropogon schoenanthus,Cymbopogon schoenanthus,Poaceae,Synonym,0,11,yes,no,37144384,"Phytochemical constituents, in-vitro anticancer activity and computational studies of Cymbopogon schoenanthus.",2024,Natural product research
+Sapium sebiferum,Triadica sebifera,Euphorbiaceae,Synonym,11,0,yes,no,7513748,"Antihypertensive activity of 6-O-galloyl-D-glucose, a phenolic glycoside from Sapium sebiferum.",1994,Journal of natural products
+Artocarpus integrifolius,Artocarpus integer,Moraceae,Synonym,0,10,yes,no,39552474,Tyrosinase Inhibitory Properties of Compounds Isolated from Artocarpus integer Roots.,2024,Journal of natural products
+Butea frondosa,Butea monosperma,Fabaceae,Synonym,10,0,yes,yes,5382965,Antifertility effect and some pharmacological actions of Butea frondosa seed extracts.,1969,Indian journal of physiology and pharmacology
+Mallotus philippensis,Mallotus philippensis,Euphorbiaceae,Accepted,10,0,yes,yes,39481144,Structurally diverse phenylpropanoyl phloroglucinol derivatives from Mallotus philippensis and their anti-bacterial activities.,2024,Bioorganic chemistry
+Pinus sylvestris,Pinus sylvestris,Pinaceae,Accepted,10,0,yes,no,36679012,Application of Baltic Pine (Pinus sylvestris) Needle Extract as a Gut Microbiota-Modulating Feed Supplement for Domestic Chickens (Gallus gallus).,2023,"Plants (Basel, Switzerland)"
+Populus tremula,Populus tremula,Salicaceae,Accepted,10,0,yes,no,30597097,Plant-PET to investigate phloem vulnerability to drought in Populus tremula under changing climate regimes.,2019,Tree physiology
+Salix babylonica,Salix babylonica,Salicaceae,Accepted,10,0,yes,no,32756380,In Vitro Antibacterial Potential of Salix babylonica Extract against Bacteria that Affect Oncorhynchus mykiss and Oreochromis spp.,2020,Animals : an open access journal from MDPI
+Setaria italica,Setaria italica,Poaceae,Accepted,10,0,yes,no,36576327,Extension Peptide of Plant Ferritin from Setaria italica Presents a Novel Fold.,2023,Journal of agricultural and food chemistry
+Sonneratia acida,Sonneratia caseolaris,Lythraceae,Synonym,0,10,yes,yes,29435876,Flavonoids from Sonneratia caseolaris.,2006,Journal of natural medicines
+Amaranthus tricolor,Amaranthus tricolor,Amaranthaceae,Accepted,9,0,yes,no,31557021,PepSAVI-MS Reveals a Proline-rich Antimicrobial Peptide in Amaranthus tricolor.,2019,Journal of natural products
+Careya arborea,Careya arborea,Lecythidaceae,Accepted,9,0,yes,no,31406633,"Qualitative HPTLC phytochemical profiling of Careya arborea Roxb. bark, leaves and seeds.",2019,3 Biotech
+Feronia limonia,Limonia acidissima,Rutaceae,Synonym,7,9,yes,yes,36986518,Ethanolic Extract from Limonia acidissima L. Fruit Attenuates Serum Uric Acid Level via URAT1 in Potassium Oxonate-Induced Hyperuricemic Rats.,2023,"Pharmaceuticals (Basel, Switzerland)"
+Ocimum suave,Ocimum gratissimum subsp. gratissimum,Lamiaceae,Synonym,9,0,yes,no,7621709,Repellent and acaricidal properties of Ocimum suave against Rhipicephalus appendiculatus ticks.,1995,Experimental & applied acarology
+Ruta angustifolia,Ruta angustifolia,Rutaceae,Accepted,9,0,yes,no,36840175,Ruta angustifolia Pers. (Narrow-Leaved Fringed Rue): Pharmacological Properties and Phytochemical Profile.,2023,"Plants (Basel, Switzerland)"
+Symplocos racemosa,Symplocos racemosa,Symplocaceae,Accepted,9,0,yes,no,26851499,"A comprehensive analysis on Symplocos racemosa Roxb.: Traditional uses, botany, phytochemistry and pharmacological activities.",2016,Journal of ethnopharmacology
+Baccaurea ramiflora,Baccaurea ramiflora,Phyllanthaceae,Accepted,8,0,yes,no,35071756,Complete chloroplast genome of Baccaurea ramiflora and its phylogenetic analysis.,2022,"Mitochondrial DNA. Part B, Resources"
+Melaleuca trinervis,Melaleuca cajuputi,Myrtaceae,Synonym,0,8,yes,no,27417081,Antifilarial and Antibiotic Activities of Methanolic Extracts of Melaleuca cajuputi Flowers.,2016,The Korean journal of parasitology
+Petroselinum sativum,Petroselinum crispum subsp. crispum,Apiaceae,Synonym,8,0,yes,no,38505264,"Profiling of Petroselinum sativum (mill.) fuss phytoconstituents and assessment of their biocompatibility, antioxidant, anti-aging, wound healing, and antibacterial activities.",2024,Frontiers in nutrition
+Zanthoxylum alatum,Zanthoxylum armatum var. armatum,Rutaceae,Synonym,8,0,yes,no,29084672,Hepatoprotective activity and phenolic profile of Zanthoxylum alatum Roxb. fruit extract.,2017,Pakistan journal of pharmaceutical sciences
+Corchorus capsularis,Corchorus capsularis,Malvaceae,Accepted,7,0,yes,no,31527352,Protective effect of Corchorus capsularis L. leaves on ethanol-induced acute gastric mucosal lesion in rats.,2019,The Journal of veterinary medical science
+Eugenia malaccensis,Syzygium malaccense,Myrtaceae,Synonym,1,7,yes,no,33458237,Complete chloroplast genome sequence and phylogenetic analysis of Syzygium malaccense.,2020,"Mitochondrial DNA. Part B, Resources"
+Fibraurea tinctoria,Fibraurea tinctoria,Menispermaceae,Accepted,7,0,yes,no,36770960,"A Review of Fibraurea tinctoria and Its Component, Berberine, as an Antidiabetic and Antioxidant.",2023,"Molecules (Basel, Switzerland)"
+Gossypium arboreum,Gossypium arboreum,Malvaceae,Accepted,7,0,yes,no,38866802,Chromosome-level genome assembly and annotation of a potential model organism Gossypium arboreum ZB-1.,2024,Scientific data
+Jambosa malaccensis,Syzygium malaccense,Myrtaceae,Synonym,0,7,yes,no,33458237,Complete chloroplast genome sequence and phylogenetic analysis of Syzygium malaccense.,2020,"Mitochondrial DNA. Part B, Resources"
+Sterculia foetida,Sterculia foetida,Malvaceae,Accepted,7,0,yes,no,35502174,Deciphering the Pharmacological Potentials of Methanol Extract of Sterculia foetida Seeds Using Experimental and Computational Approaches.,2022,Evidence-based complementary and alternative medicine : eCAM
+Basella rubra,Basella alba,Basellaceae,Synonym,6,0,yes,no,41425863,Chemical Characterization and Comparative Biological Activities of Spinacia oleracea and Basella rubra Leaf Extracts.,2025,Biochemistry research international
+Cycas circinalis,Cycas circinalis,Cycadaceae,Accepted,6,0,yes,no,32869314,Polyphenol fingerprinting and hypoglycemic attributes of optimized Cycas circinalis leaf extracts.,2021,Journal of the science of food and agriculture
+Dioscorea sativa,Dioscorea villosa,Dioscoreaceae,Synonym,0,6,yes,no,23245349,Diarylheptanoids from Dioscorea villosa (Wild Yam).,2012,Journal of natural products
+Dolichos bulbosus,Pachyrhizus erosus,Fabaceae,Synonym,0,6,yes,no,36988456,Lactic acidosis in a patient who ingested rotenone-containing beans (Pachyrhizus erosus).,2023,"Clinical toxicology (Philadelphia, Pa.)"
+Magnolia yulan,Magnolia denudata,Magnoliaceae,Synonym,0,6,yes,no,35011454,Profiles of Essential Oils and Correlations with Phenolic Acids and Primary Metabolites in Flower Buds of Magnolia heptapeta and Magnolia denudata var. purpurascens.,2021,"Molecules (Basel, Switzerland)"
+Maranta arundinacea,Maranta arundinacea,Marantaceae,Accepted,6,0,yes,no,37034889,Is Formulary of Maranta Arundinacea Clarias Gariepinus (F-MaCg) a Potential Immunostimulant?,2023,Avicenna journal of medical biotechnology
+Morinda umbellata,Gynochthodes umbellata,Rubiaceae,Synonym,6,0,yes,no,37852566,"Phukettosides A-E, mono- and bis-iridoid glycosides, from the leaves of Morinda umbellata L.",2023,Phytochemistry
+Morus indica,Morus indica,Moraceae,Accepted,6,0,yes,no,14637259,Antioxidant role of mulberry (Morus indica L. cv. Anantha) leaves in streptozotocin-diabetic rats.,2003,Clinica chimica acta; international journal of clinical chemistry
+Pachyrhizus angulatus,Pachyrhizus erosus,Fabaceae,Synonym,0,6,yes,no,36988456,Lactic acidosis in a patient who ingested rotenone-containing beans (Pachyrhizus erosus).,2023,"Clinical toxicology (Philadelphia, Pa.)"
+Panicum miliaceum,Panicum miliaceum,Poaceae,Accepted,6,0,yes,no,35360455,"Dose-dependent Spasmolytic, Bronchodilator, and Hypotensive Activities of Panicum miliaceum L.",2022,Dose-response : a publication of International Hormesis Society
+Polygonum odoratum,Persicaria odorata,Polygonaceae,Synonym,6,5,yes,no,42966152,Anti-Inflammatory effects of Vietnamese coriander (Persicaria odorata (Lour.) Soják) extract in a rat paw edema model and modulation of pro-inflammatory mediators.,2026,Phytomedicine : international journal of phytotherapy and phytopharmacology
+Pyrus communis,Pyrus communis,Rosaceae,Accepted,6,0,yes,no,35369826,Pyrus communis L. (Pear) and Malus domestica Borkh. (apple) leaves lipoidal extracts as sources for beta-sitosterol rich formulae and their wound healing evaluation.,2023,Natural product research
+Schleichera trijuga,Schleichera oleosa,Sapindaceae,Synonym,0,6,yes,no,37779329,Safety Assessment of Schleichera oleosa Lour. Leaves Extract: Acute and Subchronic Studies.,2023,Pakistan journal of biological sciences : PJBS
+Sinapis arvensis,Raphanus raphanistrum subsp. raphanistrum,Brassicaceae,Synonym,6,0,yes,no,34824762,"Possible Acute Poisoning by Sinapis arvensis in Sheep: Clinical, Laboratory and Necropsy Findings.",2021,Archives of Razi Institute
+Vanilla aromatica,Vanilla planifolia,Orchidaceae,Synonym,0,6,yes,no,39233332,Ethanol extract of Vanilla planifolia stems reduces PAK6 expression and induces cell death in glioblastoma cells.,2024,Journal of cellular and molecular medicine
+Cichorium endivia,Cichorium endivia,Asteraceae,Accepted,5,0,yes,no,38496084,"Screening of the Leaf Extracts of Culinary Herbs (Apium graveolens, Petroselinum crispum, Cichorium endivia, and Anethum graveolens) for Their Antibacterial Activity Against Escherichia coli.",2024,Cureus
+Cydonia vulgaris,Pseudocydonia sinensis,Rosaceae,Synonym,0,5,yes,no,41329259,Triterpenoids and sterols from Pseudocydonia sinensis fruits and their anti-inflammatory activity.,2025,Natural product research
+Dipterocarpus alatus,Dipterocarpus alatus,Dipterocarpaceae,Accepted,5,0,yes,no,38893569,Pickering Emulsion of Oleoresin from Dipterocarpus alatus Roxb. ex G. Don and Its Antiproliferation in Colon (HCT116) and Liver (HepG2) Cancer Cells.,2024,"Molecules (Basel, Switzerland)"
+Gossypium religiosum,Gossypium barbadense,Malvaceae,Synonym,0,5,yes,no,38632634,"A comprehensive tool in recycling plant-waste of Gossypium barbadense L agricultural and industrial waste extracts containing gossypin and gossypol: hepatoprotective, anti-inflammatory and antioxidant effects.",2024,Plant methods
+Shorea robusta,Shorea robusta,Dipterocarpaceae,Accepted,5,0,yes,no,22557341,Comparative phytochemical analysis of Shorea robusta Gaertn (oleoresin) WSR to its seasonal collection.,2009,Ancient science of life
+Trapa natans,Trapa natans,Lythraceae,Accepted,5,0,yes,no,33590040,Skin-related enzyme inhibitory activity by hydrolyzable polyphenols in water chestnut (Trapa natans) husk.,2021,"Bioscience, biotechnology, and biochemistry"
+Arenga pinnata,Arenga pinnata,Arecaceae,Accepted,4,0,yes,no,36411528,Two new terpenoids with anti-inflammatory activity from the fruits of Arenga pinnata (Wurmb) Merr.,2022,Natural product research
+Bruguiera gymnorhiza,Bruguiera gymnorhiza,Rhizophoraceae,Accepted,4,0,yes,yes,36254287,"Mangrove fruit (Bruguiera gymnorhiza) increases circulating GLP-1 and PYY, modulates lipid profiles, and reduces systemic inflammation by improving SCFA levels in obese wistar rats.",2022,Heliyon
+Colocasia odora,Alocasia odora,Araceae,Synonym,0,4,yes,no,36441209,"Alocasia odora-mediated synthesis of silver nanoparticles, their cytotoxicity, and virucidal potential.",2023,Applied microbiology and biotechnology
+Crotalaria juncea,Crotalaria juncea,Fabaceae,Accepted,4,0,yes,no,40869037,Bridging Phytochemistry and Cosmetic Science: Molecular Insights into the Cosmeceutical Promise of Crotalaria juncea L.,2025,International journal of molecular sciences
+Euphoria longana,Dimocarpus longan subsp. longan,Sapindaceae,Synonym,4,0,yes,no,36537401,Antitumor effects of polyphenol-rich extract of Euphoria longana seed by vascular endothelial growth factor and transforming growth factor-beta signaling inhibition in experimentally induced oral cancer in rats.,2022,Indian journal of pharmacology
+Morus rubra,Morus rubra,Moraceae,Accepted,4,0,yes,no,38582407,"Purification, functional characterization and enhanced production of serratiopeptidase from Serratia marcescens MES-4: An endophyte isolated from Morus rubra.",2024,Journal of biotechnology
+Paspalum scrobiculatum,Paspalum scrobiculatum,Poaceae,Accepted,4,0,yes,no,19900528,Antidiabetic activity of Paspalum scrobiculatum Linn. in alloxan induced diabetic rats.,2010,Journal of ethnopharmacology
+Phaseolus radiatus,Vigna radiata,Fabaceae,Synonym,4,0,yes,no,7898577,In vitro digestibility of proteins in black gram (Phaseolus mungo) and green gram (Phaseolus radiatus) papads.,1995,Die Nahrung
+Pinus merkusii,Pinus merkusii,Pinaceae,Accepted,4,0,yes,no,39545198,Stem bark ethanolic extract of Pinus merkusii induces caspase 9-mediated apoptosis in HeLa cells.,2024,Open veterinary journal
+Sandoricum koetjape,Sandoricum koetjape,Meliaceae,Accepted,4,0,yes,no,15070182,Anti-inflammatory agents from Sandoricum koetjape Merr.,2004,Phytomedicine : international journal of phytotherapy and phytopharmacology
+Sterculia platanifolia,Firmiana simplex,Malvaceae,Synonym,1,4,yes,no,26774654,Bioactive lignan derivatives from the stems of Firmiana simplex.,2016,Bioorganic & medicinal chemistry letters
+Trichosanthes anguina,Trichosanthes cucumerina subsp. cucumerina,Cucurbitaceae,Synonym,4,0,yes,no,38998467,Effects of Freeze-Thaw Pretreatment Combined with Hot Air on Snake Gourd (Trichosanthes anguina L.).,2024,"Foods (Basel, Switzerland)"
+Anogeissus acuminata,Terminalia pendula var. pendula,Combretaceae,Synonym,3,0,yes,no,35323216,Hepatoprotective and Antioxidant Potential of Phenolics-Enriched Fraction of Anogeissus acuminata Leaf against Alcohol-Induced Hepatotoxicity in Rats.,2022,"Medical sciences (Basel, Switzerland)"
+Anthriscus cerefolium,Anthriscus cerefolium,Apiaceae,Accepted,3,0,yes,no,10925404,Free radical scavenging and membrane protective effects of methanol extracts from Anthriscus cerefolium L. (Hoffm.) and Petroselinum crispum(Mill.) nym. ex A.W. Hill.,2000,Phytotherapy research : PTR
+Camphora officinarum,Camphora officinarum,Lauraceae,Accepted,3,0,yes,no,38974359,Identification and functional analysis of a deduced geraniol synthase from Camphora officinarum.,2024,Physiology and molecular biology of plants : an international journal of functional plant biology
+Cycas pectinata,Cycas pectinata,Cycadaceae,Accepted,3,0,yes,no,32529070,"Chemical profiles, pharmacological properties, and in silico studies provide new insights on Cycas pectinata.",2020,Heliyon
+Dendrobium pierardii,Dendrobium aphyllum,Orchidaceae,Synonym,0,3,yes,no,38992474,"Constituents from Dendrobium aphyllum: Bibenzyls, furfurals, phenanthrenes, and phenylpropanoids and their antioxidant and anti-inflammatory potentials.",2024,Fitoterapia
+Melaleuca leucadendra,Melaleuca leucadendra,Myrtaceae,Accepted,3,0,yes,no,33255562,"Essential Oil from Melaleuca leucadendra: Antimicrobial, Antikinetoplastid, Antiproliferative and Cytotoxic Assessment.",2020,"Molecules (Basel, Switzerland)"
+Morus atropurpurea,Morus alba,Moraceae,Synonym,3,0,yes,yes,37339798,"Genomic Resequencing Unravels the Genetic Basis of Domestication, Expansion, and Trait Improvement in Morus Atropurpurea.",2023,"Advanced science (Weinheim, Baden-Wurttemberg, Germany)"
+Passiflora quadrangularis,Passiflora quadrangularis,Passifloraceae,Accepted,3,0,yes,no,17512679,Induction of flavonoid production by UV-B radiation in Passiflora quadrangularis callus cultures.,2007,Fitoterapia
+Phalaris canariensis,Phalaris canariensis,Poaceae,Accepted,3,0,yes,no,36499253,Canary Seed (Phalaris canariensis L.) Peptides Prevent Obesity and Glucose Intolerance in Mice Fed a Western Diet.,2022,International journal of molecular sciences
+Randia dumetorum,Catunaregam spinosa,Rubiaceae,Synonym,3,3,yes,no,34938807,α-Amylase Inhibitory Activity of Catunaregam spinosa (Thunb.) Tirveng.: In Vitro and In Silico Studies.,2021,BioMed research international
+Reseda luteola,Reseda luteola,Resedaceae,Accepted,3,0,yes,no,40555960,Comprehensive evaluation of lignin extracted from Reseda luteola L. waste: corrosion inhibition performance for XC48 carbon steel and ecotoxicological effect.,2025,Environmental science and pollution research international
+Anethum foeniculum,Foeniculum vulgare,Apiaceae,Synonym,2,0,yes,no,38017284,Genome-Wide Characterization of Fennel (Anethum foeniculum) MiRNome and Identification of its Potential Targets in Homo sapiens and Arabidopsis thaliana: An Inter and Intra-species Computational Scrutiny.,2024,Biochemical genetics
+Castanea chinensis,Castanopsis chinensis,Fagaceae,Synonym,0,2,yes,no,39614060,Two novel butyrolactone lignan dimers from leaves of Castanopsis chinensis and their anti-inflammatory activities.,2025,Journal of natural medicines
+Colocasia indica,Alocasia indica,Araceae,Synonym,0,2,yes,no,20490298,Free Radical Scavenging Activity of Leaves of Alocasia indica (Linn).,2009,Indian journal of pharmaceutical sciences
+Eurya japonica,Eurya japonica,Pentaphylacaceae,Accepted,2,0,yes,no,32742392,Effects of Eurya japonica extracts on human corneal epithelial cells and experimental dry eye.,2020,Experimental and therapeutic medicine
+Flacourtia jangomas,Flacourtia jangomas,Salicaceae,Accepted,2,0,yes,yes,38766321,"Isolation, chemical characterization, antimicrobial activity, and molecular docking studies of 2,6-dimethoxy benzoquinone isolated from medicinal plant Flacourtia jangomas.",2024,3 Biotech
+Gossypium herbaceum,Gossypium herbaceum,Malvaceae,Accepted,2,0,yes,no,26948982,Rapid recovery of photosynthetic rate following soil water deficit and re-watering in cotton plants (Gossypium herbaceum L.) is related to the stability of the photosystems.,2016,Journal of plant physiology
+Medicago lupulina,Medicago lupulina,Fabaceae,Accepted,2,0,yes,no,35225668,"Complete Genome of Sinorhizobium meliloti AK76, a Symbiont of Wild Diploid Medicago lupulina from the Mugodgary Mountain Region.",2022,Microbiology resource announcements
+Morus multicaulis,Morus multicaulis,Moraceae,Synonym,2,0,yes,no,10727827,"Multicaulisin, a new Diels-Alder type adduct from Morus multicaulis.",2000,Fitoterapia
+Neptunia oleracea,Neptunia oleracea,Fabaceae,Accepted,2,0,yes,no,33213226,Anticancer activity of Neptunia oleracea methanolic extracts.,2022,Natural product research
+Tacca pinnatifida,Tacca leontopetaloides,Dioscoreaceae,Synonym,0,2,yes,no,40509356,Antitrypanosomal and Antileishmanial Activities of Tacca leontopetaloides Tubers and Zanthoxylum zanthoxyloides Stem Bark.,2025,"Molecules (Basel, Switzerland)"
+Thunbergia grandiflora,Thunbergia grandiflora,Acanthaceae,Accepted,2,0,yes,no,41594871,"Comparative Chloroplast Genomics of Acanthaceae with a Focus on Medicinal Plant Thunbergia grandiflora Roxb.: Unveiling Adaptive Evolution, Diversification Mechanisms and Phylogenetic Relationships.",2026,Biology
+Toxicodendron succedanea,Toxicodendron succedaneum,Anacardiaceae,Synonym,0,2,yes,no,36553662,Identification of Reliable Reference Genes under Different Stresses and in Different Tissues of Toxicodendron succedaneum.,2022,Genes
+Vitis cochinchinensis,Cayratia pedata,Vitaceae,Synonym,0,2,yes,no,33898767,Green synthesis and characterization of zinc oxide nanoparticles using Cayratia pedata leaf extract.,2021,Biochemistry and biophysics reports
+Wrightia tomentosa,Wrightia arborea,Apocynaceae,Synonym,2,2,yes,yes,28730515,"Selective induction of DNA damage, G2 abrogation, and mitochondrial apoptosis by leaf extract of traditional medicinal plant Wrightia arborea in K562 cells.",2018,Protoplasma
+Acorus cochinchinensis,Acorus verus,Acoraceae,Synonym,0,1,yes,no,42938313,"Decoding Acorus verus: Chloroplast Genome Insights into a Key Medicinal Resource from Guangxi, Southern China.",2026,Genes
+Acorus rumphianus,Acorus verus,Acoraceae,Synonym,0,1,yes,no,42938313,"Decoding Acorus verus: Chloroplast Genome Insights into a Key Medicinal Resource from Guangxi, Southern China.",2026,Genes
+Acorus terrestris,Acorus verus,Acoraceae,Synonym,0,1,yes,no,42938313,"Decoding Acorus verus: Chloroplast Genome Insights into a Key Medicinal Resource from Guangxi, Southern China.",2026,Genes
+Andropogon acicularis,Chrysopogon aciculatus,Poaceae,Synonym,0,1,yes,no,30374304,"Analgesic Activity, Chemical Profiling and Computational Study on Chrysopogon aciculatus.",2018,Frontiers in pharmacology
+Andropogon aciculatus,Chrysopogon aciculatus,Poaceae,Synonym,0,1,yes,no,30374304,"Analgesic Activity, Chemical Profiling and Computational Study on Chrysopogon aciculatus.",2018,Frontiers in pharmacology
+Anthoxanthum odoratum,Anthoxanthum odoratum,Poaceae,Accepted,1,0,yes,no,28311371,Paternal and maternal effects on propagule size in Anthoxanthum odoratum.,1986,Oecologia
+Aralia papyrifera,Tetrapanax papyrifer,Araliaceae,Synonym,0,1,yes,no,41646198,Chloroplast genome sequencing and phylogenetic analysis of Tetrapanax papyrifer (Hook.) K. Koch (Araliaceae).,2026,"Mitochondrial DNA. Part B, Resources"
+Avena nuda,Avena nuda,Poaceae,Accepted,1,0,yes,no,24129363,Effects of Avena nuda L. on metabolic control and cardiovascular disease risk among Chinese patients with diabetes and meeting metabolic syndrome criteria: secondary analysis of a randomized clinical trial.,2013,European journal of clinical nutrition
+Colocasia antiquorum,Colocasia esculenta,Araceae,Synonym,1,0,yes,no,34684091,Effects of Colocasia antiquorum var. Esculenta Extract In Vitro and In Vivo against Periodontal Disease.,2021,"Medicina (Kaunas, Lithuania)"
+Corchorus tridens,Corchorus tridens,Malvaceae,Accepted,1,0,yes,no,38674505,"Corchorus tridens L.: A Review of Its Botany, Phytochemistry, Nutritional Content and Pharmacological Properties.",2024,"Plants (Basel, Switzerland)"
+Fragaria indica,Potentilla indica,Rosaceae,Synonym,1,1,yes,no,37765360,Antioxidant Effect of the Ethyl Acetate Extract of Potentilla indica on Kidney Mitochondria of Streptozotocin-Induced Diabetic Rats.,2023,"Plants (Basel, Switzerland)"
+Jussiaea repens,Ludwigia adscendens subsp. adscendens,Onagraceae,Synonym,1,0,yes,no,37473823,Pharmacological potential of Jussiaea repens L. against CuSO(4) and bacterial lipopolysaccharide O55:B5 induced inflammation using in-vivo zebrafish models.,2024,Journal of ethnopharmacology
+Lagenaria vulgaris,Lagenaria siceraria,Cucurbitaceae,Synonym,1,0,yes,no,30344286,Evaluation of the Sleep-Prolonging Effect of Lagenaria vulgaris and Cucurbita pepo Extracts on Pentobarbital-Induced Sleep and Possible Mechanisms of Action.,2018,"Medicina (Kaunas, Lithuania)"
+Styrax benzoin,Styrax benzoin,Styracaceae,Accepted,1,0,yes,no,27495263,"Antibacterial, anti-biofilm and anticancer potentials of green synthesized silver nanoparticles using benzoin gum (Styrax benzoin) extract.",2016,Bioprocess and biosystems engineering
+Toona febrifuga,Toona sureni,Meliaceae,Synonym,0,1,yes,no,37017205,New steroid produced by Periconia pseudobyssoides K5 isolated from Toona sureni (Meliaceae) and its heme polymerization inhibition activity.,2023,Journal of Asian natural products research
+Vanda teres,Papilionanthe teres,Orchidaceae,Synonym,0,1,yes,no,34722747,Wild epiphytic Bangladeshi orchids Cymbidium aloifolium (L.) Sw. and Papilionanthe teres (Roxb.) Lindl. potentially modulates the immune functions in Swiss albino mice.,2021,Journal of advanced veterinary and animal research
+Vernicia montana,Vernicia montana,Euphorbiaceae,Accepted,1,0,yes,no,34826794,Potential inhibitors of microglial activation from the roots of Vernicia montana Lour.,2022,Phytochemistry
+Agati grandiflora,Sesbania grandiflora,Fabaceae,Synonym,0,0,no,no,,,,
+Amaranthus melancholicus,Amaranthus tricolor,Amaranthaceae,Synonym,0,0,no,no,,,,
+Anchusa tinctoria,Anchusa officinalis subsp. officinalis,Boraginaceae,Synonym,0,0,no,no,,,,
+Andropogon bicolor,Hyparrhenia dichroa,Poaceae,Synonym,0,0,no,no,,,,
+Andropogon saccharatus,Sorghum bicolor subsp. bicolor,Poaceae,Synonym,0,0,no,no,,,,
+Apium petroselinum,Petroselinum crispum subsp. crispum,Apiaceae,Synonym,0,0,no,no,,,,
+Balsamaria inophyllum,Calophyllum inophyllum,Calophyllaceae,Synonym,0,0,no,yes,,,,
+Basella nigra,Basella alba,Basellaceae,Synonym,0,0,no,no,,,,
+Bouea oppositifolia,Bouea oppositifolia,Anacardiaceae,Accepted,0,0,no,no,,,,
+Bromelia ananas,Ananas comosus var. comosus,Bromeliaceae,Synonym,0,0,no,no,,,,
+Calamus rudentum,Calamus rudentum,Arecaceae,Accepted,0,0,no,no,,,,
+Calamus verus,Calamus verus,Arecaceae,Synonym,0,0,no,no,,,,
+Cerasus vulgaris,Prunus cerasus,Rosaceae,Synonym,0,0,no,no,,,,
+Chamaerops excelsa,Rhapis excelsa,Arecaceae,Synonym,0,0,no,no,,,,
+Chavica betle,Piper betle,Piperaceae,Synonym,0,0,no,yes,,,,
+Cicca racemosa,Phyllanthus acidus,Phyllanthaceae,Synonym,0,0,no,no,,,,
+Citrus nobilis,Citrus × aurantium f. aurantium,Rutaceae,Synonym,0,0,no,no,,,,
+Coix agrestis,Coix lacryma-jobi var. lacryma-jobi,Poaceae,Synonym,0,0,no,no,,,,
+Coix arundinacea,Coix lacryma-jobi var. lacryma-jobi,Poaceae,Synonym,0,0,no,no,,,,
+Convolvulus mammosus,Decalobanthus mammosus,Convolvulaceae,Synonym,0,0,no,no,,,,
+Convolvulus reptans,Merremia hirta var. hirta,Convolvulaceae,Synonym,0,0,no,no,,,,
+Corchorus acutangulus,Corchorus aestuans var. aestuans,Malvaceae,Synonym,0,0,no,no,,,,
+Crataegus bibas,Eriobotrya japonica,Rosaceae,Synonym,0,0,no,no,,,,
+Croton sebiferum,Triadica sebifera,Euphorbiaceae,Synonym,0,0,no,no,,,,
+Cubospermum palustre,Ludwigia adscendens subsp. adscendens,Onagraceae,Synonym,0,0,no,no,,,,
+Curcas purgans,Jatropha curcas,Euphorbiaceae,Synonym,0,0,no,yes,,,,
+Cycas inermis,Cycas inermis,Cycadaceae,Accepted,0,0,no,no,,,,
+Cytisus cajan,Cajanus cajan,Fabaceae,Synonym,0,0,no,no,,,,
+Desmanthus natans,Neptunia oleracea,Fabaceae,Synonym,0,0,no,no,,,,
+Dolichos albus,Lablab purpureus subsp. purpureus,Fabaceae,Synonym,0,0,no,no,,,,
+Dolichos catjang,Vigna unguiculata subsp. unguiculata,Fabaceae,Synonym,0,0,no,no,,,,
+Ebenoxylum verum,Diospyros ferrea,Ebenaceae,Synonym,0,0,no,no,,,,
+Ervum lens,Vicia lens,Fabaceae,Synonym,0,0,no,no,,,,
+Faba vulgaris,Vicia faba,Fabaceae,Synonym,0,0,no,no,,,,
+Fagara piperita,Zanthoxylum piperitum,Rutaceae,Synonym,0,0,no,no,,,,
+Garcinia cochinchinensis,Garcinia cochinchinensis,Clusiaceae,Accepted,0,0,no,no,,,,
+Hippomane mancinella,Hippomane mancinella,Euphorbiaceae,Accepted,0,0,no,no,,,,
+Illicium anisatum,Illicium anisatum,Schisandraceae,Accepted,0,0,no,no,,,,
+Imperata arundinacea,Imperata cylindrica,Poaceae,Synonym,0,0,no,no,,,,
+Ipomoea mammosa,Decalobanthus mammosus,Convolvulaceae,Synonym,0,0,no,no,,,,
+Jatropha manihot,Manihot palmata,Euphorbiaceae,Synonym,0,0,no,no,,,,
+Lablab vulgaris,Lablab purpureus subsp. purpureus,Fabaceae,Synonym,0,0,no,no,,,,
+Laurus camphora,Camphora officinarum,Lauraceae,Synonym,0,0,no,no,,,,
+Lithospermum tinctorium,Alkanna megacarpa,Boraginaceae,Synonym,0,0,no,no,,,,
+Melaleuca minor,Melaleuca cajuputi subsp. cajuputi,Myrtaceae,Synonym,0,0,no,no,,,,
+Melanorrhoea usitata,Gluta usitata,Anacardiaceae,Synonym,0,0,no,no,,,,
+Mimosa fera,Gleditsia fera,Fabaceae,Synonym,0,0,no,no,,,,
+Musa chinensis,Musa acuminata subsp. acuminata,Musaceae,Synonym,0,0,no,no,,,,
+Myrtus tomentosa,Rhodomyrtus tomentosa,Myrtaceae,Synonym,0,0,no,yes,,,,
+Nephelium litchi,Litchi chinensis subsp. chinensis,Sapindaceae,Synonym,0,0,no,no,,,,
+Nicotiana chinensis,Nicotiana tabacum,Solanaceae,Synonym,0,0,no,no,,,,
+Olea fragrans,Osmanthus fragrans var. aurantiacus,Oleaceae,Synonym,0,0,no,no,,,,
+Oxycarpus cochinchinensis,Garcinia cochinchinensis,Clusiaceae,Synonym,0,0,no,no,,,,
+Panicum italicum,Setaria verticillata,Poaceae,Synonym,0,0,no,no,,,,
+Papaya vulgaris,Carica papaya,Caricaceae,Synonym,0,0,no,no,,,,
+Passiflora laurifolia,Passiflora laurifolia,Passifloraceae,Accepted,0,0,no,no,,,,
+Passiflora maliformis,Passiflora maliformis,Passifloraceae,Accepted,0,0,no,no,,,,
+Polypara cochinchinensis,Houttuynia cordata,Saururaceae,Synonym,0,0,no,yes,,,,
+Polyphema jaca,Artocarpus heterophyllus,Moraceae,Synonym,0,0,no,yes,,,,
+Populus angulata,Populus deltoides subsp. deltoides,Salicaceae,Synonym,0,0,no,no,,,,
+Psidium pomiferum,Psidium guajava,Myrtaceae,Synonym,0,0,no,yes,,,,
+Psidium pyriferum,Psidium guajava,Myrtaceae,Synonym,0,0,no,yes,,,,
+Pterocarpus flavus,Pterocarpus marsupium subsp. marsupium,Fabaceae,Synonym,0,0,no,no,,,,
+Saccharum sinense,Saccharum × sinense,Poaceae,Accepted,0,0,no,no,,,,
+Sesamum orientale,Sesamum indicum,Pedaliaceae,Synonym,0,0,no,no,,,,
+Sida scoparia,Sida acuta,Malvaceae,Synonym,0,0,no,yes,,,,
+Solanum ovigerum,Solanum melongena,Solanaceae,Synonym,0,0,no,no,,,,
+Sonneratia alba,Sonneratia alba,Lythraceae,Accepted,0,0,no,no,,,,
+Stigmarota jangomas,Flacourtia jangomas,Salicaceae,Synonym,0,0,no,yes,,,,
+Stillingia sebifera,Triadica sebifera,Euphorbiaceae,Synonym,0,0,no,no,,,,
+Thea bohea,Camellia sinensis var. sinensis,Theaceae,Synonym,0,0,no,no,,,,
+Thea chinensis,Camellia sinensis var. sinensis,Theaceae,Synonym,0,0,no,no,,,,
+Thea oleosa,Camellia sinensis var. sinensis,Theaceae,Synonym,0,0,no,no,,,,
+Thea viridis,Camellia sinensis var. sinensis,Theaceae,Synonym,0,0,no,no,,,,
+Triphasia aurantiola,Triphasia trifolia,Rutaceae,Synonym,0,0,no,no,,,,
+Triphasia trifolia,Triphasia trifolia,Rutaceae,Accepted,0,0,no,no,,,,
+Triphasia trifoliata,Triphasia trifolia,Rutaceae,Synonym,0,0,no,no,,,,
+Urtica nivea,Boehmeria nivea,Urticaceae,Synonym,0,0,no,no,,,,
+Vanilla aphylla,Vanilla aphylla,Orchidaceae,Accepted,0,0,no,no,,,,
+Vicia lens,Vicia lens,Fabaceae,Accepted,0,0,no,no,,,,
+Wrightia mollissima,Wrightia tinctoria subsp. tinctoria,Apocynaceae,Synonym,0,0,no,no,,,,
+Xylia dolabriformis,Xylia xylocarpa var. xylocarpa,Fabaceae,Synonym,0,0,no,no,,,,
