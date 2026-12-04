@@ -1794,7 +1794,7 @@ def main() -> int:
                  '</body></html>'),
              "sustainability.html": sustainability(d),
              "phytomedicine.html": phytomedicine_page.render(d, page),
-             "methods.html": methods(d) + methodology_flow(),
+             "methods.html": methods(d).replace("<footer", methodology_flow() + "<footer", 1),
              "data.html": data(d),
              "about.html": about(d), "species/index.html": species_index(d)}
     pages.update({f"species/{slug_of(r['species_id'])}.html": species_page(d, r) for r in d["species_master"]})
