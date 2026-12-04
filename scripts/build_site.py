@@ -1300,6 +1300,21 @@ def methods(d: dict) -> str:
 ''', "methods", "Methods of the Mekong Medicinal Plant Atlas: sources, evidence grading, coordinate generalisation, software.", "none.js", need=())
 
 
+def methodology_flow() -> str:
+    """Flow diagram section, sourced from docs/methodology_flow.md."""
+    text = (L.ROOT / "docs" / "methodology_flow.md").read_text(encoding="utf-8")
+    block = text.split("```mermaid", 1)[1].split("```", 1)[0]
+    return f'''<section class="container-fluid px-3 px-lg-4 py-5" id="methodology-flow">
+<h2 class="h4">Methodology flow</h2>
+<p class="small">End-to-end build flow, as implemented by <code>build.sh</code>.
+Grading is bibliographic provenance, not claim support.</p>
+<pre class="mermaid">{block}</pre>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({{ startOnLoad: true, theme: "neutral", flowchart: {{ htmlLabels: true, useMaxWidth: true }} }});</script>
+</section>
+'''
+
+
 def load_registry() -> list[dict]:
     """The Zenodo registry. Every dataset shown on the Data tab must have a row here; the build
     fails when one does not, so a dataset can never silently exist without a deposit plan."""
@@ -1779,7 +1794,7 @@ def main() -> int:
                  '</body></html>'),
              "sustainability.html": sustainability(d),
              "phytomedicine.html": phytomedicine_page.render(d, page),
-             "methods.html": methods(d),
+             "methods.html": methods(d) + methodology_flow(),
              "data.html": data(d),
              "about.html": about(d), "species/index.html": species_index(d)}
     pages.update({f"species/{slug_of(r['species_id'])}.html": species_page(d, r) for r in d["species_master"]})
