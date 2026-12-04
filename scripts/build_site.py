@@ -466,25 +466,6 @@ def software_versions(layers: dict) -> dict:
 
 
 # ------------------------------------------------------------------ pages
-def thorel_literature() -> dict:
-    """Counts from the SRC-011 Thorel book survey; zeros when the survey files are absent."""
-    out = {"species_surveyed": 0, "with_medicinal_literature": 0,
-           "candidate_records": 0, "candidate_ethnomedicinal": 0}
-    pub = L.ROOT / "sources" / "thorel_book_pubmed.csv"
-    cand = L.ROOT / "sources" / "pubmed_candidates.csv"
-    if pub.is_file():
-        rows = L.read_csv(pub)
-        out["species_surveyed"] = len(rows)
-        out["with_medicinal_literature"] = sum(
-            1 for r in rows if r.get("medicinal_literature") == "yes")
-    if cand.is_file():
-        rows = L.read_csv(cand)
-        out["candidate_records"] = len(rows)
-        out["candidate_ethnomedicinal"] = sum(
-            1 for r in rows if r.get("claim_type") == "ethnomedicinal")
-    return out
-
-
 def home(d: dict) -> str:
     sp, ev, geo = d["species_master"], d["evidence"], d["geo"]
     sust_hp = sum(1 for r in d["sust_pressure"] if r["harvest_pressure_class"] in ("high", "very high"))
@@ -539,8 +520,6 @@ def home(d: dict) -> str:
           <div class="col-6 stat"><div class="n">{n(in_basin["species"])}</div><div class="l">taxa with records inside the basin</div></div>
           <div class="col-6 stat"><div class="n">{n(len(d["uses"]))}</div><div class="l">ethnobotanical use records</div></div>
           <div class="col-6 stat"><div class="n">{n(len(d["pharmacology"]))}</div><div class="l">pharmacology records</div></div>
-          <div class="col-6 stat"><div class="n">{n(thorel_literature()["species_surveyed"])}</div><div class="l">species in Thorel 1866–68</div></div>
-          <div class="col-6 stat"><div class="n">{n(thorel_literature()["with_medicinal_literature"])}</div><div class="l">of those with medicinal literature in PubMed</div></div>
         </div>
         <div class="small mt-3">Taxa by best evidence grade: {grade_line}</div>
         <p class="small mt-1 mb-0 grade-note">Grades describe source provenance, not claim support. A taxon takes a grade only with two distinct
@@ -1783,7 +1762,6 @@ def main() -> int:
         "version": VERSION["version"], "data_cutoff": DATA_CUTOFF, "taxa": len(d["species_master"]),
         "taxa_species_level": sum(s["taxon_rank"] == "species" for s in d["species_master"]),
         "use_records": len(d["uses"]), "pharmacology_records": len(d["pharmacology"]),
-        **{"thorel_" + k: v for k, v in thorel_literature().items()},
         "occurrence_records_published": d["occ"]["published"],
         "occurrence_records_in_basin": d["occ"]["stats"].get("published_in_basin", 0),
         "occurrence_records_outside_basin": d["occ"]["stats"].get("published_outside_basin", 0),
