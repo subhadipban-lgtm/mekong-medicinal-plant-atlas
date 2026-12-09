@@ -2,7 +2,7 @@
 
 Species list: all binomials in the OCR of the library scan, validated against WCVP
 (`data/raw/wcvp/wcvp_names.csv`), restricted to `taxon_rank == Species`.
-Result: **361 species**. Per-species detail in `sources/thorel_book_pubmed.csv`.
+Result: **361 species**. Per-species detail is in the private evidence pipeline (`atlas_detail/sources/thorel_book_pubmed.csv`).
 
 ## Literature presence
 
