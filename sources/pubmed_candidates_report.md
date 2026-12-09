@@ -1,6 +1,7 @@
 # Not-in-atlas Thorel species with PubMed medicinal literature
 
-Companion to `sources/thorel_book_pubmed.csv`. This file holds the candidate records;
+Companion to `atlas_detail/sources/thorel_book_pubmed.csv` in the private evidence pipeline. The candidate records
+are in `atlas_detail/sources/pubmed_candidates.csv` there;
 none are promoted into `uses.csv`, because every one of them is outside the curated
 inventory (see "Why these are not in the atlas yet").
 
@@ -55,5 +56,5 @@ A single decision plus a build:
 
 ## Files
 
-`sources/pubmed_candidates.csv`: book_name, accepted_name, family, claim_type,
+`atlas_detail/sources/pubmed_candidates.csv` (private): book_name, accepted_name, family, claim_type,
 pmid, year, in_species_master, sentence (the quoted evidence).

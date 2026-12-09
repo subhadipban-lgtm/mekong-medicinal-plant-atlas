@@ -7,7 +7,7 @@
 | Gate | Result | Evidence |
 |---|---|---|
 | 1. Every map point traceable to a Darwin Core row and a source_id | **PASS** | 16,143 in-basin points each match one DwC row on species, coordinates and GBIF key; 32,923 outside-basin points each match a species × 0.5° cell with the stated record count (0 failures). All 153,798 DwC rows have an occurrenceID and a dataset reference; every record carries source_id SRC-003, which is in the reference table. |
-| 10. Every catalogued dataset has a registry row, licence and version | **PASS** | 19 datasets in zenodo_registry.csv; 0 without licence, 0 without version, 0 without a valid DOI or 'DOI pending'. |
+| 10. Every catalogued dataset has a registry row, licence and version | **PASS** | 20 datasets in zenodo_registry.csv; 0 without licence, 0 without version, 0 without a valid DOI or 'DOI pending'. |
 | 11. Download page retired: stub in place, no nav entry, no links to it | **PASS** | redirect stub present; nav entry absent; 0 in-site download links or download.html references left |
 | 12. 'pending' appears only in the DOI-pending context on the Data tab | **PASS** | 0 'pending' strings outside the Data tab |
 | 13. Every internal page link has a built target | **PASS** | 0 internal page links without a built target |

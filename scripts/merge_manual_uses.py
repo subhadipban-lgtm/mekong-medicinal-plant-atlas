@@ -3,10 +3,11 @@
 
 Four jobs, all idempotent:
 
-1. Use rows: every `sources/*_uses.csv` (in `uses.csv` column shape) is merged
+1. Use rows: every `atlas_detail/sources/*_uses.csv` in the private evidence pipeline
+   (in `uses.csv` column shape) is merged
    into `data/processed/uses.csv`.
 2. Added taxa: species recorded in the SRC-011 Thorel survey
-   (`sources/thorel_book_pubmed.csv`) that have medicinal literature and are not
+   (`atlas_detail/sources/thorel_book_pubmed.csv`, private) that have medicinal literature and are not
    already in the atlas are appended to `data/processed/species_master.csv`.
 3. Bioeconomy profile rows: one all-unknown row per added taxon, so the
    species/profile count gate keeps holding. `coded_confidence` is `low`, which
@@ -24,11 +25,17 @@ Also refreshes `references.csv` and `sources/source_register.csv` from
 private workbook.
 
 Runs after `build_tables.py` in build.sh, which rewrites the generated tables.
+
+The hand-extracted inputs are record-level, so they live in the private evidence pipeline
+(ENGINE_DIR, default ../mekong-evidence-engine) under atlas_detail/sources/, like the detail
+tables scripts/link_detail.py links in. Without them the script stops rather than silently
+dropping the added taxa and use rows.
 """
 from __future__ import annotations
 
 import csv
 import glob
+import os
 import re
 import sys
 from pathlib import Path
@@ -36,6 +43,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import atlas_lib as L  # noqa: E402
 from build_tables import SOURCES  # noqa: E402
+
+ENGINE = Path(os.environ.get("ENGINE_DIR", L.ROOT.parent / "mekong-evidence-engine")).resolve()
+DETAIL_SOURCES = ENGINE / "atlas_detail" / "sources"
 
 USE_FIELDS = ["use_id", "species_id", "country", "ethnic_group", "ailment_category",
               "specific_use", "used_part", "preparation", "administration", "source_id",
@@ -77,7 +87,7 @@ def slug_id(name: str) -> str:
 
 def read_source_rows() -> list[dict]:
     rows: list[dict] = []
-    for path in sorted(glob.glob(str(L.ROOT / "sources" / "*_uses.csv"))):
+    for path in sorted(glob.glob(str(DETAIL_SOURCES / "*_uses.csv"))):
         with open(path, newline="", encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
                 missing = [k for k in USE_FIELDS if k not in r]
@@ -102,9 +112,7 @@ def merge_uses() -> tuple[int, int, int]:
 
 def add_thorel_species() -> tuple[int, int]:
     """Append survey species to species_master. Returns (taxa added, profiles fixed)."""
-    src = L.ROOT / "sources" / "thorel_book_pubmed.csv"
-    if not src.is_file():
-        return 0, 0
+    src = DETAIL_SOURCES / "thorel_book_pubmed.csv"
     book = L.read_csv(src)
     new = [r for r in book
            if (r.get("in_atlas") or "") == "no"
@@ -216,6 +224,9 @@ def refresh_sources() -> int:
 
 
 def main() -> int:
+    if not (DETAIL_SOURCES / "thorel_book_pubmed.csv").is_file():
+        sys.exit(f"merge_manual_uses: {DETAIL_SOURCES} not found. Clone the private evidence pipeline "
+                 "next to this repository or set ENGINE_DIR; the hand-extracted sources are not public.")
     n_manual, before, after = merge_uses()
     added, fixed = add_thorel_species()
     n_tiers = refresh_priority_summary()
